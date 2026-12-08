@@ -1,0 +1,227 @@
+{
+  "status": "prepared; live pending",
+  "market": "constructed",
+  "decision_provider": "controlled",
+  "voice_provider": "OpenAI (not yet called)",
+  "voice_model": "gpt-live-1",
+  "selection": {
+    "decision_id": "415ec038-af37-411d-8e77-2a680ab351b4",
+    "snapshot_id": "62d454ac-9ce1-4645-95b8-68515dc08db4",
+    "record_as_of": "2026-12-05T02:09:23.720454+00:00",
+    "facts_at_decision": {
+      "symbol": "AAPL",
+      "interval": "1m",
+      "candle_timestamp": "2026-11-09T14:34:00Z",
+      "decision_time": "2026-11-09T14:35:00Z",
+      "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+      "kind": "test",
+      "candle": {
+        "close": 19,
+        "high": 19,
+        "low": 19,
+        "open": 19,
+        "timestamp": "2026-11-09T14:34:00Z",
+        "volume": null
+      },
+      "indicators": {
+        "at_candle": {
+          "long": 13.0,
+          "short": 16.0,
+          "signal": "up",
+          "timestamp": "2026-11-09T14:34:00Z"
+        },
+        "long_window": 3,
+        "short_window": 2
+      },
+      "account": {
+        "account_id": "automation-test",
+        "cash": 1000.0,
+        "cash_cents": 100000,
+        "currency": "USD",
+        "fills": [],
+        "mode": "test",
+        "pending_activity": {
+          "accepted_without_visible_fill": [],
+          "as_of": "2026-11-09T14:35:00Z",
+          "funds_reserved": false,
+          "limitation": "Cancellation/rejection transition times are not recorded. These are potentially pending orders, not a definitive historical pending count; current execution must recheck the ledger."
+        },
+        "shares": 0
+      },
+      "order_size": 1,
+      "complete": true,
+      "reasons": []
+    },
+    "model_call": "controlled_test",
+    "provider": "controlled-test",
+    "model": "gpt-6-luna",
+    "analyst_proposal": {
+      "action": "buy",
+      "quantity": 1
+    },
+    "named_answers": {
+      "action": "buy",
+      "crossover": "up",
+      "evidence": "sufficient"
+    },
+    "roles": {
+      "analyst": {
+        "model": "gpt-6-luna",
+        "returned_model": null,
+        "provider": "controlled-test",
+        "status": "valid_output",
+        "output": [
+          {
+            "choice": "buy",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choice": "up",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choice": "sufficient",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "verdict": null,
+        "validation": {
+          "action_reason": null,
+          "evidence_sufficient": true,
+          "recapture_required": false,
+          "valid": true,
+          "visual_matches_python": true
+        },
+        "snapshot_sha256": "52fe3f086a618897c10f82e3e190150fdc1860ea156d0e020f6569ceef23d8ab"
+      },
+      "reviewer": {
+        "model": "gpt-6-luna",
+        "returned_model": null,
+        "provider": "controlled-test",
+        "status": "valid_output",
+        "output": [
+          {
+            "choice": "accept",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "verdict": "accept",
+        "validation": null,
+        "snapshot_sha256": "52fe3f086a618897c10f82e3e190150fdc1860ea156d0e020f6569ceef23d8ab"
+      }
+    },
+    "explanation": "Analyst proposed buy; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+    "status": "valid",
+    "final_check": {
+      "account_rules_pass": true,
+      "action": "buy",
+      "buy_cost_cents": 1900,
+      "cash_cents": 100000,
+      "chart_evidence_pass": true,
+      "configured_order_size": 1,
+      "order_eligible": false,
+      "passed": true,
+      "python_crossover": "up",
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "reviewer_accepted": true,
+      "shares": 0,
+      "snapshot_complete": true,
+      "snapshot_order_eligible": false,
+      "strategy_rules_pass": true,
+      "strategy_version": "sma-cross-v1",
+      "unit_price_cents": 1900
+    },
+    "recorded_outcome": {
+      "paper_orders": [
+        {
+          "id": 1,
+          "account_id": "automation-test",
+          "request_id": "automation:f94e91d1-c50f-4e15-8cf1-7f0208ac6fd9",
+          "symbol": "AAPL",
+          "action": "buy",
+          "side": "buy",
+          "quantity": 1,
+          "requested_quantity_json": "1",
+          "submitted_at": "2026-11-09T14:35:01Z",
+          "after_receipt": 5,
+          "status": "filled",
+          "rejection_reason": null,
+          "decision_id": "415ec038-af37-411d-8e77-2a680ab351b4"
+        }
+      ],
+      "paper_fills": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "observation_id": 6,
+          "receipt_id": 6,
+          "price_cents": 2000,
+          "quantity": 1,
+          "fee_cents": 0,
+          "executed_at": "2026-11-09T14:35:10Z",
+          "processed_at": "2026-11-09T14:35:10Z",
+          "decision_id": "415ec038-af37-411d-8e77-2a680ab351b4"
+        }
+      ],
+      "paper_pnl": [
+        {
+          "id": 1,
+          "account_id": "automation-test",
+          "symbol": "AAPL",
+          "event_key": "fill:1",
+          "event_type": "buy fill",
+          "event_time": "2026-11-09T14:35:10Z",
+          "recorded_at": "2026-12-05T02:09:23.714407Z",
+          "fill_id": 1,
+          "observation_id": 6,
+          "candle_timestamp": null,
+          "candle_end": null,
+          "knowledge_receipt": 6,
+          "price_time": "2026-11-09T14:35:10Z",
+          "price_source": "yahoo observed fill (rounded cents)",
+          "price_exact": "2000",
+          "valuation_status": "available",
+          "cash_cents": 98000,
+          "quantity": 1,
+          "average_cost_exact": "2000",
+          "realized_exact": "0",
+          "unrealized_exact": "0",
+          "total_exact": "0",
+          "price": 20.0,
+          "average_cost": 20.0,
+          "realized": 0.0,
+          "unrealized": 0.0,
+          "total": 0.0,
+          "decision_id": "415ec038-af37-411d-8e77-2a680ab351b4"
+        }
+      ],
+      "automation_jobs": [
+        {
+          "id": "f94e91d1-c50f-4e15-8cf1-7f0208ac6fd9",
+          "control_id": "e8bd66e0-0a0f-45d8-85b9-416d53e95474",
+          "generation": 1,
+          "account_id": "automation-test",
+          "strategy": "sma-cross-v1:2:3",
+          "symbol": "AAPL",
+          "interval": "1m",
+          "candle": "2026-11-09T14:34:00Z",
+          "snapshot_id": "62d454ac-9ce1-4645-95b8-68515dc08db4",
+          "decision_id": "415ec038-af37-411d-8e77-2a680ab351b4",
+          "status": "filled",
+          "reason": null,
+          "order_id": 1,
+          "fill_id": 1,
+          "created_at": "2026-11-09T14:35:01Z",
+          "expires_at": "2026-11-09T14:37:00+00:00",
+          "result_json": "{\"cash_cents\": 98000, \"shares\": 1, \"fill_id\": 1, \"decision_id\": \"415ec038-af37-411d-8e77-2a680ab351b4\", \"reason\": null, \"valuation\": {\"equity\": 1000.0, \"realized\": 0.0, \"unrealized\": 0.0, \"mark_time\": \"2026-11-09T14:35:10Z\", \"mark_source\": \"yahoo observed fill (rounded cents)\", \"valuation_status\": \"available\"}}"
+        }
+      ]
+    },
+    "outcome_note": "Linked fill recorded.",
+    "sha256": "13bb0af6bde255824e48c95d04e4e28ecd592c2d1dce91785b50d7d29ebb2392"
+  }
+}

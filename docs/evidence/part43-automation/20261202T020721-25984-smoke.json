@@ -1,0 +1,8 @@
+{
+  "run": "20261202T020721-25984",
+  "status": "failed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "error": "RuntimeError: Browser assertions failed (exit 1); see trace/screenshots/logs",
+  "owned_processes_stopped": true
+}

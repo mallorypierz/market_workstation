@@ -76,3 +76,7 @@ AAPL/current supported intervals only. Too-short visible ranges can legitimately
 ## Subsequent reviewer extension
 
 Image analysis now also makes one reviewer call after a structurally valid analyst proposal. It receives the same PNG, snapshot and actual analyst named answers. The controlled SmokeTest provider supplies a separate accept reply for review; normal service uses the configured provider. One endpoint request may therefore make two model calls. See [review rules and trace](decision-review.md); earlier one-call evidence describes the version tested at that time.
+
+## December 4 Part 4.3 verification
+
+[Current vision evidence](part-4.3-vision.md) adds a labeled browser PNG header (symbol/timeframe/candle close/SMAs/snapshot/capture time/provenance), optional capture metadata, actual server receipt time, saved image beside answers and explicit disclosure. Historical PNGs remain unchanged and legacy metadata is accepted. The twelve-case controlled Chromium check compares both roles' bytes with browser export/SQLite/retrieval and preserves zero orders. Metadata identity does not prove arbitrary pixel content; live interpretation remains step7.

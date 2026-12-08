@@ -28,7 +28,8 @@ class ReviewTests(unittest.TestCase):
         def provider(payload):
             calls.append(payload)
             return choice('paper_action','buy') if len(calls)==1 else choice('review_verdict',verdict)
-        result=decision_review.run(self.db,{'snapshot_id':s['snapshot_id']},provider)
+        with patch('backend.paper.now', return_value='2026-11-09T14:35:01Z'):
+            result=decision_review.run(self.db,{'snapshot_id':s['snapshot_id']},provider)
         self.assertEqual(ledger(self.db),before)
         self.assertEqual(decisions.get_decision(self.db,result['decision_id']),result)
         return result,calls,s

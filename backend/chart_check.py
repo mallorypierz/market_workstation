@@ -24,7 +24,7 @@ def main():
     snapshot=decisions.get_snapshot(source,row['snapshot_id']);raw=bytes(image['png'])
     data_url='data:image/png;base64,'+base64.b64encode(raw).decode()
     decoded=chart_analysis.decode_png(data_url)
-    assert decoded[3]=={'snapshot_id':snapshot['snapshot_id'],'sha256':snapshot['sha256'],'chart_range':snapshot['capture_range']}
+    assert {k:decoded[3][k] for k in ('snapshot_id','sha256','chart_range')}=={'snapshot_id':snapshot['snapshot_id'],'sha256':snapshot['sha256'],'chart_range':snapshot['capture_range']}
     call=source.execute('SELECT * FROM chart_provider_calls WHERE snapshot_id=? ORDER BY id DESC LIMIT 1',(snapshot['snapshot_id'],)).fetchone()
     request=json.loads(call['request_json']);provider_raw=base64.b64decode(request['input'][0]['content'][1]['image_url'].split(',')[1])
     assert provider_raw==raw and call['png_sha256']==image['sha256']==hashlib.sha256(raw).hexdigest()

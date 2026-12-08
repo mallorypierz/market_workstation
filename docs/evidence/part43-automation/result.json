@@ -1,0 +1,84 @@
+{
+  "run": "20261202T022534-26788",
+  "status": "passed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "phases": {
+    "roundtrip": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 2,
+      "cash_cents": 101000,
+      "valuation": {
+        "equity": 1010,
+        "realized": 10,
+        "unrealized": 0,
+        "mark_time": "2026-11-09T14:42:10Z",
+        "mark_source": "yahoo observed fill (rounded cents)",
+        "valuation_status": "closed"
+      },
+      "control_id": "0ab59701-07a9-43bd-a7a5-41a7ba22882b"
+    },
+    "restart": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 2,
+      "cash_cents": 101000,
+      "valuation": {
+        "equity": 1010,
+        "realized": 10,
+        "unrealized": 0,
+        "mark_time": "2026-11-09T14:42:10Z",
+        "mark_source": "yahoo observed fill (rounded cents)",
+        "valuation_status": "closed"
+      },
+      "control_id": "0ab59701-07a9-43bd-a7a5-41a7ba22882b"
+    },
+    "stop_pending": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 0,
+      "cash_cents": 100000,
+      "valuation": {
+        "equity": 1000,
+        "realized": 0,
+        "unrealized": 0,
+        "mark_time": null,
+        "mark_source": null,
+        "valuation_status": "closed"
+      },
+      "control_id": "e11b8f0a-c643-4e74-b8d8-940ba62648da"
+    },
+    "stop_model": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 0,
+      "cash_cents": 100000,
+      "valuation": {
+        "equity": 1000,
+        "realized": 0,
+        "unrealized": 0,
+        "mark_time": null,
+        "mark_source": null,
+        "valuation_status": "closed"
+      },
+      "control_id": "44e8bc73-181c-4fe7-8310-4e57d874c11c"
+    },
+    "scope_change": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 0,
+      "cash_cents": 100000,
+      "valuation": {
+        "equity": 1000,
+        "realized": 0,
+        "unrealized": 0,
+        "mark_time": null,
+        "mark_source": null,
+        "valuation_status": "closed"
+      },
+      "control_id": "4c4d276f-97f3-48b0-a976-a00337fa137c"
+    }
+  },
+  "owned_processes_stopped": true
+}

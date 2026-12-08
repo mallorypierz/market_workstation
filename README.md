@@ -4,6 +4,8 @@ Published implementation/evidence [8565d23](https://github.com/mallorypierz/mark
 
 Part 4.2 planning: [ordered prompts for indicators, simulated trading, backtesting and submission](prompts/19-part-4.2-prompt-sequence.md). The readiness audit is complete; see the [Part 4.2 checklist](docs/part-4.2-checklist.md) for verified foundations, gaps and acceptance checks. Focused SMA verification is also complete: [reference calculations, replay tests and browser evidence](docs/sma.md). The [deterministic forward SMA strategy](docs/sma-strategy.md) is now implemented; the [historical backtest backend](docs/backtesting.md) is now implemented; the Vue backtest interface now supports validated controls and saved-result inspection.
 
+Part4.3: decisions/review, reviewed simulated automation, grounded text chat, frozen chart interpretation and read-only voice are implemented and controlled-test verified. See the [draft report](report.md), [requirement checklist](docs/part-4.3-checklist.md) and [submission preparation evidence](docs/part-4.3-submission.md). Current live-provider checks, confirmed audible conversation, final combined video and publication remain pending. Published [Part4.2](docs/archive/part-4.2/report.md) and Part4.1 materials are preserved.
+
 ## Project overview and goals
 
 A local workstation for Assignment 4, now preparing Part 4.2: indicators, simulated trading and historical backtesting. The existing Part 4.1 foundation follows Yahoo Finance prices and volume, displays source freshness and feed failures, and retrieves/replays persisted observations. The instructor reviews the working application and its evidence.
@@ -393,3 +395,17 @@ Part4.2 CI coverage now extends the same `python3 docs/smoke_test.py` command: c
 ## Part4.2 submission preparation
 
 [Final Part4.2 report](report.md), [audited checklist](docs/part-4.2-checklist.md), [curated evidence](docs/part-4.2-evidence.md) and [59-second recording/script](docs/part-4.2-video.md) record verified local checks, public access and remote CI. The original [Part4.1 report](docs/archive/part-4.1/report.md) is preserved verbatim. The root report now describes Part4.2; submit only that file after student review. `python3 docs/part42_checkout_check.py` checks a clean source export with reused dependencies; `python3 docs/part42_video.py` records the actual local UI with disposable accounts. Neither installs software, commits/pushes or uploads to Canvas.
+
+Part 4.3 reviewed automation: [current path, rechecks, evidence and limits](docs/part-4.3-automation.md). Run `python3 docs/automation_ui_check.py` for five controlled real-browser phases with direct SQLite verification. Reuses existing execution/P&L; all trading is simulated, live-provider evidence remains separate.
+
+Part 4.3 text chat: [scope, API, provider contract, limits and evidence](docs/part-4.3-chat.md). Choose a saved decision in **Ask about a recorded decision**, ask a question and follow up. Refresh explicitly reloads later account outcomes. Chat has no trading tools. `python3 docs/chat_ui_check.py` checks controlled Chromium conversations and unchanged SQLite accounting; live-provider verification remains pending step7.
+
+Part 4.3 image verification: [frozen PNG, provider-byte checks, failure evidence and limits](docs/part-4.3-vision.md). `python3 docs/vision_ui_check.py` uses actual Chromium chart exports and controlled image answers; current live vision/reviewer verification remains step7.
+
+Part4.3 voice lifecycle verification (December4): [contract, controlled checks and current live-session status](docs/part-4.3-voice.md). Frozen context identity/as-of is visible; End/restart refreshes it. The historical voice pass above is November15 evidence, not a current hardware pass.
+
+## Part4.3 candidate preparation
+
+Root [report.md](report.md) is now the Part4.3 draft. The verified published [Part4.2 archive](docs/archive/part-4.2/report.md) and Part4.1 archive remain intact. [Preparation status](docs/part-4.3-submission.md) separates offline checks, historical provider observations, current connection-only voice report and pending live/video/publication criteria. Run `python3 docs/part43_checkout_check.py` for the isolated candidate source export using existing dependencies; this is not a final-SHA checkout.
+
+For reproducible offline startup use the setup commands above with `MARKET_FEED_ENABLED=0` and separate `MARKET_DB_PATH`, `MARKET_SETTINGS_DB_PATH` and `MARKET_BACKTEST_DIR`. A fresh database has no decision to discuss: capture/analyze first or run the narrowly scoped disposable checks. Never enable test execution on a normal account. Provider credentials stay only in the backend environment. Browser voice needs localhost/HTTPS and real microphone permission; End/restart refreshes its frozen context. The candidate checker removes provider credentials and cannot establish live integration.

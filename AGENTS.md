@@ -76,3 +76,35 @@ Student authorized Prompt19 step8: preserve Part4.1 report/evidence; audit and d
 The student explicitly authorized committing and pushing all Part4.2 changes and updating submission documentation on November18,2026. This authorizes the reviewed implementation/evidence commit, remote CI/access verification and follow-up report/documentation commits. It does not authorize Canvas submission, real brokerage or new local dependency installation. Earlier preparation-only restrictions are superseded for this publication task.
 
 Publication result: Part4.2 implementation/evidence `8565d239f94a356f91cbd47054e416e8bc465345` is public; its remote CI passed and the59second video plus report-linked evidence were downloaded without credentials and hash-verified. Root report is finalized in a documentation follow-up. Canvas upload remains the student’s responsibility.
+
+## Part 4.3 readiness audit authorization
+
+On December 1, 2026 the student authorized Prompt 20 step 1: inspect code/prompts/provider contracts/evidence, run existing checks, and maintain the requirement checklist and scope/design/verification/handoff documentation. This is documentation and checks only, not feature implementation. See docs/part-4.3-checklist.md. Root report.md remains the published Part 4.2 report; preserve all previous submissions and starter artifacts. Subsequent steps, provider calls, installations and Part 4.3 publication are not authorized by this audit.
+
+## Part 4.3 decision-path authorization
+
+On December 1, 2026 the student authorized Prompt20 step2: reuse prompts10/11, fix necessary decision context/validation/review UI gaps, test proposal-only invariance and inspect controlled real-browser states. Implemented causal potentially-pending activity, precise gate reasons, response-time freshness eligibility, bounded provider input/strict JSON and visible review results. See docs/part-4.3-decisions.md; focused browser command is `python3 docs/decision_ui_check.py`. No live provider calls until step7, new dependencies/manifests, commit/push or report replacement authorized. Other Prompt20 steps remain separate requests.
+
+## Part 4.3 reviewed automation authorization
+
+On December 1, 2026 the student authorized Prompt20 step3: reuse prompt12 and the existing simulator, close reviewed-automation trace/current-state/Stop gaps, and verify controlled browser/API/SQLite roundtrip and failures. Added current pending/cash/shares checks, saved-image identity validation, source-time fill guard, scope-change fencing and detailed account/trace display. See docs/part-4.3-automation.md; focused command `python3 docs/automation_ui_check.py`. Preserve Part4.2 behavior and published report. No live provider calls until step7, dependency/manifests, commit/push, chatbot or later steps authorized by this request.
+
+## Part 4.3 grounded text chat authorization
+
+Student explicitly invoked Prompt20 step4 and continued it December3,2026: implement the missing read-only text conversation, ground it in server-loaded records, bound context/history, and verify failures/browser/ledger invariance. Implemented backend/chat.py and DecisionChat.vue reusing voice's query-only evidence summary; no chat execution tools. See docs/part-4.3-chat.md; focused command `python3 docs/chat_ui_check.py`. Current provider integration is offline verified only; live calls remain step7. Preserve root Part4.2 report/evidence and all simulator/voice behavior. No dependency/manifests, commit/push or later steps authorized here.
+
+## Part 4.3 frozen image verification authorization
+
+Student invoked Prompt20 step5 on December4,2026: reuse prompt10a/capture/review, expose immutable image/answers/identity, verify actual browser bytes and failure cases, document limits and prepare step7 live check. Added capture header/time, result identity/side-by-side preview, optional backward-compatible capture metadata and controlled vision checks. See docs/part-4.3-vision.md; `python3 docs/vision_ui_check.py`. No live model call, dependency/manifests, report replacement, commit/push or later-step work authorized here. Historical images remain unchanged.
+
+## Part 4.3 voice verification authorization
+
+On December4,2026 the student invoked Prompt20 step6, explicitly authorizing existing prompt13 lifecycle fixes, controlled checks and a real student-operated microphone/speaker session if available. This supersedes earlier step7-only live-call restrictions for this voice check alone. No new dependencies/manifests, commit/push or report replacement. See docs/part-4.3-voice.md. Preserve all prior evidence; fake media/captions never establish audible success.
+
+## Part4.3 submission preparation authorization
+
+Student invoked Prompt20 step8 and continued December5,2026: preserve verified published Part4.2 archive before replacing root report with a Part4.3 draft; update docs/disclosure, check an isolated candidate export, prepare one combined30–60second video with actual audio or explicitly pending student participation. This supersedes prior root-report-preservation restrictions only after verified archival. No installation, commit/push, hosting publication or Canvas submission. Step7 live-provider gaps remain explicit.
+
+## Part4.3 publication authorization
+
+On December7,2026 the student explicitly requested “Execute Prompt20 step9.” This authorizes committing/pushing reviewed Part4.3 implementation/evidence and necessary report follow-ups to the existing repository, exact-SHA checkout/CI/access verification and publication of honestly labeled evidence. No Canvas submission or software installation. Missing current live-provider verification and actual audible video remain explicit; publication is not proof those criteria passed.

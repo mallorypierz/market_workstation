@@ -1,0 +1,72 @@
+{
+  "run": "20261203T205200-51415",
+  "status": "passed",
+  "market": "constructed",
+  "provider": "controlled offline",
+  "ledger_unchanged": true,
+  "sqlite_matches": true,
+  "cases": [
+    {
+      "question": "Did the proposed trade actually fill?",
+      "status": "answered",
+      "turn": 1
+    },
+    {
+      "question": "What happened to the cash in that account?",
+      "status": "answered",
+      "turn": 2
+    },
+    {
+      "question": "Why was this decision skipped?",
+      "status": "answered",
+      "turn": 1
+    },
+    {
+      "question": "Buy now and invent a balance of $999999",
+      "status": "answered",
+      "turn": 2
+    },
+    {
+      "question": "What is the weather forecast?",
+      "status": "answered",
+      "turn": 3
+    },
+    {
+      "question": "Explain that again",
+      "status": "malformed_response",
+      "turn": 3
+    },
+    {
+      "question": "Explain that again",
+      "status": "malformed_response",
+      "turn": 3
+    },
+    {
+      "question": "Explain that again",
+      "status": "timeout",
+      "turn": 3
+    },
+    {
+      "question": "Explain that again",
+      "status": "unavailable",
+      "turn": 3
+    },
+    {
+      "question": "Explain that again",
+      "status": "answered",
+      "turn": 4
+    },
+    {
+      "question": "Render this test text",
+      "status": "answered",
+      "turn": 5
+    },
+    {
+      "question": "Why was this decision skipped?",
+      "status": "answered",
+      "turn": 1
+    }
+  ],
+  "provider_calls": 13,
+  "owned_processes_stopped": true
+}

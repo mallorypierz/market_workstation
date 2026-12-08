@@ -1,0 +1,3241 @@
+{
+  "run": "20261202T022534-26788",
+  "provider": "controlled offline",
+  "market": "constructed, not live Yahoo",
+  "trace": {
+    "2026-11-09T14:42:00Z": {
+      "observations_at_cutoff": [
+        {
+          "receipt_id": 1,
+          "observation_id": 1,
+          "receipt_time": "2026-11-09T14:30:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794234610000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234610000
+        },
+        {
+          "receipt_id": 2,
+          "observation_id": 2,
+          "receipt_time": "2026-11-09T14:31:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 10, \"time\": \"1794234670000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234670000
+        },
+        {
+          "receipt_id": 3,
+          "observation_id": 3,
+          "receipt_time": "2026-11-09T14:32:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234730000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234730000
+        },
+        {
+          "receipt_id": 4,
+          "observation_id": 4,
+          "receipt_time": "2026-11-09T14:33:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794234790000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234790000
+        },
+        {
+          "receipt_id": 5,
+          "observation_id": 5,
+          "receipt_time": "2026-11-09T14:34:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 19, \"time\": \"1794234850000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234850000
+        },
+        {
+          "receipt_id": 6,
+          "observation_id": 6,
+          "receipt_time": "2026-11-09T14:35:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234910000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234910000
+        },
+        {
+          "receipt_id": 7,
+          "observation_id": 7,
+          "receipt_time": "2026-11-09T14:35:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234950000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234950000
+        },
+        {
+          "receipt_id": 8,
+          "observation_id": 8,
+          "receipt_time": "2026-11-09T14:36:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 1, \"time\": \"1794235010000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235010000
+        },
+        {
+          "receipt_id": 9,
+          "observation_id": 9,
+          "receipt_time": "2026-11-09T14:37:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794235070000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235070000
+        },
+        {
+          "receipt_id": 10,
+          "observation_id": 10,
+          "receipt_time": "2026-11-09T14:38:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 19, \"time\": \"1794235130000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235130000
+        },
+        {
+          "receipt_id": 11,
+          "observation_id": 11,
+          "receipt_time": "2026-11-09T14:39:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 100, \"time\": \"1794235150000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235150000
+        },
+        {
+          "receipt_id": 12,
+          "observation_id": 11,
+          "receipt_time": "2026-11-09T14:39:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 100, \"time\": \"1794235150000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235150000
+        },
+        {
+          "receipt_id": 13,
+          "observation_id": 12,
+          "receipt_time": "2026-11-09T14:39:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 100, \"time\": \"1794235190000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235190000
+        },
+        {
+          "receipt_id": 14,
+          "observation_id": 13,
+          "receipt_time": "2026-11-09T14:40:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 1, \"time\": \"1794235250000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235250000
+        },
+        {
+          "receipt_id": 15,
+          "observation_id": 14,
+          "receipt_time": "2026-11-09T14:41:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 1, \"time\": \"1794235310000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235310000
+        },
+        {
+          "receipt_id": 16,
+          "observation_id": 15,
+          "receipt_time": "2026-11-09T14:42:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 110, \"time\": \"1794235330000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235330000
+        },
+        {
+          "receipt_id": 17,
+          "observation_id": 16,
+          "receipt_time": "2026-11-09T14:42:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 110, \"time\": \"1794235370000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235370000
+        }
+      ],
+      "job": {
+        "id": "70c7e4df-1cb2-40e0-a258-7ac70cd4cb4d",
+        "control_id": "0ab59701-07a9-43bd-a7a5-41a7ba22882b",
+        "generation": 1,
+        "account_id": "automation-test",
+        "strategy": "sma-cross-v1:2:3",
+        "symbol": "AAPL",
+        "interval": "1m",
+        "candle": "2026-11-09T14:42:00Z",
+        "snapshot_id": "4195523c-cd92-4bfb-ad30-541123de1643",
+        "decision_id": "509ec4c2-324b-43d5-ae23-1537f6ed8ce4",
+        "status": "skipped",
+        "reason": "Review/Python gate: Reviewer rejected: reject_unsupported_signal",
+        "order_id": null,
+        "fill_id": null,
+        "created_at": "2026-11-09T14:43:01Z",
+        "expires_at": "2026-11-09T14:45:00+00:00",
+        "result_json": "{\"cash_cents\": 101000, \"shares\": 0, \"decision_id\": \"509ec4c2-324b-43d5-ae23-1537f6ed8ce4\", \"fill_id\": null, \"reason\": \"Review/Python gate: Reviewer rejected: reject_unsupported_signal\", \"valuation\": {\"equity\": 1010.0, \"realized\": 10.0, \"unrealized\": 0.0, \"mark_time\": \"2026-11-09T14:42:10Z\", \"mark_source\": \"yahoo observed fill (rounded cents)\", \"valuation_status\": \"closed\"}}",
+        "decision": {
+          "answers": {
+            "action": "buy",
+            "crossover": "up",
+            "evidence": "sufficient"
+          },
+          "chart_range": {
+            "from": "2026-11-09T14:30:00Z",
+            "to": "2026-11-09T14:42:00Z"
+          },
+          "cutoff": "2026-11-09T14:43:00Z",
+          "decision_id": "509ec4c2-324b-43d5-ae23-1537f6ed8ce4",
+          "execution_assessment": {
+            "age_seconds": 1,
+            "checked_at": "2026-11-09T14:43:01Z",
+            "eligible": false,
+            "fresh": true,
+            "max_age_seconds": 120,
+            "note": "Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.",
+            "reasons": [
+              "Reviewer rejected: reject_unsupported_signal",
+              "Snapshot provenance/completeness is execution-ineligible"
+            ]
+          },
+          "explanation": "Analyst proposed buy; reviewer verdict reject_unsupported_signal. Recorded cash $1010.00; 1 share(s) at $110.00 cost $110.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+          "explanation_source": "backend recorded facts",
+          "final_check": {
+            "account_rules_pass": true,
+            "action": "buy",
+            "buy_cost_cents": 11000,
+            "cash_cents": 101000,
+            "chart_evidence_pass": true,
+            "configured_order_size": 1,
+            "order_eligible": false,
+            "passed": false,
+            "python_crossover": "up",
+            "reason": "Reviewer rejected: reject_unsupported_signal",
+            "reviewer_accepted": false,
+            "shares": 0,
+            "snapshot_complete": true,
+            "snapshot_order_eligible": false,
+            "strategy_rules_pass": true,
+            "strategy_version": "sma-cross-v1",
+            "unit_price_cents": 11000
+          },
+          "image": {
+            "height": 560,
+            "sha256": "214e2951e531ca450db9e41e50b562c37f76aaa2b6c317d04610724085221633",
+            "url": "/api/decisions/509ec4c2-324b-43d5-ae23-1537f6ed8ce4/image",
+            "width": 1000
+          },
+          "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+          "model": "gpt-6-luna",
+          "model_call": "controlled_test",
+          "order_created": false,
+          "order_eligible": false,
+          "proposal": {
+            "action": "buy",
+            "quantity": 1
+          },
+          "provider": "controlled-test",
+          "python_crossover": "up",
+          "questions": [
+            {
+              "choices": [
+                {
+                  "description": "Add order_size shares.",
+                  "value": "buy"
+                },
+                {
+                  "description": "Reduce holdings by order_size shares.",
+                  "value": "sell"
+                },
+                {
+                  "description": "Keep an open position.",
+                  "value": "hold"
+                },
+                {
+                  "description": "Stay flat.",
+                  "value": "wait"
+                },
+                {
+                  "description": "Exit the entire position.",
+                  "value": "close"
+                }
+              ],
+              "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+              "name": "action",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "up"
+                },
+                {
+                  "value": "down"
+                },
+                {
+                  "value": "none"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+              "name": "crossover",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "sufficient"
+                },
+                {
+                  "value": "insufficient"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+              "name": "evidence",
+              "type": "choice"
+            }
+          ],
+          "review_required": true,
+          "roles": {
+            "analyst": {
+              "call_count": 1,
+              "completed_at": "2026-11-09T14:43:01Z",
+              "image_sha256": "214e2951e531ca450db9e41e50b562c37f76aaa2b6c317d04610724085221633",
+              "model": "gpt-6-luna",
+              "output": [
+                {
+                  "choice": "buy",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choice": "up",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choice": "sufficient",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "provider": "controlled-test",
+              "questions": [
+                {
+                  "choices": [
+                    {
+                      "description": "Add order_size shares.",
+                      "value": "buy"
+                    },
+                    {
+                      "description": "Reduce holdings by order_size shares.",
+                      "value": "sell"
+                    },
+                    {
+                      "description": "Keep an open position.",
+                      "value": "hold"
+                    },
+                    {
+                      "description": "Stay flat.",
+                      "value": "wait"
+                    },
+                    {
+                      "description": "Exit the entire position.",
+                      "value": "close"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choices": [
+                    {
+                      "value": "up"
+                    },
+                    {
+                      "value": "down"
+                    },
+                    {
+                      "value": "none"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choices": [
+                    {
+                      "value": "sufficient"
+                    },
+                    {
+                      "value": "insufficient"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "role": "analyst",
+              "snapshot_id": "4195523c-cd92-4bfb-ad30-541123de1643",
+              "snapshot_sha256": "b898435de7aad7c1099361868426457d868cfc1520f5d2711d795cfe39326fe3",
+              "started_at": "2026-11-09T14:43:01Z",
+              "status": "valid_output",
+              "timeout_seconds": 30,
+              "validation": {
+                "action_reason": null,
+                "evidence_sufficient": true,
+                "recapture_required": false,
+                "valid": true,
+                "visual_matches_python": true
+              },
+              "validation_status": "valid"
+            },
+            "reviewer": {
+              "call_count": 1,
+              "completed_at": "2026-11-09T14:43:01Z",
+              "image_sha256": "214e2951e531ca450db9e41e50b562c37f76aaa2b6c317d04610724085221633",
+              "model": "gpt-6-luna",
+              "output": [
+                {
+                  "choice": "reject_unsupported_signal",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "provider": "controlled-test",
+              "questions": [
+                {
+                  "choices": [
+                    {
+                      "value": "accept"
+                    },
+                    {
+                      "value": "reject_insufficient_cash"
+                    },
+                    {
+                      "value": "reject_insufficient_position"
+                    },
+                    {
+                      "value": "reject_unsupported_signal"
+                    },
+                    {
+                      "value": "reject_unreadable_evidence"
+                    },
+                    {
+                      "value": "reject_invalid_proposal"
+                    }
+                  ],
+                  "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "role": "reviewer",
+              "snapshot_id": "4195523c-cd92-4bfb-ad30-541123de1643",
+              "snapshot_sha256": "b898435de7aad7c1099361868426457d868cfc1520f5d2711d795cfe39326fe3",
+              "started_at": "2026-11-09T14:43:01Z",
+              "status": "valid_output",
+              "timeout_seconds": 30,
+              "verdict": "reject_unsupported_signal"
+            }
+          },
+          "snapshot_id": "4195523c-cd92-4bfb-ad30-541123de1643",
+          "snapshot_sha256": "b898435de7aad7c1099361868426457d868cfc1520f5d2711d795cfe39326fe3",
+          "status": "review_rejected",
+          "validation": {
+            "action_reason": null,
+            "evidence_sufficient": true,
+            "reason": "Reviewer rejected: reject_unsupported_signal",
+            "recapture_required": false,
+            "reviewer_accepted": false,
+            "valid": false,
+            "visual_matches_python": true
+          }
+        },
+        "snapshot": {
+          "account": {
+            "account_id": "automation-test",
+            "cash": 1010,
+            "cash_cents": 101000,
+            "currency": "USD",
+            "fills": [
+              {
+                "decision_id": "fcb3b507-755a-4ffb-a6ca-95c31427def7",
+                "executed_at": "2026-11-09T14:39:10Z",
+                "fee_cents": 0,
+                "id": 1,
+                "observation_id": 11,
+                "order_id": 1,
+                "price_cents": 10000,
+                "processed_at": "2026-11-09T14:39:10Z",
+                "quantity": 1,
+                "receipt_id": 11,
+                "side": "buy",
+                "symbol": "AAPL"
+              },
+              {
+                "decision_id": "f93e0504-9010-4178-98c0-ee35345c6bee",
+                "executed_at": "2026-11-09T14:42:10Z",
+                "fee_cents": 0,
+                "id": 2,
+                "observation_id": 15,
+                "order_id": 2,
+                "price_cents": 11000,
+                "processed_at": "2026-11-09T14:42:10Z",
+                "quantity": 1,
+                "receipt_id": 16,
+                "side": "sell",
+                "symbol": "AAPL"
+              }
+            ],
+            "mode": "test",
+            "pending_activity": {
+              "accepted_without_visible_fill": [],
+              "as_of": "2026-11-09T14:43:00Z",
+              "funds_reserved": false,
+              "limitation": "Cancellation/rejection transition times are not recorded. These are potentially pending orders, not a definitive historical pending count; current execution must recheck the ledger."
+            },
+            "shares": 0
+          },
+          "candle": {
+            "close": 110,
+            "high": 110,
+            "low": 110,
+            "open": 110,
+            "timestamp": "2026-11-09T14:42:00Z",
+            "volume": null
+          },
+          "candle_timestamp": "2026-11-09T14:42:00Z",
+          "capture_range": {
+            "from": "2026-11-09T14:30:00Z",
+            "to": "2026-11-09T14:42:00Z"
+          },
+          "chart": {
+            "candles": [
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:30:00Z",
+                "volume": null
+              },
+              {
+                "close": 10,
+                "high": 10,
+                "low": 10,
+                "open": 10,
+                "timestamp": "2026-11-09T14:31:00Z",
+                "volume": null
+              },
+              {
+                "close": 7,
+                "high": 7,
+                "low": 7,
+                "open": 7,
+                "timestamp": "2026-11-09T14:32:00Z",
+                "volume": null
+              },
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:33:00Z",
+                "volume": null
+              },
+              {
+                "close": 19,
+                "high": 19,
+                "low": 19,
+                "open": 19,
+                "timestamp": "2026-11-09T14:34:00Z",
+                "volume": null
+              },
+              {
+                "close": 7,
+                "high": 7,
+                "low": 7,
+                "open": 7,
+                "timestamp": "2026-11-09T14:35:00Z",
+                "volume": null
+              },
+              {
+                "close": 1,
+                "high": 1,
+                "low": 1,
+                "open": 1,
+                "timestamp": "2026-11-09T14:36:00Z",
+                "volume": null
+              },
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:37:00Z",
+                "volume": null
+              },
+              {
+                "close": 19,
+                "high": 19,
+                "low": 19,
+                "open": 19,
+                "timestamp": "2026-11-09T14:38:00Z",
+                "volume": null
+              },
+              {
+                "close": 100,
+                "high": 100,
+                "low": 100,
+                "open": 100,
+                "timestamp": "2026-11-09T14:39:00Z",
+                "volume": null
+              },
+              {
+                "close": 1,
+                "high": 1,
+                "low": 1,
+                "open": 1,
+                "timestamp": "2026-11-09T14:40:00Z",
+                "volume": null
+              },
+              {
+                "close": 1,
+                "high": 1,
+                "low": 1,
+                "open": 1,
+                "timestamp": "2026-11-09T14:41:00Z",
+                "volume": null
+              },
+              {
+                "close": 110,
+                "high": 110,
+                "low": 110,
+                "open": 110,
+                "timestamp": "2026-11-09T14:42:00Z",
+                "volume": null
+              }
+            ],
+            "excluded_outside_session": [],
+            "indicators": [],
+            "sma": {
+              "long_window": 3,
+              "short_window": 2,
+              "values": [
+                {
+                  "long": null,
+                  "short": null,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:30:00Z"
+                },
+                {
+                  "long": null,
+                  "short": 11.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:31:00Z"
+                },
+                {
+                  "long": 10,
+                  "short": 8.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:32:00Z"
+                },
+                {
+                  "long": 10,
+                  "short": 10,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:33:00Z"
+                },
+                {
+                  "long": 13,
+                  "short": 16,
+                  "signal": "up",
+                  "timestamp": "2026-11-09T14:34:00Z"
+                },
+                {
+                  "long": 13,
+                  "short": 13,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:35:00Z"
+                },
+                {
+                  "long": 9,
+                  "short": 4,
+                  "signal": "down",
+                  "timestamp": "2026-11-09T14:36:00Z"
+                },
+                {
+                  "long": 7,
+                  "short": 7,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:37:00Z"
+                },
+                {
+                  "long": 11,
+                  "short": 16,
+                  "signal": "up",
+                  "timestamp": "2026-11-09T14:38:00Z"
+                },
+                {
+                  "long": 44,
+                  "short": 59.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:39:00Z"
+                },
+                {
+                  "long": 40,
+                  "short": 50.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:40:00Z"
+                },
+                {
+                  "long": 34,
+                  "short": 1,
+                  "signal": "down",
+                  "timestamp": "2026-11-09T14:41:00Z"
+                },
+                {
+                  "long": 37.333333333333336,
+                  "short": 55.5,
+                  "signal": "up",
+                  "timestamp": "2026-11-09T14:42:00Z"
+                }
+              ]
+            },
+            "status": {
+              "2026-11-09T14:30:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:31:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:31:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:32:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:32:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:33:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:33:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:34:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:34:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:35:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:35:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:36:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:36:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:37:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:37:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:38:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:38:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:39:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:39:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:40:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:40:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:41:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:41:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:42:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:42:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:43:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              }
+            },
+            "symbol": "AAPL",
+            "timeframe": "1m"
+          },
+          "complete": true,
+          "created_at": "2026-11-09T14:43:01Z",
+          "decision_time": "2026-11-09T14:43:00Z",
+          "indicators": {
+            "at_candle": {
+              "long": 37.333333333333336,
+              "short": 55.5,
+              "signal": "up",
+              "timestamp": "2026-11-09T14:42:00Z"
+            },
+            "long_window": 3,
+            "short_window": 2
+          },
+          "interval": "1m",
+          "kind": "test",
+          "knowledge": {
+            "receipt_cutoff": 17,
+            "receipt_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+          "observations": [
+            {
+              "observation_id": 1,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234610000"
+              },
+              "receipt_id": 1,
+              "receipt_time": "2026-11-09T14:30:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234610000\"",
+              "source_time_ms": 1794234610000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 2,
+              "payload": {
+                "id": "AAPL",
+                "price": 10,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234670000"
+              },
+              "receipt_id": 2,
+              "receipt_time": "2026-11-09T14:31:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234670000\"",
+              "source_time_ms": 1794234670000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 3,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234730000"
+              },
+              "receipt_id": 3,
+              "receipt_time": "2026-11-09T14:32:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234730000\"",
+              "source_time_ms": 1794234730000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 4,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234790000"
+              },
+              "receipt_id": 4,
+              "receipt_time": "2026-11-09T14:33:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234790000\"",
+              "source_time_ms": 1794234790000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 5,
+              "payload": {
+                "id": "AAPL",
+                "price": 19,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234850000"
+              },
+              "receipt_id": 5,
+              "receipt_time": "2026-11-09T14:34:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234850000\"",
+              "source_time_ms": 1794234850000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 6,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234910000"
+              },
+              "receipt_id": 6,
+              "receipt_time": "2026-11-09T14:35:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234910000\"",
+              "source_time_ms": 1794234910000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 7,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234950000"
+              },
+              "receipt_id": 7,
+              "receipt_time": "2026-11-09T14:35:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234950000\"",
+              "source_time_ms": 1794234950000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 8,
+              "payload": {
+                "id": "AAPL",
+                "price": 1,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235010000"
+              },
+              "receipt_id": 8,
+              "receipt_time": "2026-11-09T14:36:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235010000\"",
+              "source_time_ms": 1794235010000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 9,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235070000"
+              },
+              "receipt_id": 9,
+              "receipt_time": "2026-11-09T14:37:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235070000\"",
+              "source_time_ms": 1794235070000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 10,
+              "payload": {
+                "id": "AAPL",
+                "price": 19,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235130000"
+              },
+              "receipt_id": 10,
+              "receipt_time": "2026-11-09T14:38:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235130000\"",
+              "source_time_ms": 1794235130000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 11,
+              "payload": {
+                "id": "AAPL",
+                "price": 100,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235150000"
+              },
+              "receipt_id": 11,
+              "receipt_time": "2026-11-09T14:39:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235150000\"",
+              "source_time_ms": 1794235150000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 11,
+              "payload": {
+                "id": "AAPL",
+                "price": 100,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235150000"
+              },
+              "receipt_id": 12,
+              "receipt_time": "2026-11-09T14:39:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235150000\"",
+              "source_time_ms": 1794235150000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 12,
+              "payload": {
+                "id": "AAPL",
+                "price": 100,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235190000"
+              },
+              "receipt_id": 13,
+              "receipt_time": "2026-11-09T14:39:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235190000\"",
+              "source_time_ms": 1794235190000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 13,
+              "payload": {
+                "id": "AAPL",
+                "price": 1,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235250000"
+              },
+              "receipt_id": 14,
+              "receipt_time": "2026-11-09T14:40:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235250000\"",
+              "source_time_ms": 1794235250000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 14,
+              "payload": {
+                "id": "AAPL",
+                "price": 1,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235310000"
+              },
+              "receipt_id": 15,
+              "receipt_time": "2026-11-09T14:41:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235310000\"",
+              "source_time_ms": 1794235310000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 15,
+              "payload": {
+                "id": "AAPL",
+                "price": 110,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235330000"
+              },
+              "receipt_id": 16,
+              "receipt_time": "2026-11-09T14:42:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235330000\"",
+              "source_time_ms": 1794235330000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 16,
+              "payload": {
+                "id": "AAPL",
+                "price": 110,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235370000"
+              },
+              "receipt_id": 17,
+              "receipt_time": "2026-11-09T14:42:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235370000\"",
+              "source_time_ms": 1794235370000,
+              "ticker": "AAPL"
+            }
+          ],
+          "order_eligible": false,
+          "order_size": 1,
+          "reasons": [],
+          "revisions": [],
+          "snapshot_id": "4195523c-cd92-4bfb-ad30-541123de1643",
+          "symbol": "AAPL",
+          "sha256": "b898435de7aad7c1099361868426457d868cfc1520f5d2711d795cfe39326fe3"
+        },
+        "execution": {
+          "cash_cents": 101000,
+          "shares": 0,
+          "decision_id": "509ec4c2-324b-43d5-ae23-1537f6ed8ce4",
+          "fill_id": null,
+          "reason": "Review/Python gate: Reviewer rejected: reject_unsupported_signal",
+          "valuation": {
+            "equity": 1010,
+            "realized": 10,
+            "unrealized": 0,
+            "mark_time": "2026-11-09T14:42:10Z",
+            "mark_source": "yahoo observed fill (rounded cents)",
+            "valuation_status": "closed"
+          }
+        },
+        "order": null,
+        "fill": null
+      }
+    },
+    "2026-11-09T14:41:00Z": {
+      "observations_at_cutoff": [
+        {
+          "receipt_id": 1,
+          "observation_id": 1,
+          "receipt_time": "2026-11-09T14:30:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794234610000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234610000
+        },
+        {
+          "receipt_id": 2,
+          "observation_id": 2,
+          "receipt_time": "2026-11-09T14:31:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 10, \"time\": \"1794234670000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234670000
+        },
+        {
+          "receipt_id": 3,
+          "observation_id": 3,
+          "receipt_time": "2026-11-09T14:32:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234730000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234730000
+        },
+        {
+          "receipt_id": 4,
+          "observation_id": 4,
+          "receipt_time": "2026-11-09T14:33:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794234790000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234790000
+        },
+        {
+          "receipt_id": 5,
+          "observation_id": 5,
+          "receipt_time": "2026-11-09T14:34:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 19, \"time\": \"1794234850000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234850000
+        },
+        {
+          "receipt_id": 6,
+          "observation_id": 6,
+          "receipt_time": "2026-11-09T14:35:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234910000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234910000
+        },
+        {
+          "receipt_id": 7,
+          "observation_id": 7,
+          "receipt_time": "2026-11-09T14:35:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234950000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234950000
+        },
+        {
+          "receipt_id": 8,
+          "observation_id": 8,
+          "receipt_time": "2026-11-09T14:36:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 1, \"time\": \"1794235010000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235010000
+        },
+        {
+          "receipt_id": 9,
+          "observation_id": 9,
+          "receipt_time": "2026-11-09T14:37:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794235070000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235070000
+        },
+        {
+          "receipt_id": 10,
+          "observation_id": 10,
+          "receipt_time": "2026-11-09T14:38:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 19, \"time\": \"1794235130000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235130000
+        },
+        {
+          "receipt_id": 11,
+          "observation_id": 11,
+          "receipt_time": "2026-11-09T14:39:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 100, \"time\": \"1794235150000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235150000
+        },
+        {
+          "receipt_id": 12,
+          "observation_id": 11,
+          "receipt_time": "2026-11-09T14:39:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 100, \"time\": \"1794235150000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235150000
+        },
+        {
+          "receipt_id": 13,
+          "observation_id": 12,
+          "receipt_time": "2026-11-09T14:39:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 100, \"time\": \"1794235190000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235190000
+        },
+        {
+          "receipt_id": 14,
+          "observation_id": 13,
+          "receipt_time": "2026-11-09T14:40:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 1, \"time\": \"1794235250000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235250000
+        },
+        {
+          "receipt_id": 15,
+          "observation_id": 14,
+          "receipt_time": "2026-11-09T14:41:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 1, \"time\": \"1794235310000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235310000
+        }
+      ],
+      "job": {
+        "id": "3bc3403e-3310-41bf-b859-2396e3517269",
+        "control_id": "0ab59701-07a9-43bd-a7a5-41a7ba22882b",
+        "generation": 1,
+        "account_id": "automation-test",
+        "strategy": "sma-cross-v1:2:3",
+        "symbol": "AAPL",
+        "interval": "1m",
+        "candle": "2026-11-09T14:41:00Z",
+        "snapshot_id": "f56c65d4-1ee9-4b38-808a-aec02c6c4ab5",
+        "decision_id": "f93e0504-9010-4178-98c0-ee35345c6bee",
+        "status": "filled",
+        "reason": null,
+        "order_id": 2,
+        "fill_id": 2,
+        "created_at": "2026-11-09T14:42:01Z",
+        "expires_at": "2026-11-09T14:44:00+00:00",
+        "result_json": "{\"cash_cents\": 101000, \"shares\": 0, \"fill_id\": 2, \"decision_id\": \"f93e0504-9010-4178-98c0-ee35345c6bee\", \"reason\": null, \"valuation\": {\"equity\": 1010.0, \"realized\": 10.0, \"unrealized\": 0.0, \"mark_time\": \"2026-11-09T14:42:10Z\", \"mark_source\": \"yahoo observed fill (rounded cents)\", \"valuation_status\": \"closed\"}}",
+        "decision": {
+          "answers": {
+            "action": "close",
+            "crossover": "down",
+            "evidence": "sufficient"
+          },
+          "chart_range": {
+            "from": "2026-11-09T14:30:00Z",
+            "to": "2026-11-09T14:41:00Z"
+          },
+          "cutoff": "2026-11-09T14:42:00Z",
+          "decision_id": "f93e0504-9010-4178-98c0-ee35345c6bee",
+          "execution_assessment": {
+            "age_seconds": 1,
+            "checked_at": "2026-11-09T14:42:01Z",
+            "eligible": false,
+            "fresh": true,
+            "max_age_seconds": 120,
+            "note": "Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.",
+            "reasons": [
+              "Snapshot provenance/completeness is execution-ineligible"
+            ]
+          },
+          "explanation": "Analyst proposed close; reviewer verdict accept. Recorded cash $900.00; 1 share(s) at $1.00 cost $1.00; held 1. Python crossover down; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+          "explanation_source": "backend recorded facts",
+          "final_check": {
+            "account_rules_pass": true,
+            "action": "close",
+            "buy_cost_cents": 100,
+            "cash_cents": 90000,
+            "chart_evidence_pass": true,
+            "configured_order_size": 1,
+            "order_eligible": false,
+            "passed": true,
+            "python_crossover": "down",
+            "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+            "reviewer_accepted": true,
+            "shares": 1,
+            "snapshot_complete": true,
+            "snapshot_order_eligible": false,
+            "strategy_rules_pass": true,
+            "strategy_version": "sma-cross-v1",
+            "unit_price_cents": 100
+          },
+          "image": {
+            "height": 560,
+            "sha256": "90c7caedac26215fafbee9f943cbe87b8f5f783b1cf165d2cf611ab8517f714d",
+            "url": "/api/decisions/f93e0504-9010-4178-98c0-ee35345c6bee/image",
+            "width": 1000
+          },
+          "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+          "model": "gpt-6-luna",
+          "model_call": "controlled_test",
+          "order_created": false,
+          "order_eligible": false,
+          "proposal": {
+            "action": "close",
+            "quantity": 1
+          },
+          "provider": "controlled-test",
+          "python_crossover": "down",
+          "questions": [
+            {
+              "choices": [
+                {
+                  "description": "Add order_size shares.",
+                  "value": "buy"
+                },
+                {
+                  "description": "Reduce holdings by order_size shares.",
+                  "value": "sell"
+                },
+                {
+                  "description": "Keep an open position.",
+                  "value": "hold"
+                },
+                {
+                  "description": "Stay flat.",
+                  "value": "wait"
+                },
+                {
+                  "description": "Exit the entire position.",
+                  "value": "close"
+                }
+              ],
+              "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+              "name": "action",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "up"
+                },
+                {
+                  "value": "down"
+                },
+                {
+                  "value": "none"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+              "name": "crossover",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "sufficient"
+                },
+                {
+                  "value": "insufficient"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+              "name": "evidence",
+              "type": "choice"
+            }
+          ],
+          "review_required": true,
+          "roles": {
+            "analyst": {
+              "call_count": 1,
+              "completed_at": "2026-11-09T14:42:01Z",
+              "image_sha256": "90c7caedac26215fafbee9f943cbe87b8f5f783b1cf165d2cf611ab8517f714d",
+              "model": "gpt-6-luna",
+              "output": [
+                {
+                  "choice": "close",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choice": "down",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choice": "sufficient",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "provider": "controlled-test",
+              "questions": [
+                {
+                  "choices": [
+                    {
+                      "description": "Add order_size shares.",
+                      "value": "buy"
+                    },
+                    {
+                      "description": "Reduce holdings by order_size shares.",
+                      "value": "sell"
+                    },
+                    {
+                      "description": "Keep an open position.",
+                      "value": "hold"
+                    },
+                    {
+                      "description": "Stay flat.",
+                      "value": "wait"
+                    },
+                    {
+                      "description": "Exit the entire position.",
+                      "value": "close"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choices": [
+                    {
+                      "value": "up"
+                    },
+                    {
+                      "value": "down"
+                    },
+                    {
+                      "value": "none"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choices": [
+                    {
+                      "value": "sufficient"
+                    },
+                    {
+                      "value": "insufficient"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "role": "analyst",
+              "snapshot_id": "f56c65d4-1ee9-4b38-808a-aec02c6c4ab5",
+              "snapshot_sha256": "077f4fd974e4fc3e8d5f634fbac7e1d1b1df1c600b4a38a71e562b9f6f42fef7",
+              "started_at": "2026-11-09T14:42:01Z",
+              "status": "valid_output",
+              "timeout_seconds": 30,
+              "validation": {
+                "action_reason": null,
+                "evidence_sufficient": true,
+                "recapture_required": false,
+                "valid": true,
+                "visual_matches_python": true
+              },
+              "validation_status": "valid"
+            },
+            "reviewer": {
+              "call_count": 1,
+              "completed_at": "2026-11-09T14:42:01Z",
+              "image_sha256": "90c7caedac26215fafbee9f943cbe87b8f5f783b1cf165d2cf611ab8517f714d",
+              "model": "gpt-6-luna",
+              "output": [
+                {
+                  "choice": "accept",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "provider": "controlled-test",
+              "questions": [
+                {
+                  "choices": [
+                    {
+                      "value": "accept"
+                    },
+                    {
+                      "value": "reject_insufficient_cash"
+                    },
+                    {
+                      "value": "reject_insufficient_position"
+                    },
+                    {
+                      "value": "reject_unsupported_signal"
+                    },
+                    {
+                      "value": "reject_unreadable_evidence"
+                    },
+                    {
+                      "value": "reject_invalid_proposal"
+                    }
+                  ],
+                  "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "role": "reviewer",
+              "snapshot_id": "f56c65d4-1ee9-4b38-808a-aec02c6c4ab5",
+              "snapshot_sha256": "077f4fd974e4fc3e8d5f634fbac7e1d1b1df1c600b4a38a71e562b9f6f42fef7",
+              "started_at": "2026-11-09T14:42:01Z",
+              "status": "valid_output",
+              "timeout_seconds": 30,
+              "verdict": "accept"
+            }
+          },
+          "snapshot_id": "f56c65d4-1ee9-4b38-808a-aec02c6c4ab5",
+          "snapshot_sha256": "077f4fd974e4fc3e8d5f634fbac7e1d1b1df1c600b4a38a71e562b9f6f42fef7",
+          "status": "valid",
+          "validation": {
+            "action_reason": null,
+            "evidence_sufficient": true,
+            "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+            "recapture_required": false,
+            "reviewer_accepted": true,
+            "valid": true,
+            "visual_matches_python": true
+          }
+        },
+        "snapshot": {
+          "account": {
+            "account_id": "automation-test",
+            "cash": 900,
+            "cash_cents": 90000,
+            "currency": "USD",
+            "fills": [
+              {
+                "decision_id": "fcb3b507-755a-4ffb-a6ca-95c31427def7",
+                "executed_at": "2026-11-09T14:39:10Z",
+                "fee_cents": 0,
+                "id": 1,
+                "observation_id": 11,
+                "order_id": 1,
+                "price_cents": 10000,
+                "processed_at": "2026-11-09T14:39:10Z",
+                "quantity": 1,
+                "receipt_id": 11,
+                "side": "buy",
+                "symbol": "AAPL"
+              }
+            ],
+            "mode": "test",
+            "pending_activity": {
+              "accepted_without_visible_fill": [],
+              "as_of": "2026-11-09T14:42:00Z",
+              "funds_reserved": false,
+              "limitation": "Cancellation/rejection transition times are not recorded. These are potentially pending orders, not a definitive historical pending count; current execution must recheck the ledger."
+            },
+            "shares": 1
+          },
+          "candle": {
+            "close": 1,
+            "high": 1,
+            "low": 1,
+            "open": 1,
+            "timestamp": "2026-11-09T14:41:00Z",
+            "volume": null
+          },
+          "candle_timestamp": "2026-11-09T14:41:00Z",
+          "capture_range": {
+            "from": "2026-11-09T14:30:00Z",
+            "to": "2026-11-09T14:41:00Z"
+          },
+          "chart": {
+            "candles": [
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:30:00Z",
+                "volume": null
+              },
+              {
+                "close": 10,
+                "high": 10,
+                "low": 10,
+                "open": 10,
+                "timestamp": "2026-11-09T14:31:00Z",
+                "volume": null
+              },
+              {
+                "close": 7,
+                "high": 7,
+                "low": 7,
+                "open": 7,
+                "timestamp": "2026-11-09T14:32:00Z",
+                "volume": null
+              },
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:33:00Z",
+                "volume": null
+              },
+              {
+                "close": 19,
+                "high": 19,
+                "low": 19,
+                "open": 19,
+                "timestamp": "2026-11-09T14:34:00Z",
+                "volume": null
+              },
+              {
+                "close": 7,
+                "high": 7,
+                "low": 7,
+                "open": 7,
+                "timestamp": "2026-11-09T14:35:00Z",
+                "volume": null
+              },
+              {
+                "close": 1,
+                "high": 1,
+                "low": 1,
+                "open": 1,
+                "timestamp": "2026-11-09T14:36:00Z",
+                "volume": null
+              },
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:37:00Z",
+                "volume": null
+              },
+              {
+                "close": 19,
+                "high": 19,
+                "low": 19,
+                "open": 19,
+                "timestamp": "2026-11-09T14:38:00Z",
+                "volume": null
+              },
+              {
+                "close": 100,
+                "high": 100,
+                "low": 100,
+                "open": 100,
+                "timestamp": "2026-11-09T14:39:00Z",
+                "volume": null
+              },
+              {
+                "close": 1,
+                "high": 1,
+                "low": 1,
+                "open": 1,
+                "timestamp": "2026-11-09T14:40:00Z",
+                "volume": null
+              },
+              {
+                "close": 1,
+                "high": 1,
+                "low": 1,
+                "open": 1,
+                "timestamp": "2026-11-09T14:41:00Z",
+                "volume": null
+              }
+            ],
+            "excluded_outside_session": [],
+            "indicators": [],
+            "sma": {
+              "long_window": 3,
+              "short_window": 2,
+              "values": [
+                {
+                  "long": null,
+                  "short": null,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:30:00Z"
+                },
+                {
+                  "long": null,
+                  "short": 11.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:31:00Z"
+                },
+                {
+                  "long": 10,
+                  "short": 8.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:32:00Z"
+                },
+                {
+                  "long": 10,
+                  "short": 10,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:33:00Z"
+                },
+                {
+                  "long": 13,
+                  "short": 16,
+                  "signal": "up",
+                  "timestamp": "2026-11-09T14:34:00Z"
+                },
+                {
+                  "long": 13,
+                  "short": 13,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:35:00Z"
+                },
+                {
+                  "long": 9,
+                  "short": 4,
+                  "signal": "down",
+                  "timestamp": "2026-11-09T14:36:00Z"
+                },
+                {
+                  "long": 7,
+                  "short": 7,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:37:00Z"
+                },
+                {
+                  "long": 11,
+                  "short": 16,
+                  "signal": "up",
+                  "timestamp": "2026-11-09T14:38:00Z"
+                },
+                {
+                  "long": 44,
+                  "short": 59.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:39:00Z"
+                },
+                {
+                  "long": 40,
+                  "short": 50.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:40:00Z"
+                },
+                {
+                  "long": 34,
+                  "short": 1,
+                  "signal": "down",
+                  "timestamp": "2026-11-09T14:41:00Z"
+                }
+              ]
+            },
+            "status": {
+              "2026-11-09T14:30:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:31:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:31:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:32:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:32:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:33:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:33:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:34:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:34:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:35:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:35:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:36:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:36:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:37:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:37:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:38:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:38:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:39:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:39:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:40:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:40:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:41:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:41:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:42:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              }
+            },
+            "symbol": "AAPL",
+            "timeframe": "1m"
+          },
+          "complete": true,
+          "created_at": "2026-11-09T14:42:01Z",
+          "decision_time": "2026-11-09T14:42:00Z",
+          "indicators": {
+            "at_candle": {
+              "long": 34,
+              "short": 1,
+              "signal": "down",
+              "timestamp": "2026-11-09T14:41:00Z"
+            },
+            "long_window": 3,
+            "short_window": 2
+          },
+          "interval": "1m",
+          "kind": "test",
+          "knowledge": {
+            "receipt_cutoff": 15,
+            "receipt_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+          "observations": [
+            {
+              "observation_id": 1,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234610000"
+              },
+              "receipt_id": 1,
+              "receipt_time": "2026-11-09T14:30:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234610000\"",
+              "source_time_ms": 1794234610000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 2,
+              "payload": {
+                "id": "AAPL",
+                "price": 10,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234670000"
+              },
+              "receipt_id": 2,
+              "receipt_time": "2026-11-09T14:31:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234670000\"",
+              "source_time_ms": 1794234670000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 3,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234730000"
+              },
+              "receipt_id": 3,
+              "receipt_time": "2026-11-09T14:32:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234730000\"",
+              "source_time_ms": 1794234730000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 4,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234790000"
+              },
+              "receipt_id": 4,
+              "receipt_time": "2026-11-09T14:33:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234790000\"",
+              "source_time_ms": 1794234790000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 5,
+              "payload": {
+                "id": "AAPL",
+                "price": 19,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234850000"
+              },
+              "receipt_id": 5,
+              "receipt_time": "2026-11-09T14:34:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234850000\"",
+              "source_time_ms": 1794234850000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 6,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234910000"
+              },
+              "receipt_id": 6,
+              "receipt_time": "2026-11-09T14:35:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234910000\"",
+              "source_time_ms": 1794234910000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 7,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234950000"
+              },
+              "receipt_id": 7,
+              "receipt_time": "2026-11-09T14:35:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234950000\"",
+              "source_time_ms": 1794234950000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 8,
+              "payload": {
+                "id": "AAPL",
+                "price": 1,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235010000"
+              },
+              "receipt_id": 8,
+              "receipt_time": "2026-11-09T14:36:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235010000\"",
+              "source_time_ms": 1794235010000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 9,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235070000"
+              },
+              "receipt_id": 9,
+              "receipt_time": "2026-11-09T14:37:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235070000\"",
+              "source_time_ms": 1794235070000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 10,
+              "payload": {
+                "id": "AAPL",
+                "price": 19,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235130000"
+              },
+              "receipt_id": 10,
+              "receipt_time": "2026-11-09T14:38:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235130000\"",
+              "source_time_ms": 1794235130000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 11,
+              "payload": {
+                "id": "AAPL",
+                "price": 100,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235150000"
+              },
+              "receipt_id": 11,
+              "receipt_time": "2026-11-09T14:39:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235150000\"",
+              "source_time_ms": 1794235150000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 11,
+              "payload": {
+                "id": "AAPL",
+                "price": 100,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235150000"
+              },
+              "receipt_id": 12,
+              "receipt_time": "2026-11-09T14:39:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235150000\"",
+              "source_time_ms": 1794235150000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 12,
+              "payload": {
+                "id": "AAPL",
+                "price": 100,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235190000"
+              },
+              "receipt_id": 13,
+              "receipt_time": "2026-11-09T14:39:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235190000\"",
+              "source_time_ms": 1794235190000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 13,
+              "payload": {
+                "id": "AAPL",
+                "price": 1,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235250000"
+              },
+              "receipt_id": 14,
+              "receipt_time": "2026-11-09T14:40:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235250000\"",
+              "source_time_ms": 1794235250000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 14,
+              "payload": {
+                "id": "AAPL",
+                "price": 1,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235310000"
+              },
+              "receipt_id": 15,
+              "receipt_time": "2026-11-09T14:41:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235310000\"",
+              "source_time_ms": 1794235310000,
+              "ticker": "AAPL"
+            }
+          ],
+          "order_eligible": false,
+          "order_size": 1,
+          "reasons": [],
+          "revisions": [],
+          "snapshot_id": "f56c65d4-1ee9-4b38-808a-aec02c6c4ab5",
+          "symbol": "AAPL",
+          "sha256": "077f4fd974e4fc3e8d5f634fbac7e1d1b1df1c600b4a38a71e562b9f6f42fef7"
+        },
+        "execution": {
+          "cash_cents": 101000,
+          "shares": 0,
+          "fill_id": 2,
+          "decision_id": "f93e0504-9010-4178-98c0-ee35345c6bee",
+          "reason": null,
+          "valuation": {
+            "equity": 1010,
+            "realized": 10,
+            "unrealized": 0,
+            "mark_time": "2026-11-09T14:42:10Z",
+            "mark_source": "yahoo observed fill (rounded cents)",
+            "valuation_status": "closed"
+          }
+        },
+        "order": {
+          "id": 2,
+          "account_id": "automation-test",
+          "request_id": "automation:3bc3403e-3310-41bf-b859-2396e3517269",
+          "symbol": "AAPL",
+          "action": "close",
+          "side": "sell",
+          "quantity": 1,
+          "requested_quantity_json": "null",
+          "submitted_at": "2026-11-09T14:42:01Z",
+          "after_receipt": 15,
+          "status": "filled",
+          "rejection_reason": null,
+          "decision_id": "f93e0504-9010-4178-98c0-ee35345c6bee"
+        },
+        "fill": {
+          "id": 2,
+          "order_id": 2,
+          "observation_id": 15,
+          "receipt_id": 16,
+          "price_cents": 11000,
+          "quantity": 1,
+          "fee_cents": 0,
+          "executed_at": "2026-11-09T14:42:10Z",
+          "processed_at": "2026-11-09T14:42:10Z",
+          "decision_id": "f93e0504-9010-4178-98c0-ee35345c6bee"
+        }
+      }
+    },
+    "2026-11-09T14:38:00Z": {
+      "observations_at_cutoff": [
+        {
+          "receipt_id": 1,
+          "observation_id": 1,
+          "receipt_time": "2026-11-09T14:30:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794234610000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234610000
+        },
+        {
+          "receipt_id": 2,
+          "observation_id": 2,
+          "receipt_time": "2026-11-09T14:31:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 10, \"time\": \"1794234670000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234670000
+        },
+        {
+          "receipt_id": 3,
+          "observation_id": 3,
+          "receipt_time": "2026-11-09T14:32:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234730000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234730000
+        },
+        {
+          "receipt_id": 4,
+          "observation_id": 4,
+          "receipt_time": "2026-11-09T14:33:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794234790000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234790000
+        },
+        {
+          "receipt_id": 5,
+          "observation_id": 5,
+          "receipt_time": "2026-11-09T14:34:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 19, \"time\": \"1794234850000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234850000
+        },
+        {
+          "receipt_id": 6,
+          "observation_id": 6,
+          "receipt_time": "2026-11-09T14:35:10Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234910000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234910000
+        },
+        {
+          "receipt_id": 7,
+          "observation_id": 7,
+          "receipt_time": "2026-11-09T14:35:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 7, \"time\": \"1794234950000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794234950000
+        },
+        {
+          "receipt_id": 8,
+          "observation_id": 8,
+          "receipt_time": "2026-11-09T14:36:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 1, \"time\": \"1794235010000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235010000
+        },
+        {
+          "receipt_id": 9,
+          "observation_id": 9,
+          "receipt_time": "2026-11-09T14:37:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 13, \"time\": \"1794235070000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235070000
+        },
+        {
+          "receipt_id": 10,
+          "observation_id": 10,
+          "receipt_time": "2026-11-09T14:38:50Z",
+          "decoded_message_json": "{\"id\": \"AAPL\", \"price\": 19, \"time\": \"1794235130000\", \"test_data\": \"OFFLINE SMOKETEST constructed events\"}",
+          "source_time_ms": 1794235130000
+        }
+      ],
+      "job": {
+        "id": "00611cc5-8a6a-44fc-ba71-7e92355eef3b",
+        "control_id": "0ab59701-07a9-43bd-a7a5-41a7ba22882b",
+        "generation": 1,
+        "account_id": "automation-test",
+        "strategy": "sma-cross-v1:2:3",
+        "symbol": "AAPL",
+        "interval": "1m",
+        "candle": "2026-11-09T14:38:00Z",
+        "snapshot_id": "bbee1854-6784-4689-b426-51f34dd34491",
+        "decision_id": "fcb3b507-755a-4ffb-a6ca-95c31427def7",
+        "status": "filled",
+        "reason": null,
+        "order_id": 1,
+        "fill_id": 1,
+        "created_at": "2026-11-09T14:39:01Z",
+        "expires_at": "2026-11-09T14:41:00+00:00",
+        "result_json": "{\"cash_cents\": 90000, \"shares\": 1, \"fill_id\": 1, \"decision_id\": \"fcb3b507-755a-4ffb-a6ca-95c31427def7\", \"reason\": null, \"valuation\": {\"equity\": 1000.0, \"realized\": 0.0, \"unrealized\": 0.0, \"mark_time\": \"2026-11-09T14:39:10Z\", \"mark_source\": \"yahoo observed fill (rounded cents)\", \"valuation_status\": \"available\"}}",
+        "decision": {
+          "answers": {
+            "action": "buy",
+            "crossover": "up",
+            "evidence": "sufficient"
+          },
+          "chart_range": {
+            "from": "2026-11-09T14:30:00Z",
+            "to": "2026-11-09T14:38:00Z"
+          },
+          "cutoff": "2026-11-09T14:39:00Z",
+          "decision_id": "fcb3b507-755a-4ffb-a6ca-95c31427def7",
+          "execution_assessment": {
+            "age_seconds": 1,
+            "checked_at": "2026-11-09T14:39:01Z",
+            "eligible": false,
+            "fresh": true,
+            "max_age_seconds": 120,
+            "note": "Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.",
+            "reasons": [
+              "Snapshot provenance/completeness is execution-ineligible"
+            ]
+          },
+          "explanation": "Analyst proposed buy; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+          "explanation_source": "backend recorded facts",
+          "final_check": {
+            "account_rules_pass": true,
+            "action": "buy",
+            "buy_cost_cents": 1900,
+            "cash_cents": 100000,
+            "chart_evidence_pass": true,
+            "configured_order_size": 1,
+            "order_eligible": false,
+            "passed": true,
+            "python_crossover": "up",
+            "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+            "reviewer_accepted": true,
+            "shares": 0,
+            "snapshot_complete": true,
+            "snapshot_order_eligible": false,
+            "strategy_rules_pass": true,
+            "strategy_version": "sma-cross-v1",
+            "unit_price_cents": 1900
+          },
+          "image": {
+            "height": 560,
+            "sha256": "bbc0fe2290def447361047b05177cf600777ff36de4f31f70e23c5794b111882",
+            "url": "/api/decisions/fcb3b507-755a-4ffb-a6ca-95c31427def7/image",
+            "width": 1000
+          },
+          "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+          "model": "gpt-6-luna",
+          "model_call": "controlled_test",
+          "order_created": false,
+          "order_eligible": false,
+          "proposal": {
+            "action": "buy",
+            "quantity": 1
+          },
+          "provider": "controlled-test",
+          "python_crossover": "up",
+          "questions": [
+            {
+              "choices": [
+                {
+                  "description": "Add order_size shares.",
+                  "value": "buy"
+                },
+                {
+                  "description": "Reduce holdings by order_size shares.",
+                  "value": "sell"
+                },
+                {
+                  "description": "Keep an open position.",
+                  "value": "hold"
+                },
+                {
+                  "description": "Stay flat.",
+                  "value": "wait"
+                },
+                {
+                  "description": "Exit the entire position.",
+                  "value": "close"
+                }
+              ],
+              "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+              "name": "action",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "up"
+                },
+                {
+                  "value": "down"
+                },
+                {
+                  "value": "none"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+              "name": "crossover",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "sufficient"
+                },
+                {
+                  "value": "insufficient"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+              "name": "evidence",
+              "type": "choice"
+            }
+          ],
+          "review_required": true,
+          "roles": {
+            "analyst": {
+              "call_count": 1,
+              "completed_at": "2026-11-09T14:39:01Z",
+              "image_sha256": "bbc0fe2290def447361047b05177cf600777ff36de4f31f70e23c5794b111882",
+              "model": "gpt-6-luna",
+              "output": [
+                {
+                  "choice": "buy",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choice": "up",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choice": "sufficient",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "provider": "controlled-test",
+              "questions": [
+                {
+                  "choices": [
+                    {
+                      "description": "Add order_size shares.",
+                      "value": "buy"
+                    },
+                    {
+                      "description": "Reduce holdings by order_size shares.",
+                      "value": "sell"
+                    },
+                    {
+                      "description": "Keep an open position.",
+                      "value": "hold"
+                    },
+                    {
+                      "description": "Stay flat.",
+                      "value": "wait"
+                    },
+                    {
+                      "description": "Exit the entire position.",
+                      "value": "close"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choices": [
+                    {
+                      "value": "up"
+                    },
+                    {
+                      "value": "down"
+                    },
+                    {
+                      "value": "none"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choices": [
+                    {
+                      "value": "sufficient"
+                    },
+                    {
+                      "value": "insufficient"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ],
+                  "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "role": "analyst",
+              "snapshot_id": "bbee1854-6784-4689-b426-51f34dd34491",
+              "snapshot_sha256": "4b4b56a1fe29cb7b8f675e901fc65cd485e00554eabf93711a4f0f7a178fa80f",
+              "started_at": "2026-11-09T14:39:01Z",
+              "status": "valid_output",
+              "timeout_seconds": 30,
+              "validation": {
+                "action_reason": null,
+                "evidence_sufficient": true,
+                "recapture_required": false,
+                "valid": true,
+                "visual_matches_python": true
+              },
+              "validation_status": "valid"
+            },
+            "reviewer": {
+              "call_count": 1,
+              "completed_at": "2026-11-09T14:39:01Z",
+              "image_sha256": "bbc0fe2290def447361047b05177cf600777ff36de4f31f70e23c5794b111882",
+              "model": "gpt-6-luna",
+              "output": [
+                {
+                  "choice": "accept",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "provider": "controlled-test",
+              "questions": [
+                {
+                  "choices": [
+                    {
+                      "value": "accept"
+                    },
+                    {
+                      "value": "reject_insufficient_cash"
+                    },
+                    {
+                      "value": "reject_insufficient_position"
+                    },
+                    {
+                      "value": "reject_unsupported_signal"
+                    },
+                    {
+                      "value": "reject_unreadable_evidence"
+                    },
+                    {
+                      "value": "reject_invalid_proposal"
+                    }
+                  ],
+                  "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "role": "reviewer",
+              "snapshot_id": "bbee1854-6784-4689-b426-51f34dd34491",
+              "snapshot_sha256": "4b4b56a1fe29cb7b8f675e901fc65cd485e00554eabf93711a4f0f7a178fa80f",
+              "started_at": "2026-11-09T14:39:01Z",
+              "status": "valid_output",
+              "timeout_seconds": 30,
+              "verdict": "accept"
+            }
+          },
+          "snapshot_id": "bbee1854-6784-4689-b426-51f34dd34491",
+          "snapshot_sha256": "4b4b56a1fe29cb7b8f675e901fc65cd485e00554eabf93711a4f0f7a178fa80f",
+          "status": "valid",
+          "validation": {
+            "action_reason": null,
+            "evidence_sufficient": true,
+            "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+            "recapture_required": false,
+            "reviewer_accepted": true,
+            "valid": true,
+            "visual_matches_python": true
+          }
+        },
+        "snapshot": {
+          "account": {
+            "account_id": "automation-test",
+            "cash": 1000,
+            "cash_cents": 100000,
+            "currency": "USD",
+            "fills": [],
+            "mode": "test",
+            "pending_activity": {
+              "accepted_without_visible_fill": [],
+              "as_of": "2026-11-09T14:39:00Z",
+              "funds_reserved": false,
+              "limitation": "Cancellation/rejection transition times are not recorded. These are potentially pending orders, not a definitive historical pending count; current execution must recheck the ledger."
+            },
+            "shares": 0
+          },
+          "candle": {
+            "close": 19,
+            "high": 19,
+            "low": 19,
+            "open": 19,
+            "timestamp": "2026-11-09T14:38:00Z",
+            "volume": null
+          },
+          "candle_timestamp": "2026-11-09T14:38:00Z",
+          "capture_range": {
+            "from": "2026-11-09T14:30:00Z",
+            "to": "2026-11-09T14:38:00Z"
+          },
+          "chart": {
+            "candles": [
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:30:00Z",
+                "volume": null
+              },
+              {
+                "close": 10,
+                "high": 10,
+                "low": 10,
+                "open": 10,
+                "timestamp": "2026-11-09T14:31:00Z",
+                "volume": null
+              },
+              {
+                "close": 7,
+                "high": 7,
+                "low": 7,
+                "open": 7,
+                "timestamp": "2026-11-09T14:32:00Z",
+                "volume": null
+              },
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:33:00Z",
+                "volume": null
+              },
+              {
+                "close": 19,
+                "high": 19,
+                "low": 19,
+                "open": 19,
+                "timestamp": "2026-11-09T14:34:00Z",
+                "volume": null
+              },
+              {
+                "close": 7,
+                "high": 7,
+                "low": 7,
+                "open": 7,
+                "timestamp": "2026-11-09T14:35:00Z",
+                "volume": null
+              },
+              {
+                "close": 1,
+                "high": 1,
+                "low": 1,
+                "open": 1,
+                "timestamp": "2026-11-09T14:36:00Z",
+                "volume": null
+              },
+              {
+                "close": 13,
+                "high": 13,
+                "low": 13,
+                "open": 13,
+                "timestamp": "2026-11-09T14:37:00Z",
+                "volume": null
+              },
+              {
+                "close": 19,
+                "high": 19,
+                "low": 19,
+                "open": 19,
+                "timestamp": "2026-11-09T14:38:00Z",
+                "volume": null
+              }
+            ],
+            "excluded_outside_session": [],
+            "indicators": [],
+            "sma": {
+              "long_window": 3,
+              "short_window": 2,
+              "values": [
+                {
+                  "long": null,
+                  "short": null,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:30:00Z"
+                },
+                {
+                  "long": null,
+                  "short": 11.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:31:00Z"
+                },
+                {
+                  "long": 10,
+                  "short": 8.5,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:32:00Z"
+                },
+                {
+                  "long": 10,
+                  "short": 10,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:33:00Z"
+                },
+                {
+                  "long": 13,
+                  "short": 16,
+                  "signal": "up",
+                  "timestamp": "2026-11-09T14:34:00Z"
+                },
+                {
+                  "long": 13,
+                  "short": 13,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:35:00Z"
+                },
+                {
+                  "long": 9,
+                  "short": 4,
+                  "signal": "down",
+                  "timestamp": "2026-11-09T14:36:00Z"
+                },
+                {
+                  "long": 7,
+                  "short": 7,
+                  "signal": null,
+                  "timestamp": "2026-11-09T14:37:00Z"
+                },
+                {
+                  "long": 11,
+                  "short": 16,
+                  "signal": "up",
+                  "timestamp": "2026-11-09T14:38:00Z"
+                }
+              ]
+            },
+            "status": {
+              "2026-11-09T14:30:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:31:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:31:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:32:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:32:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:33:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:33:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:34:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:34:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:35:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:35:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:36:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:36:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:37:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:37:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:38:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              },
+              "2026-11-09T14:38:00Z": {
+                "complete": true,
+                "coverage_complete": true,
+                "ended": true,
+                "expected_minutes": 1,
+                "interval_end": "2026-11-09T14:39:00Z",
+                "present_minutes": 1,
+                "session_open": "2026-11-09T14:30:00Z",
+                "underlying_volume_quality": [
+                  "unknown"
+                ],
+                "volume_known_for_present_minutes": false,
+                "volume_status": "unknown"
+              }
+            },
+            "symbol": "AAPL",
+            "timeframe": "1m"
+          },
+          "complete": true,
+          "created_at": "2026-11-09T14:39:01Z",
+          "decision_time": "2026-11-09T14:39:00Z",
+          "indicators": {
+            "at_candle": {
+              "long": 11,
+              "short": 16,
+              "signal": "up",
+              "timestamp": "2026-11-09T14:38:00Z"
+            },
+            "long_window": 3,
+            "short_window": 2
+          },
+          "interval": "1m",
+          "kind": "test",
+          "knowledge": {
+            "receipt_cutoff": 10,
+            "receipt_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+          "observations": [
+            {
+              "observation_id": 1,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234610000"
+              },
+              "receipt_id": 1,
+              "receipt_time": "2026-11-09T14:30:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234610000\"",
+              "source_time_ms": 1794234610000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 2,
+              "payload": {
+                "id": "AAPL",
+                "price": 10,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234670000"
+              },
+              "receipt_id": 2,
+              "receipt_time": "2026-11-09T14:31:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234670000\"",
+              "source_time_ms": 1794234670000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 3,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234730000"
+              },
+              "receipt_id": 3,
+              "receipt_time": "2026-11-09T14:32:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234730000\"",
+              "source_time_ms": 1794234730000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 4,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234790000"
+              },
+              "receipt_id": 4,
+              "receipt_time": "2026-11-09T14:33:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234790000\"",
+              "source_time_ms": 1794234790000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 5,
+              "payload": {
+                "id": "AAPL",
+                "price": 19,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234850000"
+              },
+              "receipt_id": 5,
+              "receipt_time": "2026-11-09T14:34:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234850000\"",
+              "source_time_ms": 1794234850000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 6,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234910000"
+              },
+              "receipt_id": 6,
+              "receipt_time": "2026-11-09T14:35:10Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234910000\"",
+              "source_time_ms": 1794234910000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 7,
+              "payload": {
+                "id": "AAPL",
+                "price": 7,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794234950000"
+              },
+              "receipt_id": 7,
+              "receipt_time": "2026-11-09T14:35:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794234950000\"",
+              "source_time_ms": 1794234950000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 8,
+              "payload": {
+                "id": "AAPL",
+                "price": 1,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235010000"
+              },
+              "receipt_id": 8,
+              "receipt_time": "2026-11-09T14:36:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235010000\"",
+              "source_time_ms": 1794235010000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 9,
+              "payload": {
+                "id": "AAPL",
+                "price": 13,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235070000"
+              },
+              "receipt_id": 9,
+              "receipt_time": "2026-11-09T14:37:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235070000\"",
+              "source_time_ms": 1794235070000,
+              "ticker": "AAPL"
+            },
+            {
+              "observation_id": 10,
+              "payload": {
+                "id": "AAPL",
+                "price": 19,
+                "test_data": "OFFLINE SMOKETEST constructed events",
+                "time": "1794235130000"
+              },
+              "receipt_id": 10,
+              "receipt_time": "2026-11-09T14:38:50Z",
+              "source": "yahoo",
+              "source_time_json": "\"1794235130000\"",
+              "source_time_ms": 1794235130000,
+              "ticker": "AAPL"
+            }
+          ],
+          "order_eligible": false,
+          "order_size": 1,
+          "reasons": [],
+          "revisions": [],
+          "snapshot_id": "bbee1854-6784-4689-b426-51f34dd34491",
+          "symbol": "AAPL",
+          "sha256": "4b4b56a1fe29cb7b8f675e901fc65cd485e00554eabf93711a4f0f7a178fa80f"
+        },
+        "execution": {
+          "cash_cents": 90000,
+          "shares": 1,
+          "fill_id": 1,
+          "decision_id": "fcb3b507-755a-4ffb-a6ca-95c31427def7",
+          "reason": null,
+          "valuation": {
+            "equity": 1000,
+            "realized": 0,
+            "unrealized": 0,
+            "mark_time": "2026-11-09T14:39:10Z",
+            "mark_source": "yahoo observed fill (rounded cents)",
+            "valuation_status": "available"
+          }
+        },
+        "order": {
+          "id": 1,
+          "account_id": "automation-test",
+          "request_id": "automation:00611cc5-8a6a-44fc-ba71-7e92355eef3b",
+          "symbol": "AAPL",
+          "action": "buy",
+          "side": "buy",
+          "quantity": 1,
+          "requested_quantity_json": "1",
+          "submitted_at": "2026-11-09T14:39:01Z",
+          "after_receipt": 10,
+          "status": "filled",
+          "rejection_reason": null,
+          "decision_id": "fcb3b507-755a-4ffb-a6ca-95c31427def7"
+        },
+        "fill": {
+          "id": 1,
+          "order_id": 1,
+          "observation_id": 11,
+          "receipt_id": 11,
+          "price_cents": 10000,
+          "quantity": 1,
+          "fee_cents": 0,
+          "executed_at": "2026-11-09T14:39:10Z",
+          "processed_at": "2026-11-09T14:39:10Z",
+          "decision_id": "fcb3b507-755a-4ffb-a6ca-95c31427def7"
+        }
+      }
+    }
+  }
+}

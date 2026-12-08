@@ -1,0 +1,46 @@
+{
+  "run": "20261201T163922-23248",
+  "status": "passed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "cases": [
+    {
+      "mode": "success",
+      "status": "valid",
+      "decision_id": "40516c35-2e5d-42f6-ae6f-c811cb47169b"
+    },
+    {
+      "mode": "veto",
+      "status": "review_rejected",
+      "decision_id": "b0f736be-e990-4252-a5b9-858d31e94f7f"
+    },
+    {
+      "mode": "malformed",
+      "status": "malformed_answer",
+      "decision_id": "479d90d7-efa6-49a0-9ec5-99fdbcf2a389"
+    },
+    {
+      "mode": "refused",
+      "status": "refused",
+      "decision_id": "fd00cf84-7edc-426d-9e97-64e05e7cc022"
+    },
+    {
+      "mode": "timeout",
+      "status": "timeout",
+      "decision_id": "6c2449cc-4146-4b52-96d8-2ebc2b517b7d"
+    },
+    {
+      "mode": "failure",
+      "status": "provider_error",
+      "decision_id": "78c57514-c28f-4c53-b0f2-57f4342a431e"
+    },
+    {
+      "mode": "stale",
+      "status": "valid",
+      "decision_id": "d7393277-4bc4-47e4-89c1-136bb0a531de"
+    }
+  ],
+  "ledger_unchanged": true,
+  "sqlite_matches": true,
+  "owned_processes_stopped": true
+}

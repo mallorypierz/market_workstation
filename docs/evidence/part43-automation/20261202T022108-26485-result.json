@@ -1,0 +1,9 @@
+{
+  "run": "20261202T022108-26485",
+  "status": "failed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "phases": {},
+  "error": "AssertionError: roundtrip: browser assertions failed; see browser.log",
+  "owned_processes_stopped": true
+}

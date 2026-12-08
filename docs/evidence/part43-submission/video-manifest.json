@@ -1,0 +1,12 @@
+{
+  "sha256": "92c30ef498f4a382acceb3ecaef7cfb5b54af2fc6865bc2bc006281ca50e038d",
+  "bytes": 11679396,
+  "duration_seconds": 55.96,
+  "status": "silent controlled draft only",
+  "audio": false,
+  "private_speech_recorded": false,
+  "agent_frame_review": "source/settings, skip/account, typed response, actual frozen chart+valid named answers, idle voice/pending caption and process caption inspected; no secrets observed",
+  "remaining": "actual audible same-session question/reply and End, final assembly/listening/all modes/access verification",
+  "cuts": "continuous browser recording with viewport jumps; pre-existing simulated outcomes explicitly labeled",
+  "tools": "existing Playwright Chromium; no installation; ffmpeg Playwright bundled executable availability checked but not used"
+}

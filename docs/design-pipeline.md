@@ -2,6 +2,8 @@
 
 Published implementation/evidence [8565d23](https://github.com/mallorypierz/market_workstation/commit/8565d239f94a356f91cbd47054e416e8bc465345); [remote CI](https://github.com/mallorypierz/market_workstation/actions/runs/44444599750) **success**; [59-second video](https://raw.githubusercontent.com/mallorypierz/market_workstation/8565d239f94a356f91cbd47054e416e8bc465345/docs/evidence/part-4.2-demo.webm) verified by unauthenticated full download and matching SHA256. The exact committed checkout passed tests/build/browser checks with reused local dependencies. Student review and Canvas upload remain the student’s actions.
 
+Part 4.3 audit (December 1, 2026): [requirement/evidence checklist](part-4.3-checklist.md). Existing snapshot → PNG → analyst/reviewer → Python gate → simulated order/later fill is retained. Voice reads a selected recorded decision and linked outcomes; it has historical student-heard live evidence. A grounded text chatbot is not implemented. Only audit documentation/checks are authorized; no architecture or application code changed.
+
 Current implementation: local Yahoo subscription -> SQLite -> Python aggregation -> FastAPI HTTP/WebSocket -> Vue candlesticks. Synthetic CSV is an explicitly selectable practice source. Read [live-dashboard.md](live-dashboard.md) for the pre-edit trace, protocol and limitations.
 
 ```text
@@ -144,3 +146,23 @@ Read-only source snapshot or explicitly labeled daily bars → frozen input/conf
 Part4.2 backtest UI: dataset catalog → validated Vue form → strict FastAPI request → frozen isolated Python evaluation → SQLite result → saved-result GET → candle/SMA/marker and equity charts plus frozen decision/order/fill inspection. Refresh/restart reads persisted results. Source captures and live paper account remain separate. See docs/backtesting.md for empty/unavailable states and browser evidence.
 
 Submission evidence boundary: constructed correctness receipts → isolated deterministic strategy/backtest → SQLite/browser assertions is separate from saved real Yahoo daily-bar evaluation and earlier Part4.1 live captures. The59-second recording shows actual saved app results with narration captions, not a fresh live-feed claim. The report documents receipt-prefix causality, next-open historical execution, no parameter optimization, survivorship/selection bias and the small one-symbol sample. See part-4.2-evidence.md for observed checks and pending publication.
+
+## Part 4.3 decision-path verification — December 1, 2026
+
+[Current contract](part-4.3-decisions.md): immutable snapshot now includes accepted orders without a visible fill at the receipt/time cutoff, labeled potentially pending because cancellation timestamps are unavailable. The reviewer still checks frozen policy; a separate response-time assessment denies stale/future execution eligibility. Provider JSON limits and strict parsing fail closed without truncating facts. AskChart uses DecisionReview.vue to show actual categories, Python reasons and preliminary eligibility. No paper execution, accounting, model migration or schema change was introduced.
+
+## Part 4.3 reviewed automation checks (December 1)
+
+[Step3 contract](part-4.3-automation.md) retains recorder → completed SMA → snapshot/PNG → analyst/reviewer → Python gate → existing paper order/later receipt/fill → P&L. Both submission and fill check current funds/shares/competing pending orders, generation, age and saved evidence identity. Fill source time must lie between decision close and receipt; original later-receipt/nonrevision rules and atomic accounting remain. Scope changes fence in-flight calls. UI joins actual order/fill records and Python valuation to the proposal; explicit analysis-stage explanation is not model rationale. Browser scheduling requires an open dashboard; pending fills remain backend-owned until acknowledged Stop/expiry. Controlled tests are separate from live-provider evidence and Part4.2's model-independent isolated strategy.
+
+## Grounded text conversation (December 3)
+
+[Text chat](part-4.3-chat.md) reuses voice's query-only SQLite transaction/selected-record summary. Python adds current recorded account/P&L, source age, saved indicators and a context digest. Frozen decision facts and later account-at-chat-start remain separate. FastAPI accepts only decision ID or question/turn; bounded history/context stay server-owned in memory. Vue escapes all transcript text and resets on its own decision selection/explicit refresh, discarding late replies. Responses API receives fixed instructions/evidence/history with no tools; answers cannot execute or replace facts. This is separate from decision/reviewer and live voice contracts. Context is not a continuously updating market feed; present live-model quality remains unverified.
+
+## Frozen image trace (December 4)
+
+[Step5](part-4.3-vision.md) retains snapshot → browser chart export → actual PNG input for analyst and reviewer → deterministic Python validation. Capture now labels the image itself and result UI joins immutable saved PNG with answers/time/digests/model identity. Browser capture time is untrusted descriptive metadata; freshness still uses the decision/market clock. Existing PNG bounds/checks and legacy compatibility remain. No image bytes or model answer can directly execute orders; arbitrary forged metadata is not pixel-content proof.
+
+Part4.3 step6: [voice lifecycle/context contract](part-4.3-voice.md). Read-only snapshot+linked outcomes freeze at session start; later fills require End/restart. Explicit context identity/as-of, bounded captions, canceled ICE work and generation checks prevent late startup results from restoring local media after End. Browser cancellation cannot guarantee upstream session finalization.
+
+December5 submission preparation: [Part4.3 draft](../report.md) and [export/video evidence](part-4.3-submission.md) document the completed observations→frozen evidence→review→Python gate→simulated outcome path. Text/voice receive read-only server evidence with explicit as-of boundaries; frozen chart PNG is sent to both model roles. Controlled integration and historical live observations remain separate from pending current live-provider verification. The Part4.2 published design is preserved in its archive.

@@ -1,5 +1,7 @@
 # Analyst and reviewer decisions
 
+December 1, 2026 update: see the [current decision-path contract](part-4.3-decisions.md). Frozen policy validity is separate from response-time execution eligibility; stale/future context is never eligible. The chart UI now explicitly presents proposal, reviewer, final checks and exact reasons.
+
 POST `/api/decisions` now runs the analyst and reviewer separately under the existing decision ID. No agent is granted order execution or database-write tools. The endpoint remains a local paper-account analysis endpoint. Reused prompt: [11-add-agent-review.md](../prompts/11-add-agent-review.md).
 
 ## Request trace and stored inspection

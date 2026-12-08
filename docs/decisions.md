@@ -1,5 +1,7 @@
 # Frozen paper-account decisions
 
+Current Part 4.3 decision-path contract and controlled verification: [decision path](part-4.3-decisions.md). The December 1 extension adds causal potentially-pending activity, bounded provider input/strict JSON parsing, precise review reasons and response-time freshness eligibility. Prior evidence below remains historical.
+
 This authorized extension proposes an action; it never submits, fills or changes a paper order. The existing execution function is not called by any decision route. Python supplies recorded facts, the provider supplies one choice, and Python validates it. Reused prompt: [10-add-decision-api.md](../prompts/10-add-decision-api.md).
 
 ## Separate freeze, inspect and ask operations

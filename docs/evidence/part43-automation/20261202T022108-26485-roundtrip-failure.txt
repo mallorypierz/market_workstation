@@ -1,0 +1,30 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).toBe(expected) // Object.is equality
+
+Expected: "no_order"
+Received: undefined
+
+Call Log:
+- Timeout 20000ms exceeded while waiting on the predicate
+    at captureRawStack (/Users/mallorypierz/Documents/market_workstation/frontend/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/Users/mallorypierz/Documents/market_workstation/frontend/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toBe (/Users/mallorypierz/Documents/market_workstation/frontend/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at candle (/Users/mallorypierz/Documents/market_workstation/frontend/tests/automation-check.mjs:31:108)
+    at async file:///Users/mallorypierz/Documents/market_workstation/frontend/tests/automation-check.mjs:34:4 {
+  matcherResult: {
+    pass: false,
+    message: 'expect(received).toBe(expected) // Object.is equality\n' +
+      '\n' +
+      'Expected: "no_order"\n' +
+      'Received: undefined\n' +
+      '\n' +
+      'Call Log:\n' +
+      '- Timeout 20000ms exceeded while waiting on the predicate',
+    name: 'toBe'
+  }
+}
+
+Node.js v24.20.0

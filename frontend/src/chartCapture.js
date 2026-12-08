@@ -37,7 +37,15 @@ export async function captureChart(host,snapshot) {
     }
     chart.timeScale().fitContent()
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
-    const png=chart.takeScreenshot().toDataURL('image/png')
-    return bindPng(png,{snapshot_id:snapshot.snapshot_id,sha256:snapshot.sha256,chart_range:snapshot.capture_range})
+    const capturedAt=new Date().toISOString(),plot=chart.takeScreenshot()
+    const canvas=document.createElement('canvas');canvas.width=plot.width;canvas.height=plot.height+110
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height)
+    ctx.fillStyle='#26384a';ctx.font='16px sans-serif'
+    ctx.fillText(`${snapshot.symbol} · ${snapshot.interval} · candle ${snapshot.candle_timestamp} · closes ${snapshot.decision_time}`,16,22)
+    ctx.fillText(`SMA ${snapshot.indicators.short_window}/${snapshot.indicators.long_window} · Python values ${snapshot.indicators.at_candle.short}/${snapshot.indicators.at_candle.long} · close ${snapshot.candle.close}`,16,44)
+    ctx.fillText(`Snapshot ${snapshot.snapshot_id} · captured ${capturedAt}`,16,66)
+    ctx.fillText(snapshot.market_data,16,88)
+    ctx.drawImage(plot,0,110)
+    return bindPng(canvas.toDataURL('image/png'),{snapshot_id:snapshot.snapshot_id,sha256:snapshot.sha256,chart_range:snapshot.capture_range,captured_at:capturedAt})
   } finally {chart.remove()}
 }

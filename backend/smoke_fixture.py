@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import threading
 from datetime import datetime
 from backend import main as server, paper, live, decisions, chart_analysis
 from backend.recorder import connect, record
@@ -34,6 +35,7 @@ def quote(db,minute,price,second=50):
 
 # Every required strategy signal is calculated by production SMA code.
 ACTIONS={34:'buy',38:'buy',41:'sell',42:'buy',44:'close'}
+provider_release=threading.Event()
 
 def provider(request):
     parts=request['input'][0]['content'];review=request['questions'][0]['name']=='review_verdict'
@@ -41,7 +43,7 @@ def provider(request):
     image=next(p['image_url'] for p in parts if p['type']=='input_image')
     raw,w,h,meta=chart_analysis.decode_png(image)
     assert s['symbol']=='AAPL' and s['interval']=='1m'
-    assert meta=={'snapshot_id':s['snapshot_id'],'sha256':s['sha256'],'chart_range':s['capture_range']}
+    assert {k:meta[k] for k in ('snapshot_id','sha256','chart_range')}=={'snapshot_id':s['snapshot_id'],'sha256':s['sha256'],'chart_range':s['capture_range']}
     assert s['chart']['candles'][-1]['timestamp']==s['candle_timestamp']==s['capture_range']['to']
     minute=int(s['candle_timestamp'][14:16]);signal=s['indicators']['at_candle']['signal'] or 'none'
     db=connect()
@@ -52,9 +54,15 @@ def provider(request):
         db.execute('INSERT INTO smoke_calls(snapshot_id,role,sha256,symbol,candle,width,height,mode) VALUES(?,?,?,?,?,?,?,?)',
             (s['snapshot_id'],'reviewer' if review else 'analyst',hashlib.sha256(raw).hexdigest(),s['symbol'],s['candle_timestamp'],w,h,mode));db.commit()
     finally:db.close()
+    if mode=='paused' and not provider_release.wait(timeout=15):raise decisions.ProviderFailure('timeout')
     if mode=='failure':raise decisions.ProviderFailure('provider_error')
-    if review:return {'answers':[{'name':'review_verdict','type':'choice','choice':'reject_unsupported_signal' if minute==42 else 'accept'}]}
+    if mode=='timeout':raise decisions.ProviderFailure('timeout')
+    if mode=='malformed':return {'answers':[{'name':'wrong','type':'choice','choice':'buy'}]}
+    if mode=='refused':return {'answers':[{'name':name,'type':'refusal'} for name in ('action','crossover','evidence')]}
+    if review:return {'answers':[{'name':'review_verdict','type':'choice','choice':'reject_unsupported_signal' if minute==42 or mode=='veto' else 'accept'}]}
     action=ACTIONS.get(minute,'hold' if s['account']['shares'] else 'wait')
+    if mode in ('roundtrip','paused'):
+        action='buy' if signal=='up' else 'close' if signal=='down' and s['account']['shares'] else 'hold' if s['account']['shares'] else 'wait'
     return {'answers':[{'name':k,'type':'choice','choice':v} for k,v in [('action',action),('crossover',signal),('evidence','sufficient')]]}
 
 app.state.decision_provider=provider
@@ -67,11 +75,13 @@ def control(request:dict):
     db=connect()
     try:
         if 'provider_mode' in request:
-            assert request['provider_mode'] in ('success','failure')
+            assert request['provider_mode'] in ('success','failure','timeout','malformed','refused','veto','roundtrip','paused')
+            if request['provider_mode']=='paused':provider_release.clear()
             db.execute('UPDATE smoke_control SET provider_mode=?',(request['provider_mode'],));db.commit()
         if 'order_size' in request:
             assert request['order_size'] in (1,4)
             os.environ['MARKET_PAPER_ORDER_SIZE']=str(request['order_size'])
+        if request.get('release_provider'):provider_release.set()
         if request.get('duplicate'):
             r=db.execute('SELECT decoded_message_json,receipt_time FROM deliveries ORDER BY receipt_id DESC LIMIT 1').fetchone()
             record(db,json.loads(r[0]),r[1])
@@ -86,9 +96,10 @@ def control(request:dict):
 
 @app.get('/api/smoke/evidence')
 def evidence():
+    from backend.decision_check import ledger
     db=connect()
     try:
-        return {'calls':[dict(r) for r in db.execute('SELECT * FROM smoke_calls')],
+        return {'ledger':ledger(db), 'calls':[dict(r) for r in db.execute('SELECT * FROM smoke_calls')],
                 'jobs':[dict(r) for r in db.execute('SELECT * FROM automation_jobs ORDER BY candle')],
                 'orders':[dict(r) for r in db.execute('SELECT * FROM paper_orders')],
                 'fills':[dict(r) for r in db.execute('SELECT * FROM paper_fills')],

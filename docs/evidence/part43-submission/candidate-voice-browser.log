@@ -1,0 +1,20 @@
+{
+  "run": "20261206T015019-61951",
+  "status": "passed",
+  "market": "constructed",
+  "provider": "controlled offline",
+  "ledger_unchanged": true,
+  "sqlite_matches": true,
+  "cases": [
+    "Chromium actual media request unavailable: Not supported",
+    "real backend missing configuration",
+    "controlled unavailable device",
+    "controlled malformed response",
+    "controlled captions/followup/End; no audible playback",
+    "offline and reconnect",
+    "pagehide cleanup",
+    "actual Vue app/component unmount with fake media"
+  ],
+  "media": "Chromium media request returned Not supported; fake media/peer lifecycle; hardware and audible playback pending",
+  "owned_processes_stopped": true
+}

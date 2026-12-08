@@ -1,0 +1,15 @@
+{
+  "run": "20261206T015017-61929",
+  "status": "passed",
+  "market": "constructed",
+  "provider": "controlled offline",
+  "recording": {
+    "actual_app": true,
+    "provider": "controlled",
+    "market": "constructed",
+    "audio": false,
+    "status": "silent draft, not submission-ready",
+    "elapsed_ms": 57977
+  },
+  "owned_processes_stopped": true
+}

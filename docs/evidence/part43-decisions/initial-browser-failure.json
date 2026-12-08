@@ -1,0 +1,8 @@
+{
+  "run": "20261201T163818-23144",
+  "status": "failed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "error": "AssertionError: Proposal-only calls changed the ledger",
+  "owned_processes_stopped": true
+}

@@ -1,0 +1,40 @@
+{
+  "run": "20261202T022201-26525",
+  "status": "failed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "phases": {
+    "roundtrip": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 2,
+      "cash_cents": 101000,
+      "valuation": {
+        "equity": 1010,
+        "realized": 10,
+        "unrealized": 0,
+        "mark_time": "2026-11-09T14:42:10Z",
+        "mark_source": "yahoo observed fill (rounded cents)",
+        "valuation_status": "closed"
+      },
+      "control_id": "3a50116d-59e8-4685-9e45-b2f040826d33"
+    },
+    "restart": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 2,
+      "cash_cents": 101000,
+      "valuation": {
+        "equity": 1010,
+        "realized": 10,
+        "unrealized": 0,
+        "mark_time": "2026-11-09T14:42:10Z",
+        "mark_source": "yahoo observed fill (rounded cents)",
+        "valuation_status": "closed"
+      },
+      "control_id": "3a50116d-59e8-4685-9e45-b2f040826d33"
+    }
+  },
+  "error": "AssertionError: stop_pending: browser assertions failed; see browser.log",
+  "owned_processes_stopped": true
+}

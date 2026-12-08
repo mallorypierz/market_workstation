@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "protected_file_count": 408,
+  "part42_archive_files": 176,
+  "method": "SHA-256 equality against pre-edit manifest",
+  "part41_and_prior_evidence_unchanged": true
+}

@@ -44,3 +44,48 @@ test('default fetch preserves the browser global receiver',async()=>{
  try{await f.c.start('decision');assert.equal(called,true);assert.equal(f.c.pc.answer.sdp,'v=0 answer')}
  finally{f.c.end(true);globalThis.fetch=original}
 })
+const pause=ms=>new Promise(r=>setTimeout(r,ms))
+test('unavailable microphone is explained and never creates a peer',async()=>{
+ const f=fixture({media:{getUserMedia:async()=>{throw Object.assign(new Error(),{name:'NotFoundError'})}}});await f.c.start('decision')
+ assert.match(f.updates.at(-1).error,/No microphone/);assert.equal(f.c.pc,null)
+})
+test('malformed session and invalid JSON release every resource',async()=>{
+ for(const json of [async()=>null,async()=>({sdp:'bad'}),async()=>{throw new SyntaxError('Invalid JSON')}]){
+  const f=fixture({request:async()=>({ok:true,json})});await f.c.start('decision')
+  assert.equal(f.c.pc,null);assert.equal(f.track.stopped,true);assert.equal(f.updates.at(-1).state,'Failed')
+ }
+})
+test('startup deadline aborts exchange and late reply cannot revive session',async()=>{
+ let resolve,signal;const f=fixture({startupTimeoutMs:10,request:(_url,args)=>{signal=args.signal;return new Promise(r=>resolve=r)}})
+ const pending=f.c.start('decision');await pause(30);assert.equal(signal.aborted,true);assert.equal(f.track.stopped,true)
+ resolve({ok:true,json:async()=>({session_id:'late',sdp:'v=0',summary:{}})});await pending
+ assert.equal(f.c.pc,null);assert.match(f.updates.at(-1).error,/timed out/)
+})
+test('End cancels ICE wait and removes listener immediately',async()=>{
+ const f=fixture();const Base=f.c.Peer
+ f.c.Peer=class extends Base{constructor(){super();this.iceGatheringState='gathering'}addEventListener(_name,fn){this.listener=fn}removeEventListener(){this.listener=null}}
+ const pending=f.c.start('decision');await pause(0);const pc=f.c.pc;assert(pc.listener)
+ f.c.end();await pending;assert.equal(pc.listener,null);assert.equal(pc.closed,true);assert.equal(f.track.stopped,true)
+})
+test('ICE timeout closes transport',async()=>{
+ const f=fixture({iceTimeoutMs:5});const Base=f.c.Peer
+ f.c.Peer=class extends Base{constructor(){super();this.iceGatheringState='gathering'}addEventListener(){}removeEventListener(){}}
+ await f.c.start('decision');assert.match(f.updates.at(-1).error,/ICE gathering timed out/);assert.equal(f.track.stopped,true)
+})
+test('close timeout and late readiness never reactivate microphone; reconnect is new peer',async()=>{
+ const f=fixture({closeTimeoutMs:5});await f.c.start('decision');const pc=f.c.pc,ch=f.c.channel
+ ch.onmessage({data:'{"type":"session.started"}'});f.c.end();ch.onmessage({data:'{"type":"session.started"}'})
+ assert.equal(f.updates.at(-1).state,'Ending · microphone released');await pause(20)
+ assert.equal(pc.closed,true);assert.match(f.updates.at(-1).state,/unconfirmed/)
+ await f.c.start('decision');assert.notEqual(f.c.pc,pc);f.c.end(true)
+})
+test('unmount/navigation immediate End and device loss clean resources',async()=>{
+ for(const reason of ['unmount','device','provider','channel']){
+  const f=fixture();await f.c.start('decision');const pc=f.c.pc
+  if(reason==='unmount')f.c.end(true)
+  if(reason==='device')f.track.onended()
+  if(reason==='provider')f.c.channel.onmessage({data:'{"type":"error"}'})
+  if(reason==='channel')f.c.channel.onclose()
+  assert.equal(pc.closed,true);assert.equal(f.track.stopped,true);assert.equal(f.audio.srcObject,null)
+ }
+})

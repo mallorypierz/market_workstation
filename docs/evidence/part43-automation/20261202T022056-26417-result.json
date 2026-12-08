@@ -1,0 +1,9 @@
+{
+  "run": "20261202T022056-26417",
+  "status": "failed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "phases": {},
+  "error": "PermissionError: [Errno 1] Operation not permitted",
+  "owned_processes_stopped": true
+}

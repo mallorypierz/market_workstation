@@ -75,3 +75,27 @@ class ChartAnalysisTests(unittest.TestCase):
         self.assertEqual(messages[0]['status'],200)
         self.assertIn((b'content-type',b'image/png'),messages[0]['headers'])
         self.assertEqual(b''.join(m.get('body',b'') for m in messages[1:]),chart_analysis.decode_png(self.request['image'])[0])
+
+    def test_capture_timestamp_is_preserved_but_not_execution_authority(self):
+        from unittest.mock import patch
+        from backend import decision_review
+        raw=base64.b64decode(self.request['image'].split(',')[1])
+        def with_time(stamp):
+            pos=8;chunks=[]
+            while pos<len(raw):
+                size=struct.unpack('>I',raw[pos:pos+4])[0];kind=raw[pos+4:pos+8];data=raw[pos+8:pos+8+size]
+                if kind==b'tEXt':
+                    meta=json.loads(data.split(b'\0',1)[1]);meta['captured_at']=stamp
+                    data=b'market_snapshot\0'+json.dumps(meta).encode()
+                chunks.append(struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff));pos+=size+12
+            return 'data:image/png;base64,'+base64.b64encode(raw[:8]+b''.join(chunks)).decode()
+        before=ledger(self.db)
+        def provider(body):
+            return {'answers':[{'name':'review_verdict','type':'choice','choice':'accept'}]} if body['questions'][0]['name']=='review_verdict' else answers()
+        with patch('backend.paper.now',return_value='2026-11-09T14:38:00Z'):
+            r=decision_review.run(self.db,{**self.request,'image':with_time('2026-12-04T20:00:00Z')},provider)
+        self.assertEqual(r['image']['captured_at'],'2026-12-04T20:00:00Z')
+        self.assertFalse(r['execution_assessment']['fresh']);self.assertFalse(r['order_eligible'])
+        self.assertEqual(ledger(self.db),before)
+        bad=decisions.decide(self.db,{**self.request,'image':with_time('not-a-time')},lambda _:self.fail('Invalid time must not reach provider'))
+        self.assertEqual(bad['status'],'unreadable_image');self.assertEqual(ledger(self.db),before)

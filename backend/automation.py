@@ -1,5 +1,7 @@
 """Persisted paper automation claims, Stop fences, and simulator execution guards."""
 from datetime import timedelta
+from fractions import Fraction
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -98,6 +100,10 @@ def start(db,request):
     strategy=f'sma-cross-v1:{short}:{long}'
     db.execute('BEGIN IMMEDIATE')
     try:
+        # One reviewed scope owns this account/symbol at a time, even across tabs.
+        for active in db.execute('SELECT * FROM automation_controls WHERE account_id=? AND symbol=? AND enabled=1',(account_id,symbol)).fetchall():
+            if active['strategy']!=strategy or active['interval']!=interval:
+                cancel_locked(db,active['id'],'Automation scope replaced; Start required')
         old=db.execute('SELECT * FROM automation_controls WHERE account_id=? AND strategy=? AND symbol=? AND interval=?',(account_id,strategy,symbol,interval)).fetchone()
         if old:
             identity=old['id']
@@ -109,6 +115,18 @@ def start(db,request):
     return state(db,identity)
 
 
+def valuation(db,account_id):
+    """Read the existing accounting mark; never invent a price or mutate the ledger."""
+    cash=paper.account(db,account_id)['cash_cents'];held=paper.shares(db,account_id,'AAPL')
+    mark=paper.pnl.current(db,account_id)
+    equity=Fraction(cash) if not held else None
+    if held and mark.get('price_exact') is not None and mark.get('quantity')==held and mark.get('cash_cents')==cash:
+        equity=Fraction(cash)+held*Fraction(mark['price_exact'])
+    return {'equity':paper.pnl.dollars(equity),'realized':mark.get('realized'),
+            'unrealized':mark.get('unrealized'),'mark_time':mark.get('price_time'),
+            'mark_source':mark.get('price_source'),'valuation_status':mark.get('valuation_status')}
+
+
 def state(db,identity):
     c=control(db,identity)
     jobs=[]
@@ -116,8 +134,13 @@ def state(db,identity):
         r=dict(row);r['decision']=decisions.get_decision(db,r['decision_id']) if r['decision_id'] else None
         r['snapshot']=decisions.get_snapshot(db,r['snapshot_id']) if r['snapshot_id'] else None
         r['execution']=json.loads(r['result_json']) if r['result_json'] else None
+        order=db.execute('SELECT * FROM paper_orders WHERE id=?',(r['order_id'],)).fetchone() if r['order_id'] else None
+        fill=db.execute('SELECT * FROM paper_fills WHERE id=?',(r['fill_id'],)).fetchone() if r['fill_id'] else None
+        r['order']=dict(order) if order else None;r['fill']=dict(fill) if fill else None
         jobs.append(r)
-    return {'control':c,'jobs':jobs,'account':paper.snapshot(db,c['account_id']),'test_account':c['account_id']=='automation-test'}
+    return {'control':c,'jobs':jobs,'account':paper.snapshot(db,c['account_id']),
+            'valuation':valuation(db,c['account_id']),'configured_order_size':paper.configured_order_size(),
+            'test_account':c['account_id']=='automation-test'}
 
 
 def reserve(db,identity,request):
@@ -157,23 +180,39 @@ def submit(db,jid,request,provider=None):
     return apply(db,jid)
 
 
-def gate(db,j,at=None):
+def gate(db,j,at=None,fill_price=None):
     c=control(db,j['control_id'])
     if not c['enabled'] or c['generation']!=j['generation']:return 'Automation stopped or generation changed'
     if utc(at or paper.now())>utc(j['expires_at']) or utc(paper.now())>utc(j['expires_at']):return 'Decision expired before execution'
     s=decisions.get_snapshot(db,j['snapshot_id']);r=decisions.get_decision(db,j['decision_id']) if j['decision_id'] else None
     if not s or not r:return 'Decision or snapshot missing'
     if s.get('symbol')!=j['symbol'] or s.get('interval')!=j['interval'] or s.get('candle_timestamp')!=j['candle'] or s.get('account',{}).get('account_id')!=j['account_id'] or r['snapshot_id']!=s['snapshot_id']:return 'Account, symbol or candle mismatch'
-    if not s['complete'] or r['status']!='valid' or not r.get('final_check',{}).get('passed') or r.get('roles',{}).get('reviewer',{}).get('verdict')!='accept':return 'Review veto or failed Python validation'
+    if (s['indicators']['short_window'],s['indicators']['long_window'])!=(c['short'],c['long']):return 'Indicator settings mismatch'
+    if not s['complete'] or r['status']!='valid' or not r.get('final_check',{}).get('passed') or r.get('roles',{}).get('reviewer',{}).get('verdict')!='accept':
+        return 'Review/Python gate: '+str(r.get('final_check',{}).get('reason') or r['status'])
     if not r.get('image'):return 'Fresh frozen chart image required'
-    for role in r.get('roles',{}).values():
-        if role.get('snapshot_sha256')!=s['sha256'] or role.get('image_sha256')!=r['image']['sha256']:return 'Role evidence mismatch'
+    if set(r.get('roles',{}))!={'analyst','reviewer'}:return 'Both role records required'
+    for role in r['roles'].values():
+        if role.get('snapshot_id')!=s['snapshot_id'] or role.get('snapshot_sha256')!=s['sha256'] or role.get('image_sha256')!=r['image']['sha256']:return 'Role evidence mismatch'
+    image=db.execute('SELECT * FROM decision_images WHERE decision_id=?',(j['decision_id'],)).fetchone()
+    if not image or image['snapshot_id']!=s['snapshot_id'] or image['sha256']!=r['image']['sha256'] or hashlib.sha256(bytes(image['png'])).hexdigest()!=image['sha256']:return 'Saved chart evidence mismatch'
     if s['kind']=='test':
         if not test_database() or j['account_id']!='automation-test':return 'Test snapshot may only execute in disposable automation-test account'
     elif not s['order_eligible']:return 'Snapshot is execution-ineligible'
     check=decision_review.checks(s,r)
     if not all(check[k] for k in ('account_rules_pass','strategy_rules_pass','chart_evidence_pass')):return 'Recomputed Python validation failed'
     if utc(at or paper.now())<utc(s['decision_time']):return 'Execution predates decision'
+    action=r['proposal']['action']
+    if action in ('buy','sell','close'):
+        other=db.execute("SELECT id FROM paper_orders WHERE account_id=? AND symbol=? AND status='pending' AND id!=? LIMIT 1",
+                         (j['account_id'],j['symbol'],j['order_id'] or -1)).fetchone()
+        if other:return 'Another order is pending for this account/symbol'
+    cash=paper.account(db,j['account_id'])['cash_cents'];held=paper.shares(db,j['account_id'],j['symbol'])
+    price=fill_price if fill_price is not None else paper.price_cents(s['candle']['close'])
+    if action=='buy' and s['order_size']*price>cash:return 'Insufficient current cash'
+    if action=='sell' and s['order_size']>held:return 'Insufficient current shares'
+    if action in ('close','hold') and held<=0:return 'Current position is empty'
+    if action=='wait' and held!=0:return 'Wait requires a currently flat account'
     return None
 
 
@@ -184,14 +223,17 @@ def apply(db,jid):
         if j['status'] in ('filled','pending','no_order','skipped'):db.commit();return j
         reason=gate(db,j)
         if reason:
-            db.execute("UPDATE automation_jobs SET status='skipped',reason=? WHERE id=?",(reason,jid));db.commit();return job(db,jid)
+            result={'cash_cents':paper.account(db,j['account_id'])['cash_cents'],
+                    'shares':paper.shares(db,j['account_id'],j['symbol']),'decision_id':j['decision_id'],
+                    'fill_id':None,'reason':reason,'valuation':valuation(db,j['account_id'])}
+            db.execute("UPDATE automation_jobs SET status='skipped',reason=?,result_json=? WHERE id=?",(reason,json.dumps(result),jid));db.commit();return job(db,jid)
         r=decisions.get_decision(db,j['decision_id']);s=decisions.get_snapshot(db,j['snapshot_id']);action=r['proposal']['action']
         if r['proposal'].get('quantity')!=(s['order_size'] if action in ('buy','sell') else s['account']['shares'] if action=='close' else None):raise ValueError('Proposal size does not match frozen configuration')
         order=paper.execute(db,request_id='automation:'+jid,action=action,symbol=j['symbol'],account_id=j['account_id'],quantity=s['order_size'] if action in ('buy','sell') else None,_in_transaction=True)
         if order.get('id'):
             db.execute('UPDATE paper_orders SET decision_id=? WHERE id=?',(j['decision_id'],order['id']))
             db.execute('UPDATE automation_jobs SET order_id=?,status=?,reason=? WHERE id=?',(order['id'],'pending' if order['status']=='pending' else 'skipped',order.get('rejection_reason'),jid))
-        else:db.execute('UPDATE automation_jobs SET status=?,reason=? WHERE id=?',('no_order' if order['status']=='no_order' else 'skipped',order.get('rejection_reason'),jid))
+        else:db.execute('UPDATE automation_jobs SET status=?,reason=? WHERE id=?',('no_order' if order['status']=='no_order' else 'skipped',order.get('rejection_reason') or f'AI chose {action}; no order requested',jid))
         db.commit();return job(db,jid)
     except Exception:db.rollback();raise
 
@@ -202,7 +244,18 @@ def fill_guard(db,order,receipt):
     j=dict(jrow)
     if j['status']!='pending' or j['order_id']!=order['id'] or j['account_id']!=order['account_id']:return 'Decision already handled or order mismatch'
     if db.execute('SELECT 1 FROM paper_fills WHERE decision_id=?',(order['decision_id'],)).fetchone():return 'Decision already filled'
-    return gate(db,j,receipt['receipt_time'])
+    s=decisions.get_snapshot(db,j['snapshot_id'])
+    if not s:return 'Decision snapshot missing'
+    source=db.execute('SELECT source_time_ms FROM observations WHERE observation_id=?',(receipt['observation_id'],)).fetchone()
+    if not source or source['source_time_ms'] is None:return 'Fill source time is unavailable'
+    source_seconds=source['source_time_ms']/1000
+    if not utc(s['decision_time']).timestamp()<=source_seconds<=utc(receipt['receipt_time']).timestamp():
+        return 'Fill source time is outside the decision/receipt window'
+    decision=decisions.get_decision(db,j['decision_id'])
+    if not decision:return 'Decision missing'
+    if order['request_id']!='automation:'+j['id'] or order['action']!=decision.get('proposal',{}).get('action'):
+        return 'Order and decision identity mismatch'
+    return gate(db,j,receipt['receipt_time'],paper.price_cents(json.loads(receipt['decoded_message_json']).get('price')))
 
 
 def fill_result(db,order,fill_id=None,reason=None):
@@ -211,5 +264,6 @@ def fill_result(db,order,fill_id=None,reason=None):
         db.execute('UPDATE paper_fills SET decision_id=? WHERE id=?',(order['decision_id'],fill_id))
         db.execute('UPDATE paper_pnl SET decision_id=? WHERE fill_id=?',(order['decision_id'],fill_id))
     result={'cash_cents':paper.account(db,order['account_id'])['cash_cents'],'shares':paper.shares(db,order['account_id'],order['symbol']),
-            'fill_id':fill_id,'decision_id':order['decision_id'],'reason':reason}
+            'fill_id':fill_id,'decision_id':order['decision_id'],'reason':reason,
+            'valuation':valuation(db,order['account_id'])}
     db.execute('UPDATE automation_jobs SET status=?,reason=?,fill_id=?,result_json=? WHERE decision_id=?',('filled' if fill_id else 'skipped',reason,fill_id,json.dumps(result),order['decision_id']))

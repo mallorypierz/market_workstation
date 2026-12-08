@@ -413,3 +413,41 @@ def saved_backtest(identity: str):
     try:return backtest.read(identity)
     except ValueError as error:raise HTTPException(404,str(error)) from None
     except (OSError,sqlite3.Error):raise HTTPException(503,'Backtest storage unavailable') from None
+
+# Text chat only opens voice.database() in query-only mode. It exposes no execution tools.
+from backend import chat
+
+class ChatStart(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    decision_id: str = Field(min_length=1,max_length=128)
+
+class ChatMessage(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    message: str = Field(min_length=1,max_length=2000)
+    turn: StrictInt = Field(ge=0,le=8)
+
+@app.get('/api/chat/decisions')
+def chat_choices():
+    try:return chat.choices()
+    except (ValueError,sqlite3.Error):raise HTTPException(503,'Recorded chat evidence unavailable') from None
+
+@app.post('/api/chat/conversations',status_code=201)
+def chat_start(request:ChatStart):
+    try:return chat.create(request.decision_id)
+    except chat.ChatError as e:raise HTTPException(e.status,str(e)) from None
+    except ValueError as e:raise HTTPException(404,str(e)) from None
+    except sqlite3.Error:raise HTTPException(503,'Recorded chat evidence unavailable') from None
+
+@app.get('/api/chat/conversations/{identity}')
+def chat_get(identity:str):
+    try:return chat.public(chat.get(identity))
+    except chat.ChatError as e:raise HTTPException(e.status,str(e)) from None
+
+@app.delete('/api/chat/conversations/{identity}')
+def chat_delete(identity:str):
+    chat.discard(identity);return {'cleared':True}
+
+@app.post('/api/chat/conversations/{identity}/messages')
+def chat_message(identity:str,request:ChatMessage):
+    try:return chat.message(identity,request.message,request.turn,getattr(app.state,'chat_provider',None))
+    except chat.ChatError as e:raise HTTPException(e.status,str(e)) from None

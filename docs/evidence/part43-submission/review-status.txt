@@ -1,0 +1,68 @@
+ M AGENTS.md
+ M AI-USE.md
+ M README.md
+ M backend/automation.py
+ M backend/chart_analysis.py
+ M backend/chart_check.py
+ M backend/decision_review.py
+ M backend/decisions.py
+ M backend/main.py
+ M backend/smoke_fixture.py
+ M backend/test_chart_analysis.py
+ M backend/test_decision_review.py
+ M backend/test_voice.py
+ M backend/voice.py
+ M docs/chart-analysis.md
+ M docs/decision-review.md
+ M docs/decision-voice.md
+ M docs/decisions.md
+ M docs/design-pipeline.md
+ M docs/paper-automation.md
+ M docs/sqlite-schema.md
+ M docs/verification.md
+ M frontend/src/App.vue
+ M frontend/src/AskChart.vue
+ M frontend/src/DecisionVoice.vue
+ M frontend/src/PaperAutomation.vue
+ M frontend/src/chartCapture.js
+ M frontend/src/voiceConnection.js
+ M frontend/src/voiceConnection.test.js
+ M handoffs/current.md
+ M report.md
+?? backend/chat.py
+?? backend/chat_smoke.py
+?? backend/test_automation_path.py
+?? backend/test_chat.py
+?? backend/test_decision_path.py
+?? backend/vision_smoke.py
+?? docs/archive/part-4.2/
+?? docs/automation_ui_check.py
+?? docs/chat_ui_check.py
+?? docs/decision_ui_check.py
+?? docs/evidence/part-4.3-readiness-audit.json
+?? docs/evidence/part43-automation/
+?? docs/evidence/part43-chat/
+?? docs/evidence/part43-decisions/
+?? docs/evidence/part43-submission/
+?? docs/evidence/part43-vision/
+?? docs/evidence/part43-voice/
+?? docs/part-4.3-automation.md
+?? docs/part-4.3-chat.md
+?? docs/part-4.3-checklist.md
+?? docs/part-4.3-decisions.md
+?? docs/part-4.3-submission.md
+?? docs/part-4.3-vision.md
+?? docs/part-4.3-voice.md
+?? docs/part43_checkout_check.py
+?? docs/part43_video.py
+?? docs/vision_ui_check.py
+?? docs/voice_ui_check.py
+?? frontend/src/DecisionChat.vue
+?? frontend/src/DecisionReview.vue
+?? frontend/tests/automation-check.mjs
+?? frontend/tests/chat-check.mjs
+?? frontend/tests/decision-check.mjs
+?? frontend/tests/part43-video.mjs
+?? frontend/tests/vision-check.mjs
+?? frontend/tests/voice-check.mjs
+?? prompts/20-part-4.3-prompt-sequence.md

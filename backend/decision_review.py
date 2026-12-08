@@ -74,6 +74,29 @@ def checks(snapshot,result):
             'account_rules_pass':bool(account_pass),'strategy_rules_pass':bool(strategy_pass),'chart_evidence_pass':bool(chart_pass)}
 
 
+def eligibility(snapshot, result):
+    """Assessment at response time, never an execution instruction or a durable permit."""
+    from backend.automation import max_age
+    from backend.candles import utc
+    checked_at = paper.now()
+    try:
+        limit = max_age()
+        age = (utc(checked_at)-utc(snapshot['decision_time'])).total_seconds()
+        fresh = 0 <= age <= limit
+        reason = None if fresh else 'Decision context is future-dated' if age < 0 else 'Decision context is stale'
+    except (ValueError, TypeError, KeyError):
+        limit = age = None; fresh = False; reason = 'Decision age/configuration is invalid'
+    reasons = []
+    if not result['final_check']['passed']: reasons.append(result['final_check']['reason'])
+    if reason: reasons.append(reason)
+    if not snapshot.get('order_eligible'): reasons.append('Snapshot provenance/completeness is execution-ineligible')
+    if (result.get('proposal') or {}).get('action') in ('hold','wait'):
+        reasons.append('Hold/wait records no order')
+    return {'checked_at':checked_at, 'age_seconds':age, 'max_age_seconds':limit,
+            'fresh':fresh, 'eligible':not reasons, 'reasons':reasons,
+            'note':'Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.'}
+
+
 def reviewer_payload(snapshot,result,facts,image_url=None):
     parts=[{'type':'input_json','data':{'snapshot':snapshot,'analyst':{'proposal':result['proposal'],
         'named_answers':result.get('answers') or {'paper_action':result['proposal']['action']}},'backend_observed_values':facts}}]
@@ -103,6 +126,9 @@ def run(db,request,provider=None):
         role=roles[name]
         if role['call_count']:raise d.ProviderFailure('call_limit')
         role.update(status='pending',questions=copy.deepcopy(payload['questions']),started_at=paper.now())
+        try: d.validate_provider_payload(payload)
+        except d.ProviderFailure as error:
+            role.update(status=error.status,completed_at=paper.now());raise
         # Configuration errors are not network calls.
         if provider is None and not d.os.environ.get('OPENAI_API_KEY'):
             role.update(status='configuration_error',completed_at=paper.now());raise d.ProviderFailure('configuration_error')
@@ -134,7 +160,10 @@ def run(db,request,provider=None):
     result['roles']=roles;result['review_required']=True;result['order_eligible']=False
     result['provider']=provider_label
     result['model_call']=('live_provider' if roles['analyst']['status'] in ('valid_output','invalid_output') else 'live_provider_attempt') if provider is None and roles['analyst']['call_count'] else 'controlled_test' if roles['analyst']['call_count'] else 'not_called'
-    result['final_check']={'passed':False,'reviewer_accepted':False,'order_eligible':False,'reason':'Analyst output is unavailable or invalid'}
+    detail=original_reason(result)
+    result['snapshot_sha256']=snapshot['sha256'] if snapshot else None
+    result['final_check']={'passed':False,'reviewer_accepted':False,'order_eligible':False,
+                           'reason':f"Analyst {result['status']}: {detail}"}
     def persist():
         db.execute('UPDATE decisions SET completed_at=?,status=?,result_json=? WHERE id=?',
                    (None if result['status']=='review_pending' else paper.now(),result['status'],d.encode(result),identity));db.commit()
@@ -151,11 +180,19 @@ def run(db,request,provider=None):
             # Recompute from frozen facts; never accept a provider's arithmetic or verdict as enforcement.
             final=checks(snapshot,result)
             passed=bool(accepted and final['account_rules_pass'] and final['strategy_rules_pass'] and final['chart_evidence_pass'] and original_status=='valid')
-            eligible=bool(passed and snapshot['order_eligible'] and final['action'] in ('buy','sell','close'))
+            reasons=[]
+            if not accepted: reasons.append('Reviewer rejected: '+choice)
+            if not final['account_rules_pass']:
+                reasons.append((result.get('validation') or {}).get('action_reason') or
+                               (result.get('validation') or {}).get('reason') or 'Action violates frozen cash/position rules')
+            if not final['strategy_rules_pass']:
+                reasons.append(f"Action {final['action']} is not permitted for crossover {final['python_crossover']}")
+            if not final['chart_evidence_pass']: reasons.append('Chart answer must match Python crossover and report sufficient evidence')
+            if original_status!='valid': reasons.append('Analyst validation: '+original_status)
             final.update(passed=passed,reviewer_accepted=accepted,snapshot_complete=snapshot['complete'],
-                         snapshot_order_eligible=snapshot['order_eligible'],order_eligible=eligible,
-                         reason='Checks passed' if passed else 'Reviewer rejected' if not accepted else 'Python account, strategy or evidence rules failed')
-            result['final_check']=final;result['order_eligible']=eligible
+                         snapshot_order_eligible=snapshot['order_eligible'],order_eligible=False,
+                         reason='Frozen account, strategy and evidence checks passed; reviewer accepted' if passed else '; '.join(reasons))
+            result['final_check']=final
             result['status']='valid' if passed else 'review_rejected' if not accepted else 'blocked_by_rules'
             result['explanation']=(f"Analyst proposed {final['action']}; reviewer verdict {choice}. "
                 f"Recorded cash ${final['cash_cents']/100:.2f}; {final['configured_order_size']} share(s) at "
@@ -171,5 +208,14 @@ def run(db,request,provider=None):
         roles['reviewer']['skip_reason']='No complete snapshot and validated analyst choice to review'
     result['validation']={**(result.get('validation') or {}),'valid':result['final_check']['passed'],
         'reviewer_accepted':result['final_check']['reviewer_accepted'],'reason':result['final_check']['reason']}
+    if snapshot:
+        result['execution_assessment']=eligibility(snapshot,result)
+        result['order_eligible']=result['execution_assessment']['eligible']
+        result['final_check']['order_eligible']=result['order_eligible']
     persist()
     return result
+
+
+def original_reason(result):
+    validation=result.get('validation') or {}
+    return '; '.join(validation.get('details', [])) or validation.get('reason') or result['status']

@@ -80,7 +80,9 @@ def provider(body):
         headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},method='POST')
     try:
         with urllib.request.urlopen(req,timeout=30,context=context) as response:
-            return json.loads(response.read(1_000_001))
+            raw=response.read(1_000_001)
+            if len(raw)>1_000_000:raise VoiceFailure('Voice provider response is too large')
+            return json.loads(raw)
     except (TimeoutError,socket.timeout):raise VoiceFailure('Voice provider timed out') from None
     except urllib.error.HTTPError as error:raise VoiceFailure(f'Voice provider rejected the connection (HTTP {error.code}); check GPT-Live access on the backend') from None
     except (urllib.error.URLError,ValueError,UnicodeError):raise VoiceFailure('Voice provider connection failed or returned invalid JSON') from None
@@ -93,6 +95,6 @@ def start(request,exchange=None):
     reply=(exchange or provider)(payload(sdp,record))
     try:
         session_id=reply['session']['id'];answer=reply['transport']['sdp']
-        if not isinstance(session_id,str) or not session_id or not isinstance(answer,str) or not answer.startswith('v=0'):raise ValueError()
+        if not isinstance(session_id,str) or not session_id or not isinstance(answer,str) or not answer.startswith('v=0') or len(answer)>100_000:raise ValueError()
     except (KeyError,TypeError,ValueError):raise VoiceFailure('Voice provider returned an invalid SDP answer') from None
     return {'session_id':session_id,'sdp':answer,'summary':record,'model':'gpt-live-1'}

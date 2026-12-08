@@ -28,3 +28,7 @@ Constructed snapshots may execute only in account `automation-test`, when `MARKE
 6. Click **Stop paper automation**; expect Stopped. Press Ctrl+C in the fixture terminal to stop both services. Test-only clock/price routes exist only in `backend.automation_smoke:app`, not the normal app launch.
 
 Run `python3 -m unittest backend.test_automation -v` for duplicate claims/application, persistent restart deduplication, reviewer veto, Stop during a provider call and while an order is pending, expiry, cash recheck on price jump, missing capture and transactional rollback. Unit PNGs are constructed test images; the browser check uses an actual Lightweight Charts export. These are controlled-provider checks, not live market/model evidence.
+
+## December 1 Part 4.3 verification
+
+See [current automation contract](part-4.3-automation.md) for current-account/pending-order and saved-PNG checks, source-time eligibility, scope fencing, UI trace/equity and five-phase browser verification. Existing execution/accounting and Part 4.2 behavior are preserved. `python3 docs/automation_ui_check.py` is an unattended controlled-provider Chromium check; it does not replace live-provider verification.

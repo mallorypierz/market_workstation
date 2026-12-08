@@ -43,6 +43,26 @@ class VoiceTests(AutomationTests):
         with patch('urllib.request.urlopen',side_effect=TimeoutError),patch.dict('os.environ',{'OPENAI_API_KEY':'constructed-key'}):
             with self.assertRaisesRegex(voice.VoiceFailure,'timed out'):voice.start(request)
 
+    def test_all_provider_failures_preserve_ledger(self):
+        import urllib.error
+        j=self.approved();request={'sdp':'v=0','decision_id':j['decision_id']}
+        before=list(self.db.iterdump())
+        for reply in (None,[],{}, {'session':{'id':''},'transport':{'sdp':'v=0'}},
+                      {'session':{'id':'mock'},'transport':{'sdp':'v=0'+'x'*100_000}}):
+            with self.subTest(reply_type=type(reply).__name__):
+                with self.assertRaises(voice.VoiceFailure):voice.start(request,lambda _:reply)
+                self.assertEqual(before,list(self.db.iterdump()))
+        for error in (TimeoutError(),urllib.error.URLError('offline'),
+                      urllib.error.HTTPError('https://example.invalid',503,'unavailable',{},None)):
+            with patch('urllib.request.urlopen',side_effect=error),patch.dict('os.environ',{'OPENAI_API_KEY':'constructed-key'}):
+                with self.assertRaises(voice.VoiceFailure):voice.start(request)
+            self.assertEqual(before,list(self.db.iterdump()))
+        with patch.dict('os.environ',{'OPENAI_API_KEY':''}):
+            with self.assertRaises(voice.VoiceFailure):voice.start(request)
+        self.assertEqual(before,list(self.db.iterdump()))
+        voice.start(request,lambda _: {'session':{'id':'mock'},'transport':{'sdp':'v=0'}})
+        self.assertEqual(before,list(self.db.iterdump()))
+
 # Avoid running the inherited automation tests twice under this test class.
 for name in list(AutomationTests.__dict__):
     if name.startswith('test_') and name not in VoiceTests.__dict__:setattr(VoiceTests,name,None)

@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+90000 !== 100000
+
+    at file:///Users/mallorypierz/Documents/market_workstation/frontend/tests/automation-check.mjs:72:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 90000,
+  expected: 100000,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0

@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-01",
+  "scope": "Prompt 20 step 1 documentation/readiness audit only",
+  "head": "3937122dbce11bcd2f4a7e30992e958acdf481be",
+  "provider": "No live inference calls this audit",
+  "environment": {
+    "os": "Darwin",
+    "python": "3.12.5",
+    "node": "24.20.0",
+    "npm": "11.19.0",
+    "pip": "24.2",
+    "playwright_lock": "1.65.1"
+  },
+  "checks": [
+    {
+      "command": "python3 docs/smoke_test.py",
+      "result": "passed",
+      "details": {
+        "run": "20261201T162625-22253",
+        "status": "passed",
+        "provider": "controlled offline",
+        "market_data": "constructed",
+        "cash": 1025,
+        "shares": 0,
+        "fills": 3,
+        "realized": 25,
+        "unrealized": 0,
+        "provider_calls": 23,
+        "part42": {
+          "status": "passed",
+          "data": "OFFLINE constructed; not historical/live evidence",
+          "strategy_id": "17ee495f-8ad8-4600-9bb6-258f4c056a32",
+          "backtest_id": "f33c7b4c-3782-4f94-8b4c-7b6fd98df365",
+          "cash_cents": 101000,
+          "shares": 0,
+          "fills": 2,
+          "realized": 10,
+          "unrealized": 0,
+          "sma_expected": [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              11.5,
+              null,
+              null
+            ],
+            [
+              8.5,
+              10,
+              null
+            ],
+            [
+              10,
+              10,
+              null
+            ],
+            [
+              16,
+              13,
+              "up"
+            ],
+            [
+              13,
+              13,
+              null
+            ],
+            [
+              4,
+              9,
+              "down"
+            ]
+          ],
+          "sma_sqlite": [
+            [
+              null,
+              null,
+              null
+            ],
+            [
+              11.5,
+              null,
+              null
+            ],
+            [
+              8.5,
+              10.0,
+              null
+            ],
+            [
+              10.0,
+              10.0,
+              null
+            ],
+            [
+              16.0,
+              13.0,
+              "up"
+            ],
+            [
+              13.0,
+              13.0,
+              null
+            ],
+            [
+              4.0,
+              9.0,
+              "down"
+            ]
+          ],
+          "unfinished_receipt": 5,
+          "up_decision_receipt": 6,
+          "fill_receipts": [
+            7,
+            10
+          ],
+          "initial_equity": 1000,
+          "minimum_equity": 901,
+          "ending_equity": 1010,
+          "return": 0.01,
+          "drawdown": 0.099,
+          "prefix_before_after_future_equal": true,
+          "provider_calls": 0,
+          "error_status": 422
+        },
+        "owned_processes_stopped": true,
+        "artifacts": "test-results/smoke/20261201T162625-22253"
+      }
+    },
+    {
+      "command": "python3 -m unittest discover -s backend -p 'test_*.py' -q",
+      "result": "passed",
+      "tests": 110,
+      "seconds": 8.423
+    },
+    {
+      "command": "node --test frontend/src/voiceConnection.test.js frontend/src/chartAdapter.test.js",
+      "result": "passed",
+      "tests": 9
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "result": "passed",
+      "modules": 36
+    }
+  ],
+  "preservation": {
+    "files_compared": 166,
+    "all_unchanged": true,
+    "report_sha256": "69015a6122d7cbceaba6caa325137bab7f957c9731a19bde6d3498626e844da3",
+    "part41_report_sha256": "0c01f84818a9734d873141c93563e1d4d840ec5693d04053c8625f600c7510b1"
+  },
+  "findings": {
+    "text_chat": "missing",
+    "voice": "historical student-confirmed live two-way same-session audio on November 15; not rerun today",
+    "live_automated_fill": "no documented live-model automated fill found",
+    "part43_submission": "pending"
+  }
+}

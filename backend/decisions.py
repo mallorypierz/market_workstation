@@ -101,8 +101,24 @@ def _account_at(db, acct, stamp, receipt_ids):
         cash -= delta*row['price_cents'] + row['fee_cents']
         if row['symbol'] == 'AAPL': held += delta
         fills.append(dict(row))
+    # Initial responses are immutable receipts of accepted orders. Do not read today's
+    # mutable order status/quantity into an earlier decision (close quantities can change).
+    filled = {row['order_id'] for row in fills}
+    unresolved = []
+    for row in db.execute('''SELECT r.response_json FROM paper_requests r
+            JOIN paper_orders o ON o.id=r.order_id WHERE o.account_id=? ORDER BY o.id''', (acct['id'],)):
+        order = json.loads(row['response_json'])
+        if (order.get('status') != 'pending' or order['id'] in filled
+                or utc(order['submitted_at']) > stamp
+                or order['after_receipt'] > max(receipt_ids, default=0)):
+            continue
+        unresolved.append({key: order[key] for key in
+            ('id', 'symbol', 'action', 'quantity', 'submitted_at', 'after_receipt')})
     return {'account_id': acct['id'], 'mode': acct['mode'], 'cash_cents': cash,
-            'cash': cash/100, 'shares': held, 'fills': fills, 'currency': 'USD'}
+            'cash': cash/100, 'shares': held, 'fills': fills, 'currency': 'USD',
+            'pending_activity': {'accepted_without_visible_fill': unresolved,
+                'as_of': iso(stamp), 'funds_reserved': False,
+                'limitation': 'Cancellation/rejection transition times are not recorded. These are potentially pending orders, not a definitive historical pending count; current execution must recheck the ledger.'}}
 
 
 def create_snapshot(db, request):
@@ -237,7 +253,41 @@ class ProviderFailure(Exception):
     def __init__(self, status): self.status = status
 
 
+def validate_provider_payload(payload):
+    """Bound frozen context without truncating away evidence or changing its meaning."""
+    values = [payload['input']] if isinstance(payload['input'], str) else [
+        part['data'] for message in payload['input'] for part in message['content']
+        if part['type'] == 'input_json']
+    for value in values:
+        raw = value if isinstance(value, str) else encode(value)
+        if len(raw.encode('utf-8')) > 256 * 1024:
+            raise ProviderFailure('input_too_large')
+        data = json.loads(value) if isinstance(value, str) else value
+        count = 0
+        def visit(item, depth=0):
+            nonlocal count
+            count += 1
+            if count > 10000: raise ProviderFailure('input_too_large')
+            if isinstance(item, (dict, list)):
+                if depth >= 32: raise ProviderFailure('input_too_large')
+                for child in (item.values() if isinstance(item, dict) else item): visit(child, depth+1)
+        visit(data)
+
+
+def parse_provider_json(raw):
+    def pairs(items):
+        value = {}
+        for key, item in items:
+            if key in value: raise ValueError('Duplicate JSON key')
+            value[key] = item
+        return value
+    def invalid_constant(_): raise ValueError('Nonfinite JSON number')
+    if len(raw) > 2_000_000: raise ValueError('Oversized provider response')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid_constant)
+
+
 def openai_request(payload):
+    validate_provider_payload(payload)
     key = os.environ.get('OPENAI_API_KEY')
     if not key: raise ProviderFailure('configuration_error')
     context = ssl.create_default_context()
@@ -249,7 +299,7 @@ def openai_request(payload):
         headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'}, method='POST')
     try:
         with urllib.request.urlopen(req, timeout=30, context=context) as response:
-            return json.loads(response.read(2_000_001))
+            return parse_provider_json(response.read(2_000_001))
     except (TimeoutError, socket.timeout): raise ProviderFailure('timeout') from None
     except urllib.error.HTTPError: raise ProviderFailure('provider_error') from None
     except urllib.error.URLError as error:

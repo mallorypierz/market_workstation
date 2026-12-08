@@ -1,0 +1,557 @@
+{
+  "cases": [
+    "Chromium actual media request unavailable: Not supported",
+    "real backend missing configuration",
+    "controlled unavailable device",
+    "controlled malformed response",
+    "controlled captions/followup/End; no audible playback",
+    "offline and reconnect",
+    "pagehide cleanup",
+    "actual Vue app/component unmount with fake media"
+  ],
+  "before": {
+    "paper_accounts": [
+      {
+        "id": "live",
+        "mode": "live",
+        "cash_cents": 100000,
+        "starting_cash_cents": 100000,
+        "created_at": "2026-11-09T14:34:55Z",
+        "cursor": 8,
+        "replay_step": 0,
+        "spec_json": null
+      },
+      {
+        "id": "automation-test",
+        "mode": "test",
+        "cash_cents": 98000,
+        "starting_cash_cents": 100000,
+        "created_at": "2026-11-09T14:34:55Z",
+        "cursor": 8,
+        "replay_step": 0,
+        "spec_json": null
+      }
+    ],
+    "paper_positions": [
+      {
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "quantity": 1
+      }
+    ],
+    "paper_orders": [
+      {
+        "id": 1,
+        "account_id": "automation-test",
+        "request_id": "automation:7ae54efe-1bd3-4178-9d31-dbf053fe9783",
+        "symbol": "AAPL",
+        "action": "buy",
+        "side": "buy",
+        "quantity": 1,
+        "requested_quantity_json": "1",
+        "submitted_at": "2026-11-09T14:35:01Z",
+        "after_receipt": 5,
+        "status": "filled",
+        "rejection_reason": null,
+        "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+      }
+    ],
+    "paper_fills": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "observation_id": 6,
+        "receipt_id": 6,
+        "price_cents": 2000,
+        "quantity": 1,
+        "fee_cents": 0,
+        "executed_at": "2026-11-09T14:35:10Z",
+        "processed_at": "2026-11-09T14:35:10Z",
+        "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+      }
+    ],
+    "paper_requests": [
+      {
+        "request_id": "automation:7ae54efe-1bd3-4178-9d31-dbf053fe9783",
+        "payload_json": "{\"account_id\": \"automation-test\", \"action\": \"buy\", \"quantity\": 1, \"symbol\": \"AAPL\"}",
+        "order_id": 1,
+        "response_json": "{\"id\": 1, \"account_id\": \"automation-test\", \"request_id\": \"automation:7ae54efe-1bd3-4178-9d31-dbf053fe9783\", \"symbol\": \"AAPL\", \"action\": \"buy\", \"side\": \"buy\", \"quantity\": 1, \"requested_quantity_json\": \"1\", \"submitted_at\": \"2026-11-09T14:35:01Z\", \"after_receipt\": 5, \"status\": \"pending\", \"rejection_reason\": null, \"decision_id\": null}"
+      }
+    ],
+    "paper_pnl": [
+      {
+        "id": 1,
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "event_key": "fill:1",
+        "event_type": "buy fill",
+        "event_time": "2026-11-09T14:35:10Z",
+        "recorded_at": "2026-12-05T02:11:45.410820Z",
+        "fill_id": 1,
+        "observation_id": 6,
+        "candle_timestamp": null,
+        "candle_end": null,
+        "knowledge_receipt": 6,
+        "price_time": "2026-11-09T14:35:10Z",
+        "price_source": "yahoo observed fill (rounded cents)",
+        "price_exact": "2000",
+        "valuation_status": "available",
+        "cash_cents": 98000,
+        "quantity": 1,
+        "average_cost_exact": "2000",
+        "realized_exact": "0",
+        "unrealized_exact": "0",
+        "total_exact": "0",
+        "price": 20,
+        "average_cost": 20,
+        "realized": 0,
+        "unrealized": 0,
+        "total": 0,
+        "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+      },
+      {
+        "id": 2,
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "event_key": "candle:1m:2026-11-09T14:35:00Z:close:7",
+        "event_type": "completed candle",
+        "event_time": "2026-11-09T14:36:50Z",
+        "recorded_at": "2026-12-05T02:11:45.422084Z",
+        "fill_id": null,
+        "observation_id": 7,
+        "candle_timestamp": "2026-11-09T14:35:00Z",
+        "candle_end": "2026-11-09T14:36:00Z",
+        "knowledge_receipt": 7,
+        "price_time": "2026-11-09T14:35:50Z",
+        "price_source": "yahoo completed 1m close",
+        "price_exact": "700",
+        "valuation_status": "available",
+        "cash_cents": 98000,
+        "quantity": 1,
+        "average_cost_exact": "2000",
+        "realized_exact": "0",
+        "unrealized_exact": "-1300",
+        "total_exact": "-1300",
+        "price": 7,
+        "average_cost": 20,
+        "realized": 0,
+        "unrealized": -13,
+        "total": -13,
+        "decision_id": null
+      },
+      {
+        "id": 3,
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "event_key": "candle:1m:2026-11-09T14:36:00Z:close:8",
+        "event_type": "completed candle",
+        "event_time": "2026-11-09T14:37:01Z",
+        "recorded_at": "2026-12-05T02:11:45.424830Z",
+        "fill_id": null,
+        "observation_id": 8,
+        "candle_timestamp": "2026-11-09T14:36:00Z",
+        "candle_end": "2026-11-09T14:37:00Z",
+        "knowledge_receipt": 8,
+        "price_time": "2026-11-09T14:36:50Z",
+        "price_source": "yahoo completed 1m close",
+        "price_exact": "100",
+        "valuation_status": "available",
+        "cash_cents": 98000,
+        "quantity": 1,
+        "average_cost_exact": "2000",
+        "realized_exact": "0",
+        "unrealized_exact": "-1900",
+        "total_exact": "-1900",
+        "price": 1,
+        "average_cost": 20,
+        "realized": 0,
+        "unrealized": -19,
+        "total": -19,
+        "decision_id": null
+      }
+    ]
+  },
+  "after": {
+    "paper_accounts": [
+      {
+        "id": "live",
+        "mode": "live",
+        "cash_cents": 100000,
+        "starting_cash_cents": 100000,
+        "created_at": "2026-11-09T14:34:55Z",
+        "cursor": 8,
+        "replay_step": 0,
+        "spec_json": null
+      },
+      {
+        "id": "automation-test",
+        "mode": "test",
+        "cash_cents": 98000,
+        "starting_cash_cents": 100000,
+        "created_at": "2026-11-09T14:34:55Z",
+        "cursor": 8,
+        "replay_step": 0,
+        "spec_json": null
+      }
+    ],
+    "paper_positions": [
+      {
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "quantity": 1
+      }
+    ],
+    "paper_orders": [
+      {
+        "id": 1,
+        "account_id": "automation-test",
+        "request_id": "automation:7ae54efe-1bd3-4178-9d31-dbf053fe9783",
+        "symbol": "AAPL",
+        "action": "buy",
+        "side": "buy",
+        "quantity": 1,
+        "requested_quantity_json": "1",
+        "submitted_at": "2026-11-09T14:35:01Z",
+        "after_receipt": 5,
+        "status": "filled",
+        "rejection_reason": null,
+        "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+      }
+    ],
+    "paper_fills": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "observation_id": 6,
+        "receipt_id": 6,
+        "price_cents": 2000,
+        "quantity": 1,
+        "fee_cents": 0,
+        "executed_at": "2026-11-09T14:35:10Z",
+        "processed_at": "2026-11-09T14:35:10Z",
+        "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+      }
+    ],
+    "paper_requests": [
+      {
+        "request_id": "automation:7ae54efe-1bd3-4178-9d31-dbf053fe9783",
+        "payload_json": "{\"account_id\": \"automation-test\", \"action\": \"buy\", \"quantity\": 1, \"symbol\": \"AAPL\"}",
+        "order_id": 1,
+        "response_json": "{\"id\": 1, \"account_id\": \"automation-test\", \"request_id\": \"automation:7ae54efe-1bd3-4178-9d31-dbf053fe9783\", \"symbol\": \"AAPL\", \"action\": \"buy\", \"side\": \"buy\", \"quantity\": 1, \"requested_quantity_json\": \"1\", \"submitted_at\": \"2026-11-09T14:35:01Z\", \"after_receipt\": 5, \"status\": \"pending\", \"rejection_reason\": null, \"decision_id\": null}"
+      }
+    ],
+    "paper_pnl": [
+      {
+        "id": 1,
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "event_key": "fill:1",
+        "event_type": "buy fill",
+        "event_time": "2026-11-09T14:35:10Z",
+        "recorded_at": "2026-12-05T02:11:45.410820Z",
+        "fill_id": 1,
+        "observation_id": 6,
+        "candle_timestamp": null,
+        "candle_end": null,
+        "knowledge_receipt": 6,
+        "price_time": "2026-11-09T14:35:10Z",
+        "price_source": "yahoo observed fill (rounded cents)",
+        "price_exact": "2000",
+        "valuation_status": "available",
+        "cash_cents": 98000,
+        "quantity": 1,
+        "average_cost_exact": "2000",
+        "realized_exact": "0",
+        "unrealized_exact": "0",
+        "total_exact": "0",
+        "price": 20,
+        "average_cost": 20,
+        "realized": 0,
+        "unrealized": 0,
+        "total": 0,
+        "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+      },
+      {
+        "id": 2,
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "event_key": "candle:1m:2026-11-09T14:35:00Z:close:7",
+        "event_type": "completed candle",
+        "event_time": "2026-11-09T14:36:50Z",
+        "recorded_at": "2026-12-05T02:11:45.422084Z",
+        "fill_id": null,
+        "observation_id": 7,
+        "candle_timestamp": "2026-11-09T14:35:00Z",
+        "candle_end": "2026-11-09T14:36:00Z",
+        "knowledge_receipt": 7,
+        "price_time": "2026-11-09T14:35:50Z",
+        "price_source": "yahoo completed 1m close",
+        "price_exact": "700",
+        "valuation_status": "available",
+        "cash_cents": 98000,
+        "quantity": 1,
+        "average_cost_exact": "2000",
+        "realized_exact": "0",
+        "unrealized_exact": "-1300",
+        "total_exact": "-1300",
+        "price": 7,
+        "average_cost": 20,
+        "realized": 0,
+        "unrealized": -13,
+        "total": -13,
+        "decision_id": null
+      },
+      {
+        "id": 3,
+        "account_id": "automation-test",
+        "symbol": "AAPL",
+        "event_key": "candle:1m:2026-11-09T14:36:00Z:close:8",
+        "event_type": "completed candle",
+        "event_time": "2026-11-09T14:37:01Z",
+        "recorded_at": "2026-12-05T02:11:45.424830Z",
+        "fill_id": null,
+        "observation_id": 8,
+        "candle_timestamp": "2026-11-09T14:36:00Z",
+        "candle_end": "2026-11-09T14:37:00Z",
+        "knowledge_receipt": 8,
+        "price_time": "2026-11-09T14:36:50Z",
+        "price_source": "yahoo completed 1m close",
+        "price_exact": "100",
+        "valuation_status": "available",
+        "cash_cents": 98000,
+        "quantity": 1,
+        "average_cost_exact": "2000",
+        "realized_exact": "0",
+        "unrealized_exact": "-1900",
+        "total_exact": "-1900",
+        "price": 1,
+        "average_cost": 20,
+        "realized": 0,
+        "unrealized": -19,
+        "total": -19,
+        "decision_id": null
+      }
+    ]
+  },
+  "media": "Chromium media request returned Not supported; fake media/peer lifecycle; hardware and audible playback pending",
+  "summary": {
+    "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d",
+    "snapshot_id": "1d7551e3-4400-4917-baa3-23ff001bb22e",
+    "record_as_of": "2026-12-05T02:11:49.203802+00:00",
+    "facts_at_decision": {
+      "symbol": "AAPL",
+      "interval": "1m",
+      "candle_timestamp": "2026-11-09T14:34:00Z",
+      "decision_time": "2026-11-09T14:35:00Z",
+      "market_data": "CONSTRUCTED / LABELED test observations; not live market evidence",
+      "kind": "test",
+      "candle": {
+        "close": 19,
+        "high": 19,
+        "low": 19,
+        "open": 19,
+        "timestamp": "2026-11-09T14:34:00Z",
+        "volume": null
+      },
+      "indicators": {
+        "at_candle": {
+          "long": 13,
+          "short": 16,
+          "signal": "up",
+          "timestamp": "2026-11-09T14:34:00Z"
+        },
+        "long_window": 3,
+        "short_window": 2
+      },
+      "account": {
+        "account_id": "automation-test",
+        "cash": 1000,
+        "cash_cents": 100000,
+        "currency": "USD",
+        "fills": [],
+        "mode": "test",
+        "pending_activity": {
+          "accepted_without_visible_fill": [],
+          "as_of": "2026-11-09T14:35:00Z",
+          "funds_reserved": false,
+          "limitation": "Cancellation/rejection transition times are not recorded. These are potentially pending orders, not a definitive historical pending count; current execution must recheck the ledger."
+        },
+        "shares": 0
+      },
+      "order_size": 1,
+      "complete": true,
+      "reasons": []
+    },
+    "model_call": "controlled_test",
+    "provider": "controlled-test",
+    "model": "gpt-6-luna",
+    "analyst_proposal": {
+      "action": "buy",
+      "quantity": 1
+    },
+    "named_answers": {
+      "action": "buy",
+      "crossover": "up",
+      "evidence": "sufficient"
+    },
+    "roles": {
+      "analyst": {
+        "model": "gpt-6-luna",
+        "returned_model": null,
+        "provider": "controlled-test",
+        "status": "valid_output",
+        "output": [
+          {
+            "choice": "buy",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choice": "up",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choice": "sufficient",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "verdict": null,
+        "validation": {
+          "action_reason": null,
+          "evidence_sufficient": true,
+          "recapture_required": false,
+          "valid": true,
+          "visual_matches_python": true
+        },
+        "snapshot_sha256": "4f2d586b02fe88268f292efdff9dbdc0b2e4a1fbb23659b4e24a0e236f887259"
+      },
+      "reviewer": {
+        "model": "gpt-6-luna",
+        "returned_model": null,
+        "provider": "controlled-test",
+        "status": "valid_output",
+        "output": [
+          {
+            "choice": "accept",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "verdict": "accept",
+        "validation": null,
+        "snapshot_sha256": "4f2d586b02fe88268f292efdff9dbdc0b2e4a1fbb23659b4e24a0e236f887259"
+      }
+    },
+    "explanation": "Analyst proposed buy; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+    "status": "valid",
+    "final_check": {
+      "account_rules_pass": true,
+      "action": "buy",
+      "buy_cost_cents": 1900,
+      "cash_cents": 100000,
+      "chart_evidence_pass": true,
+      "configured_order_size": 1,
+      "order_eligible": false,
+      "passed": true,
+      "python_crossover": "up",
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "reviewer_accepted": true,
+      "shares": 0,
+      "snapshot_complete": true,
+      "snapshot_order_eligible": false,
+      "strategy_rules_pass": true,
+      "strategy_version": "sma-cross-v1",
+      "unit_price_cents": 1900
+    },
+    "recorded_outcome": {
+      "paper_orders": [
+        {
+          "id": 1,
+          "account_id": "automation-test",
+          "request_id": "automation:7ae54efe-1bd3-4178-9d31-dbf053fe9783",
+          "symbol": "AAPL",
+          "action": "buy",
+          "side": "buy",
+          "quantity": 1,
+          "requested_quantity_json": "1",
+          "submitted_at": "2026-11-09T14:35:01Z",
+          "after_receipt": 5,
+          "status": "filled",
+          "rejection_reason": null,
+          "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+        }
+      ],
+      "paper_fills": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "observation_id": 6,
+          "receipt_id": 6,
+          "price_cents": 2000,
+          "quantity": 1,
+          "fee_cents": 0,
+          "executed_at": "2026-11-09T14:35:10Z",
+          "processed_at": "2026-11-09T14:35:10Z",
+          "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+        }
+      ],
+      "paper_pnl": [
+        {
+          "id": 1,
+          "account_id": "automation-test",
+          "symbol": "AAPL",
+          "event_key": "fill:1",
+          "event_type": "buy fill",
+          "event_time": "2026-11-09T14:35:10Z",
+          "recorded_at": "2026-12-05T02:11:45.410820Z",
+          "fill_id": 1,
+          "observation_id": 6,
+          "candle_timestamp": null,
+          "candle_end": null,
+          "knowledge_receipt": 6,
+          "price_time": "2026-11-09T14:35:10Z",
+          "price_source": "yahoo observed fill (rounded cents)",
+          "price_exact": "2000",
+          "valuation_status": "available",
+          "cash_cents": 98000,
+          "quantity": 1,
+          "average_cost_exact": "2000",
+          "realized_exact": "0",
+          "unrealized_exact": "0",
+          "total_exact": "0",
+          "price": 20,
+          "average_cost": 20,
+          "realized": 0,
+          "unrealized": 0,
+          "total": 0,
+          "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d"
+        }
+      ],
+      "automation_jobs": [
+        {
+          "id": "7ae54efe-1bd3-4178-9d31-dbf053fe9783",
+          "control_id": "1125960b-2ed0-4e90-a86b-315d569fb45f",
+          "generation": 1,
+          "account_id": "automation-test",
+          "strategy": "sma-cross-v1:2:3",
+          "symbol": "AAPL",
+          "interval": "1m",
+          "candle": "2026-11-09T14:34:00Z",
+          "snapshot_id": "1d7551e3-4400-4917-baa3-23ff001bb22e",
+          "decision_id": "62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d",
+          "status": "filled",
+          "reason": null,
+          "order_id": 1,
+          "fill_id": 1,
+          "created_at": "2026-11-09T14:35:01Z",
+          "expires_at": "2026-11-09T14:37:00+00:00",
+          "result_json": "{\"cash_cents\": 98000, \"shares\": 1, \"fill_id\": 1, \"decision_id\": \"62b1aafc-6a8d-47b1-ada4-ebf1f4c4398d\", \"reason\": null, \"valuation\": {\"equity\": 1000.0, \"realized\": 0.0, \"unrealized\": 0.0, \"mark_time\": \"2026-11-09T14:35:10Z\", \"mark_source\": \"yahoo observed fill (rounded cents)\", \"valuation_status\": \"available\"}}"
+        }
+      ]
+    },
+    "outcome_note": "Linked fill recorded.",
+    "sha256": "719752b00104364cef4b4cd72389753b8f5dfa42a5214610832342a232843a12"
+  }
+}

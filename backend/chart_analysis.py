@@ -1,4 +1,5 @@
 """Bound chart PNGs and three named answers; no paper execution."""
+from datetime import datetime, timezone
 import base64
 import binascii
 import hashlib
@@ -107,11 +108,17 @@ def analyze(db,request,provider=None):
             result['status']='missing_input';raise ValueError('Recapture a complete snapshot with warmed-up SMAs and an account at the cutoff.')
         raw,width,height,metadata=decode_png(request.get('image'))
         expected={'snapshot_id':snapshot['snapshot_id'],'sha256':snapshot['sha256'],'chart_range':snapshot.get('capture_range')}
+        capture_time=metadata.get('captured_at') if isinstance(metadata,dict) else None
+        if capture_time is not None:
+            from backend.candles import utc
+            if not isinstance(capture_time,str) or len(capture_time)>64:raise ValueError('Invalid capture timestamp; recapture.')
+            utc(capture_time)
+            expected['captured_at']=capture_time
         if metadata!=expected or request.get('snapshot_sha256')!=snapshot['sha256'] or request.get('chart_range')!=snapshot.get('capture_range'):
             result['status']='snapshot_mismatch';raise ValueError('PNG and snapshot do not match. Click Ask about chart to recapture both together.')
         digest=hashlib.sha256(raw).hexdigest()
         db.execute('INSERT INTO decision_images VALUES(?,?,?,?,?,?,?)',(identity,snapshot['snapshot_id'],raw,digest,width,height,d.encode(QUESTIONS)));db.commit()
-        result['image']={'url':f'/api/decisions/{identity}/image','sha256':digest,'width':width,'height':height}
+        result['image']={'url':f'/api/decisions/{identity}/image','sha256':digest,'width':width,'height':height,'captured_at':capture_time,'received_at':datetime.now(timezone.utc).isoformat()}
         result['cutoff']=snapshot['decision_time'];result['chart_range']=snapshot['capture_range']
         result['python_crossover']=snapshot['indicators']['at_candle']['signal'] or 'none'
         if provider is None and not d.os.environ.get('OPENAI_API_KEY'):raise d.ProviderFailure('configuration_error')

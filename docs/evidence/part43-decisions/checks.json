@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-01",
+  "scope": "Prompt20 step2; controlled only, no live provider calls",
+  "checks": [
+    {
+      "command": "python3 -m unittest backend.test_decisions backend.test_decision_review backend.test_chart_analysis backend.test_automation -q",
+      "result": "failed",
+      "tests": 30,
+      "failure": "Old application-eligibility fixture had no fresh clock; expected order_eligible true for historical data. Corrected fixture clock, retained production freshness check."
+    },
+    {
+      "command": "python3 -m unittest backend.test_decision_path backend.test_decision_review backend.test_decisions backend.test_chart_analysis backend.test_automation -q",
+      "result": "passed",
+      "tests": 38,
+      "seconds": 3.099,
+      "note": "Before adding the ninth decision-path test."
+    },
+    {
+      "command": "python3 -m unittest discover -s backend -p 'test_*.py' -q",
+      "result": "passed",
+      "tests": 119,
+      "seconds": 9.634
+    },
+    {
+      "command": "python3 -m unittest backend.test_decision_path -q",
+      "result": "passed",
+      "tests": 9,
+      "seconds": 0.917,
+      "note": "Final focused rerun adds persisted invalid-wire JSON and depth/value limits to existing tests."
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "result": "passed",
+      "modules": 38
+    },
+    {
+      "command": "node --test frontend/src/chartAdapter.test.js frontend/src/voiceConnection.test.js",
+      "result": "passed",
+      "tests": 9
+    },
+    {
+      "command": "python3 docs/decision_ui_check.py",
+      "result": "passed",
+      "run": "20261201T163922-23248",
+      "cases": 7,
+      "initial_failure_run": "20261201T163818-23144",
+      "correction": "Compare all six ledger tables across each freeze/proposal/GET after startup and controlled clock updates, rather than including unrelated schema/valuation work."
+    },
+    {
+      "command": "python3 docs/smoke_test.py",
+      "result": "passed",
+      "resume": "20261201T163224-22706",
+      "regression": "20261201T163925-23258",
+      "scenarios_each": 2
+    }
+  ]
+}

@@ -21,13 +21,14 @@ function start() {
   connection=new VoiceConnection({audio:audio.value,update:p=>{
     if(p.state!==undefined)state.value=p.state;if(p.error!==undefined)error.value=p.error
     if(p.microphone!==undefined)microphone.value=p.microphone;if(p.summary)summary.value=p.summary;if(p.sessionId)sessionId.value=p.sessionId
-  },caption:c=>captions.value.push(c)})
+  },caption:c=>{captions.value.push(c);if(captions.value.length>300)captions.value.shift()}})
   connection.start(selected.value)
 }
 function end(){connection?.end()}
 function leave(){connection?.end(true)}
-onMounted(()=>{load();window.addEventListener('pagehide',leave);window.addEventListener('offline',leave)})
-onBeforeUnmount(()=>{leave();window.removeEventListener('pagehide',leave);window.removeEventListener('offline',leave)})
+function offline(){connection?.fail('Network offline; microphone released. Restart voice when connected.')}
+onMounted(()=>{load();window.addEventListener('pagehide',leave);window.addEventListener('offline',offline)})
+onBeforeUnmount(()=>{leave();window.removeEventListener('pagehide',leave);window.removeEventListener('offline',offline)})
 </script>
 <template>
 <section aria-label="Decision voice conversation" class="voice">
@@ -39,6 +40,7 @@ onBeforeUnmount(()=>{leave();window.removeEventListener('pagehide',leave);window
 <p v-if="!choices.length">No saved decisions. Analyze a chart first, then refresh.</p>
 <div v-if="summary">
 <p>{{ summary.facts_at_decision.symbol }} · {{ summary.facts_at_decision.interval }} · {{ summary.facts_at_decision.decision_time }}<br>{{ summary.facts_at_decision.market_data }} · Model call: {{ summary.model_call }}</p>
+<p>Context {{ summary.decision_id }} · Snapshot {{ summary.snapshot_id }}<br>As of {{ summary.record_as_of }} · Digest {{ summary.sha256 }}</p>
 <p>Analyst: {{ summary.analyst_proposal?.action || 'not recorded' }} · Reviewer: {{ summary.roles?.reviewer?.verdict || 'not recorded' }} · {{ summary.outcome_note }}</p>
 <details><summary>Read-only evidence supplied to voice</summary><pre>{{ JSON.stringify(summary,null,2) }}</pre></details>
 </div>
@@ -47,7 +49,7 @@ onBeforeUnmount(()=>{leave();window.removeEventListener('pagehide',leave);window
 <p role="status">{{ state }} · Microphone {{ microphone?'ACTIVE':'off' }}<span v-if="sessionId"> · Session {{ sessionId }}</span></p>
 <p v-if="error" role="alert">{{ error }}</p>
 <audio ref="audio" autoplay controls aria-label="Voice playback"></audio>
-<p>Ask “What did the agents decide for this symbol?” Then ask “What happened to the paper account?” Stay in the same session for follow-ups. The summary is frozen at startup.</p>
+<p>Ask “What did the agents decide for this symbol?” Then ask “What happened to the paper account?” Stay in the same session for follow-ups. The summary is frozen at startup. End and restart to refresh later outcomes; reconnect starts a new conversation. Captions retain only the latest 300 entries until restart or navigation.</p>
 <details v-if="captions.length" open><summary>Session captions (not proof of audible playback)</summary><p v-for="(c,i) in captions" :key="i"><strong>{{ c.speaker }}:</strong> {{ c.text }}</p></details>
 </section>
 </template>

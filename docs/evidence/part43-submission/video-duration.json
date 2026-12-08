@@ -1,0 +1,7 @@
+{
+  "duration_seconds": 55.96,
+  "within_30_60": true,
+  "audio": false,
+  "method": "Chromium decoded metadata and seven frame seeks; Playwright video is silent",
+  "status": "draft only; cannot listen to absent audio"
+}

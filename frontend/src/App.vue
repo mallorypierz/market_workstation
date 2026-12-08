@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import CandleChart from './CandleChart.vue'
 import BacktestPanel from './BacktestPanel.vue'
 import DecisionVoice from './DecisionVoice.vue'
+import DecisionChat from './DecisionChat.vue'
 const result = ref('Not checked')
 const loading = ref(false)
 async function checkBackend() {
@@ -25,6 +26,7 @@ async function checkBackend() {
     <h1>Market Workstation</h1>
     <CandleChart />
     <BacktestPanel />
+    <DecisionChat />
     <DecisionVoice />
     <p>Local connection check</p>
     <button :disabled="loading" @click="checkBackend">Check backend</button>
