@@ -1,0 +1,11 @@
+[libvpx-vp9 @ 0xb3cc30380] v1.14.1
+Input #0, matroska,webm, from 'test-results/part43-publication/2cc6f19d5ef43af20263d3b056f34516136f95a6/downloaded-draft.webm':
+  Metadata:
+    creation_time   : 2026-12-06T01:50:18.955000Z
+    ENCODER         : Lavf61.1.100
+  Duration: 00:00:55.96, start: 0.000000, bitrate: 1669 kb/s
+  Stream #0:0(eng): Video: vp9 (libvpx-vp9) (Profile 0), yuv420p(tv, progressive), 1440x1000, SAR 1:1 DAR 36:25, 25 fps, 25 tbr, 1k tbn (default)
+      Metadata:
+        ENCODER         : Lavc61.3.100 libvpx-vp9
+        DURATION        : 00:00:55.960000000
+At least one output file must be specified

@@ -1,0 +1,184 @@
+{
+  "sha": "2cc6f19d5ef43af20263d3b056f34516136f95a6",
+  "kind": "clean detached checkout of exact committed SHA",
+  "dependencies": "existing Python environment; symlink to installed frontend/node_modules and existing Chromium; no install",
+  "commands": [
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-m",
+        "backend.recorder",
+        "init"
+      ],
+      "exit_code": 0,
+      "log": "init.log"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "backend",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "log": "python.log"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "frontend/src/chartAdapter.test.js",
+        "frontend/src/voiceConnection.test.js"
+      ],
+      "exit_code": 0,
+      "log": "javascript.log"
+    },
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "build.log"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "docs/smoke_test.py"
+      ],
+      "exit_code": 0,
+      "log": "smoke.log"
+    }
+  ],
+  "status_before": "",
+  "health": {
+    "status": "ok"
+  },
+  "initial_deliveries": 0,
+  "smoke": {
+    "run": "20261208T030241-72859",
+    "status": "passed",
+    "provider": "controlled offline",
+    "market_data": "constructed",
+    "cash": 1025,
+    "shares": 0,
+    "fills": 3,
+    "realized": 25,
+    "unrealized": 0,
+    "provider_calls": 23,
+    "part42": {
+      "status": "passed",
+      "data": "OFFLINE constructed; not historical/live evidence",
+      "strategy_id": "13c8b38b-e409-4d16-9753-c43d611a8a13",
+      "backtest_id": "1d25fae1-af4e-441a-8138-a774ea47b6dc",
+      "cash_cents": 101000,
+      "shares": 0,
+      "fills": 2,
+      "realized": 10,
+      "unrealized": 0,
+      "sma_expected": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          11.5,
+          null,
+          null
+        ],
+        [
+          8.5,
+          10,
+          null
+        ],
+        [
+          10,
+          10,
+          null
+        ],
+        [
+          16,
+          13,
+          "up"
+        ],
+        [
+          13,
+          13,
+          null
+        ],
+        [
+          4,
+          9,
+          "down"
+        ]
+      ],
+      "sma_sqlite": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          11.5,
+          null,
+          null
+        ],
+        [
+          8.5,
+          10.0,
+          null
+        ],
+        [
+          10.0,
+          10.0,
+          null
+        ],
+        [
+          16.0,
+          13.0,
+          "up"
+        ],
+        [
+          13.0,
+          13.0,
+          null
+        ],
+        [
+          4.0,
+          9.0,
+          "down"
+        ]
+      ],
+      "unfinished_receipt": 5,
+      "up_decision_receipt": 6,
+      "fill_receipts": [
+        7,
+        10
+      ],
+      "initial_equity": 1000,
+      "minimum_equity": 901,
+      "ending_equity": 1010,
+      "return": 0.01,
+      "drawdown": 0.099,
+      "prefix_before_after_future_equal": true,
+      "provider_calls": 0,
+      "error_status": 422
+    },
+    "owned_processes_stopped": true
+  },
+  "status_after": "",
+  "status": "passed",
+  "python": "3.12.5 (v3.12.5:ff3bc82f7c9, Aug  7 2024, 05:32:06) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "python_executable": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+  "node": "v24.20.0",
+  "npm": "11.19.0",
+  "owned_startup_processes_stopped": true
+}

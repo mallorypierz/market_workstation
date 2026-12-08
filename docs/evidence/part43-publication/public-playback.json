@@ -1,0 +1,14 @@
+{
+  "duration_seconds": 55.96,
+  "muted": false,
+  "volume": 1,
+  "current_src": "https://raw.githubusercontent.com/mallorypierz/market_workstation/2cc6f19d5ef43af20263d3b056f34516136f95a6/docs/evidence/part43-submission/part-4.3-draft.webm",
+  "current_time": 1.7997,
+  "paused": false,
+  "error": null,
+  "audio_decoded_bytes": 0,
+  "authentication": "fresh Chromium context; no cookies or credentials supplied",
+  "within_30_60": true,
+  "audible_requirement": "NOT PASSED: draft has no audio track; unmuted playback does not establish speech",
+  "status": "public video decoded/played, silent draft only"
+}
