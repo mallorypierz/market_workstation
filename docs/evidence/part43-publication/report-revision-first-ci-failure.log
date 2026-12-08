@@ -1,0 +1,75 @@
+smoke	Run offline SmokeTest twice with fresh accounts	﻿2026-12-08T03:08:25.0360814Z ##[group]Run python3 docs/smoke_test.py
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0361376Z ^[[36;1mpython3 docs/smoke_test.py^[[0m
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0361618Z ^[[36;1mpython3 docs/smoke_test.py^[[0m
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0392445Z shell: /usr/bin/bash -e {0}
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0392663Z env:
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0392915Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0393278Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0393620Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0393927Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0394240Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0394551Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0394814Z   CI: true
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.0394982Z ##[endgroup]
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.1115916Z PASS: required structure and local Markdown links (7 files).
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.1116711Z Python 3.12.16: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.1117298Z SQLite import OK: 3.46.1
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:25.1117945Z NOT TESTED: application startup, browser UI, live feed, database persistence/replay.
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:27.0636071Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:27.0637111Z Running 2 tests using 1 worker
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:08:27.0637534Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:27.8192517Z   ✘  1 tests/smoke.spec.js:4:1 › offline workstation: replay, indicators, chart review, automated paper ledger (3.0m)
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2017078Z   ✓  2 tests/smoke.spec.js:87:1 › Part 4.2: completed crossover, later fill, causal saved backtest and SQLite evidence (5.0s)
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2478247Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2487888Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2491496Z   1) tests/smoke.spec.js:4:1 › offline workstation: replay, indicators, chart review, automated paper ledger 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2492131Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2492527Z     Test timeout of 180000ms exceeded.
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2492854Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2493173Z     Error: locator.selectOption: Test timeout of 180000ms exceeded.
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2493865Z     Call log:
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2494479Z       - waiting for getByLabel('Inspect candle (UTC)', { exact: true })
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2495250Z         - locator resolved to <select id="candle" data-v-d94e32cf="">…</select>
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2495800Z       - attempting select option action
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2496210Z         - waiting for element to be visible and enabled
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2496632Z       - element was detached from the DOM, retrying
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2496989Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2496998Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2497341Z       15 |   await page.getByLabel('Window',{exact:true}).fill('2')
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2497918Z       16 |   await page.getByRole('button',{name:'Add indicator',exact:true}).click()
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2499401Z     > 17 |   async function play(){await page.getByRole('button',{name:'Play replay',exact:true}).click();await expect(page.getByText('Replay complete · 6 / 6 recorded deliveries',{exact:true})).toBeVisible();await page.getByLabel('Inspect candle (UTC)',{exact:true}).selectOption({label:'2026-11-09 14:34 UTC'})}
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2501656Z          |                                                                                                                                                                                                                                                                  ^
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2502530Z       18 |   await play()
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2503326Z       19 |   const row=page.getByRole('table',{name:'Saved indicator values'}).getByRole('row').filter({hasText:'Smoke SMA'})
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2504353Z       20 |   await expect(row.locator('td').nth(3)).toHaveText('16') // (13+19)/2
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2505259Z         at play (/home/runner/work/market_workstation/market_workstation/frontend/tests/smoke.spec.js:17:258)
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2505950Z         at /home/runner/work/market_workstation/market_workstation/frontend/tests/smoke.spec.js:23:3
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2506644Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2507084Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2507859Z     ../test-results/smoke/20261208T030825-3122/browser/smoke-offline-workstation--01c74-view-automated-paper-ledger/test-failed-1.png
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2508864Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2509119Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2509621Z     Error Context: ../test-results/smoke/20261208T030825-3122/browser/smoke-offline-workstation--01c74-view-automated-paper-ledger/error-context.md
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2510141Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2510565Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2511774Z     ../test-results/smoke/20261208T030825-3122/browser/smoke-offline-workstation--01c74-view-automated-paper-ledger/trace.zip
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2512583Z     Usage:
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2512879Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2513566Z         npx playwright show-trace ../test-results/smoke/20261208T030825-3122/browser/smoke-offline-workstation--01c74-view-automated-paper-ledger/trace.zip
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2514110Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2514490Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2514830Z 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2514988Z   1 failed
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2515545Z     tests/smoke.spec.js:4:1 › offline workstation: replay, indicators, chart review, automated paper ledger 
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2516052Z   1 passed (3.1m)
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:33.2880130Z RuntimeError: Browser assertions failed (exit 1); see trace/screenshots/logs
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0774010Z {
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0774659Z   "run": "20261208T030825-3122",
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0775055Z   "status": "failed",
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0775428Z   "provider": "controlled offline",
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0775801Z   "market_data": "constructed",
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0776335Z   "error": "RuntimeError: Browser assertions failed (exit 1); see trace/screenshots/logs",
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0776906Z   "owned_processes_stopped": true,
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0777458Z   "artifacts": "/home/runner/work/market_workstation/market_workstation/test-results/smoke/20261208T030825-3122"
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.0778039Z }
+smoke	Run offline SmokeTest twice with fresh accounts	2026-12-08T03:11:34.1265274Z ##[error]Process completed with exit code 1.

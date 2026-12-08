@@ -1,0 +1,100 @@
+INFO:     Started server process [3127]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:46539 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48776 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48812 - "GET /api/indicator-types HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48818 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48822 - "GET /api/chat/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48828 - "GET /api/voice/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48792 - "GET /api/strategy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48802 - "GET /api/paper/account?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48846 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48850 - "POST /api/feed/disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48858 - "POST /api/indicators HTTP/1.1" 201 Created
+INFO:     127.0.0.1:48872 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48894 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=0&short=2&long=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48908 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=1&short=2&long=3&snapshot_cutoff=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48922 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=2&short=2&long=3&snapshot_cutoff=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48930 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=3&short=2&long=3&snapshot_cutoff=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48938 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=4&short=2&long=3&snapshot_cutoff=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48946 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=5&short=2&long=3&snapshot_cutoff=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48960 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=6&short=2&long=3&snapshot_cutoff=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45894 - "PUT /api/indicators/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45906 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=0&short=2&long=3&snapshot_cutoff=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45908 - "GET /api/replay?symbol=AAPL&timeframe=1m&start=2026-11-09T14%3A30%3A10Z&end=2026-11-09T14%3A35%3A10.000001Z&step=0&short=2&long=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49706 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49730 - "GET /api/indicator-types HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49712 - "GET /api/strategy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49752 - "GET /api/chat/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49760 - "GET /api/voice/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49718 - "GET /api/paper/account?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49772 - "GET /api/history?symbol=AAPL&source=yahoo&timeframe=1m&short=2&long=3&include_metadata=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49776 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49780 - "WebSocket /api/stream?symbol=AAPL&source=yahoo&timeframe=1m&short=2&long=3" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49788 - "POST /api/strategy/start HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49802 - "GET /api/strategy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49808 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49820 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49824 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49838 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49850 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49854 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33346 - "GET /api/paper/account?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33362 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33374 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33378 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33392 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33396 - "POST /api/backtests HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33406 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33408 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33414 - "GET /api/backtests/ee8b2211-257a-4636-b4ac-73c26ec52b76 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33430 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33434 - "GET /api/paper/account?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33450 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33456 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33472 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33488 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33494 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33498 - "POST /api/smoke/part42 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33506 - "GET /api/paper/account?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33520 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33534 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33536 - "POST /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33540 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33552 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33558 - "GET /api/backtests/ee8b2211-257a-4636-b4ac-73c26ec52b76 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33560 - "POST /api/backtests HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33574 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33590 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33604 - "GET /api/backtests/6482c8f3-7743-4a7d-9f23-d17c7768dd75 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33614 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33620 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33622 - "GET /api/backtests/6482c8f3-7743-4a7d-9f23-d17c7768dd75 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33634 - "POST /api/backtests HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33638 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33650 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33652 - "GET /api/backtests/3f9c7187-f160-4693-a766-2fda3642d06c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33668 - "GET /api/paper/account?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33672 - "GET /api/strategy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33696 - "GET /api/indicator-types HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33688 - "GET /api/paper/account?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33728 - "GET /api/voice/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33706 - "GET /api/backtest-datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33720 - "GET /api/chat/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33744 - "GET /api/history?symbol=AAPL&source=yahoo&timeframe=1m&short=2&long=3&include_metadata=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "GET /api/strategy/8487a11d-3d56-4875-b65a-ef80db25f90b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33750 - "GET /api/backtests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33758 - "WebSocket /api/stream?symbol=AAPL&source=yahoo&timeframe=1m&short=2&long=3" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:33772 - "GET /api/backtests/3f9c7187-f160-4693-a766-2fda3642d06c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33784 - "GET /api/backtests/3f9c7187-f160-4693-a766-2fda3642d06c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33790 - "POST /api/backtests HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3127]

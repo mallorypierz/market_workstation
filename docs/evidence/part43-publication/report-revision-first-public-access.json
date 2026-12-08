@@ -1,0 +1,43 @@
+{
+  "sha": "23e62b1cbb56640e79f39eb146fadd58b8c5bd62",
+  "authentication": "none; no Authorization or cookies",
+  "tls": "verified using existing certifi CA bundle",
+  "results": [
+    {
+      "name": "repository",
+      "url": "https://github.com/mallorypierz/market_workstation",
+      "status": 200,
+      "bytes": 389535,
+      "sha256": "330cdcc650de506175408f5b92d6a9c8ca96cddc77fe41fe39306a36ca707a14"
+    },
+    {
+      "name": "AI-USE.md",
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/23e62b1cbb56640e79f39eb146fadd58b8c5bd62/AI-USE.md",
+      "status": 200,
+      "bytes": 10000,
+      "sha256": "0018df484d77a82307a1b8977790b19bcfe416d63c04ba8bf51e9a97ffc4e43f"
+    },
+    {
+      "name": "docs/part-4.3-publication.md",
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/23e62b1cbb56640e79f39eb146fadd58b8c5bd62/docs/part-4.3-publication.md",
+      "status": 200,
+      "bytes": 4598,
+      "sha256": "b508b29a7363d642f62d7d39715257f485b01f26dc2f3f6bebe6ff8b53471fc7"
+    },
+    {
+      "name": "report.md",
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/23e62b1cbb56640e79f39eb146fadd58b8c5bd62/report.md",
+      "status": 200,
+      "bytes": 15013,
+      "sha256": "582c6f590f16c17f8d5ddaff63c0a0ffa925515755726d3c87504eb262b83df6"
+    },
+    {
+      "name": "video",
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/2cc6f19d5ef43af20263d3b056f34516136f95a6/docs/evidence/part43-submission/part-4.3-draft.webm",
+      "status": 200,
+      "bytes": 11679396,
+      "sha256": "92c30ef498f4a382acceb3ecaef7cfb5b54af2fc6865bc2bc006281ca50e038d",
+      "matches_local": true
+    }
+  ]
+}

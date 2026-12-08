@@ -14,12 +14,18 @@ test('offline workstation: replay, indicators, chart review, automated paper led
   await page.getByLabel('Indicator name',{exact:true}).fill('Smoke SMA')
   await page.getByLabel('Window',{exact:true}).fill('2')
   await page.getByRole('button',{name:'Add indicator',exact:true}).click()
-  async function play(){await page.getByRole('button',{name:'Play replay',exact:true}).click();await expect(page.getByText('Replay complete · 6 / 6 recorded deliveries',{exact:true})).toBeVisible();await page.getByLabel('Inspect candle (UTC)',{exact:true}).selectOption({label:'2026-11-09 14:34 UTC'})}
+  await expect(page.getByRole('button',{name:'Add indicator',exact:true})).toBeEnabled()
+  // Settings saves reload replay asynchronously. Never reuse the previous completion state.
+  async function play(){await expect(page.getByText('Replay ready · 0 / 6 recorded deliveries',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Play replay',exact:true}).click();await expect(page.getByText('Replay complete · 6 / 6 recorded deliveries',{exact:true})).toBeVisible();await page.getByLabel('Inspect candle (UTC)',{exact:true}).selectOption({label:'2026-11-09 14:34 UTC'})}
   await play()
   const row=page.getByRole('table',{name:'Saved indicator values'}).getByRole('row').filter({hasText:'Smoke SMA'})
   await expect(row.locator('td').nth(3)).toHaveText('16') // (13+19)/2
   await page.getByLabel('Window for Smoke SMA',{exact:true}).fill('3')
+  // Controlled transport latency makes the save/replay ordering observable.
+  await page.route('**/api/indicators/*',async route=>{if(route.request().method()==='PUT')await new Promise(resolve=>setTimeout(resolve,200));await route.continue()})
   await page.getByRole('button',{name:'Save Smoke SMA window',exact:true}).click()
+  await expect(row).toContainText('Saved: 3')
+  await page.unroute('**/api/indicators/*')
   await play();await expect(row.locator('td').nth(3)).toHaveText('13') // (7+13+19)/3
   await page.getByLabel('Mode',{exact:true}).selectOption('live')
   await page.getByLabel('Inspect candle (UTC)',{exact:true}).selectOption({label:'2026-11-09 14:34 UTC'})

@@ -1,3 +1,7 @@
+# Replacement verification in progress
+
+Report revision23e62b1 CI47976293844 failed replay-test ordering; minimal smoke.spec.js readiness waits corrected, local20261208T031332-73422PASS. No production code change. Failed evidence retained. Publish/verify replacement SHA before final report update; do not claim report revision CI passed.
+
 # Current handoff — Part4.3 published; audible/live criteria incomplete (December7,2026)
 
 Root /Users/mallorypierz/Documents/market_workstation. Student explicitly invoked Prompt20 step9. Implementation/evidence2cc6f19d5ef43af20263d3b056f34516136f95a6 pushed to existing public main. https://github.com/mallorypierz/market_workstation/commit/2cc6f19d5ef43af20263d3b056f34516136f95a6 . Exact-SHA CI47975703867 observedSUCCESS: https://github.com/mallorypierz/market_workstation/actions/runs/47975703867 . Local detached checkoutPASS startup/init/140Python9.925s/16JS/Vue40modules/full Smoke20261208T030241-72859both scenarios, clean before/after; reused existing Python3.12.5/Node24.20.0/npm11.19.0/Chromium, removed temporary dependency link, isolated storage/key-free children, cleaned owned processes and checkout. Resume20261208T030016-72507PASS. UTCDecember8 corresponds to December7Eastern.
