@@ -1,0 +1,24 @@
+✔ intraday conversion preserves distinct UTC minutes and own-open colors (5.679292ms)
+✔ rejects duplicate timestamps and invalid time rather than collapsing candles (0.305417ms)
+✔ unknown volume stays null rather than becoming a known zero (0.079583ms)
+✔ SDP is insufficient; waits for session.started, keeps same channel for follow-up, releases on End (2.138667ms)
+✔ denied microphone reports failure and sends no request (0.244208ms)
+✔ failed exchange releases tracks and connection (0.172958ms)
+✔ End while permission is pending stops late microphone tracks (0.139042ms)
+✔ network disconnect closes connection and microphone (0.179292ms)
+✔ default fetch preserves the browser global receiver (0.233584ms)
+✔ unavailable microphone is explained and never creates a peer (0.133833ms)
+✔ malformed session and invalid JSON release every resource (0.527083ms)
+✔ startup deadline aborts exchange and late reply cannot revive session (31.868ms)
+✔ End cancels ICE wait and removes listener immediately (1.833708ms)
+✔ ICE timeout closes transport (4.929625ms)
+✔ close timeout and late readiness never reactivate microphone; reconnect is new peer (21.172333ms)
+✔ unmount/navigation immediate End and device loss clean resources (0.3095ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.317583

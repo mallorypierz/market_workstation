@@ -1,3 +1,13 @@
+# Current handoff — verified replacement published, final report revision (December7,2026)
+
+Final submitted implementation/evidence c4ff89e4a1d34ac332e0a70ad0736d65f14eec2b. Public commit https://github.com/mallorypierz/market_workstation/commit/c4ff89e4a1d34ac332e0a70ad0736d65f14eec2b ; exact-SHA CI https://github.com/mallorypierz/market_workstation/actions/runs/47977645647 completedSUCCESS. Clean detached checkout140Python8.991s/16JS/build/startup/full Smoke20261208T031751-73695PASS, clean Git before/after dependency link removed, reused environment and isolated storage, children/temporary checkout cleaned. Original2cc6f19passed; report revision23e62b1CI47976293844FAILED replay-test ordering (Save triggers asynchronous reload, Play read old completed state). Corrected test waits saved3/ready0/6 and introduces200ms controlled PUT latency. Full local20261208T031332-73422PASS, replacement verification independent. No product/accounting behavior or expected values changed. Failure screenshot/context/log/artifact results retained.
+
+Root report pins replacement implementation and retains one55.96s public silent-draft video link. Previous anonymous requests/playback verified bytes/hash/duration and no audio track; final report revision's own anonymous access/CI must be observed after push and retained under test-results/part43-publication/<report-SHA>/ and final-results.json. No self-hash embedded. Exact report-revision links are supplied in final response. Documentation-only revision adds replacement verification records and corrects final SHA; no further product/test changes.
+
+Still incomplete: step7 current live model/chat/vision/review evidence; student confirmation of actual two audible same-session answers and End; actual audio-bearing final combined video. Student “worked” confirms reported connection only. Do not fabricate speech. All trading simulated. Part4.1/4.2 preserved. No install or Canvas action. Student uploads ONLY report.md to Canvas Assignment4 Part3, no source/ZIP; one short combined demo/process video, detailed process in report/log. Publication does not imply all rubric criteria met.
+
+## Previous handoff retained
+
 # Replacement verification in progress
 
 Report revision23e62b1 CI47976293844 failed replay-test ordering; minimal smoke.spec.js readiness waits corrected, local20261208T031332-73422PASS. No production code change. Failed evidence retained. Publish/verify replacement SHA before final report update; do not claim report revision CI passed.
