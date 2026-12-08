@@ -1,0 +1,12 @@
+{
+  "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a/docs/evidence/user-walkthrough/user-walkthrough.webm",
+  "context": "fresh Chromium, no cookies/authentication",
+  "duration": 57.986,
+  "ended": true,
+  "error": null,
+  "muted": false,
+  "width": 1440,
+  "height": 1000,
+  "decoded_frames": 1450,
+  "audio": "No audio stream in artifact; unmuted decoding is not audible verification"
+}

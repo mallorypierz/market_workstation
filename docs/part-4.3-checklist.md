@@ -104,3 +104,12 @@ Additional SDK chart assistant and coordinated watchlist are implemented and con
 ## December8 authorized publication and silent walkthrough
 
 The student authorized commit/push of all new Activities4/5 work and a user-view silent recording. [Publication log](user-walkthrough-publication.md) tracks new exact-SHA/CI/access results. Historical pending fields describe their dated checks. Current audible two-way speech remains pending; an idle voice panel or captions are not audible evidence. Resume SmokeTest20261208T063323-78542 passed both scenarios. Archives are preserved.
+
+## December8 latest evidence status
+
+- **Implemented/offline verified:** decision checks, SMA+reviewed automation/later fills/skip/account, read-only chat, actual PNG forwarding, voice lifecycle/failure handling; extended read-only SDK tools and coordinated practice watchlist.149Python/16JS/build/focused activity browser/full Smoke pass from exact submitted implementation checkout.
+- **Live verified on constructed practice data:** OpenAI SDK rule lookup/chart assessment/comparison/scanner; image analyst/reviewer; normal recorded-decision text question and same-conversation follow-up. Provider labels corrected and reverified; original failures retained.
+- **Published/access verified:** implementation `f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a`, silent57.986second combined user demonstration/process video, pinned public evidence and anonymous playback/hash equality. Remote CI result tracked in publication log.
+- **Still pending:** current audible microphone input/output plus same-session follow-up and release confirmation; complete live-market/model/automated-execution integration. Silent video explicitly requested by the student shows actual voice UI/context only. No fabricated history; no audio compliance claim.
+
+Detailed dates/provenance, recording corrections and exact-source verification: [publication evidence](user-walkthrough-publication.md). Historical baseline rows are preserved and superseded by this dated update where stated.

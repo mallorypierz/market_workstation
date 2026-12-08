@@ -1,6 +1,10 @@
-# Current handoff — December8 publication in progress
+# Current handoff — December8 implementation/video published and verified
 
-Student authorized all new changes committed/pushed and requested a silent user-view walkthrough. Actual controlled automation recording passed SQLite checks; actual normal-provider SDK/image and recorded text/follow-up returned replies. New video encoding and exact-SHA/remote/access checks in progress: see docs/user-walkthrough-publication.md. User-owned backend8000 and frontend5173 remain running; never retrieve the key. No audible session was started for the new video. Archives unchanged.
+Student authorized all new changes committed/pushed and a silent user-view walkthrough. Implementation/evidence `f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a` is public: https://github.com/mallorypierz/market_workstation/commit/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a . Exact-SHA clean detached checkout passed149Python/16JS/build/startup/activity browser/full Smoke; reused installed dependencies, isolated storage, Git clean before/after. Remote CI SUCCESS: https://github.com/mallorypierz/market_workstation/actions/runs/48005162047 .
+
+One combined user demonstration/process video: https://raw.githubusercontent.com/mallorypierz/market_workstation/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a/docs/evidence/user-walkthrough/user-walkthrough.webm . Actual57.986s/1450decoded frames; anonymous HTTP200/hash match and complete unmuted playback without error. SILENT at student request: real controlled simulation traces, real OpenAI text/follow-up and image results, actual voice UI/context. No audible input/output or current voice-session pass. Source recordings retained under ignored test-results/walkthrough*. Corrected recording scroll/encoding/seek failures documented honestly.
+
+Report/evidence follow-up records exact implementation identity and public links; application source unchanged. Check the follow-up's own remote CI/access after pushing it; do not use another SHA's run as evidence. Archives Part4.1/4.2 preserved, no secrets/DBs committed, no new installation/Canvas action. Student uploads ONLY report.md. Remaining limitations: audible current session and complete live-market AI execution evidence. User-owned backend8000/frontend5173 remain available; never retrieve key or stop student's backend. See docs/user-walkthrough-publication.md for detailed process/results.
 
 ## Previous handoff retained
 

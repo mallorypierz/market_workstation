@@ -1211,3 +1211,5 @@ Git diff/credential-pattern checks passed; published report and archives unchang
 ## December8 authorized publication and silent walkthrough
 
 The student authorized commit/push of all new Activities4/5 work and a user-view silent recording. [Publication log](user-walkthrough-publication.md) tracks new exact-SHA/CI/access results. Historical pending fields describe their dated checks. Current audible two-way speech remains pending; an idle voice panel or captions are not audible evidence. Resume SmokeTest20261208T063323-78542 passed both scenarios. Archives are preserved.
+
+December8 publication: `f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a` clean detached checkout PASS (149Python/16JS/build/startup/activity browser/full Smoke), Git clean before/after; existing dependencies reused. Public video HTTP200/hash-equal/end-playback57.986s without authentication; no audio stream. See [exact evidence](user-walkthrough-publication.md). Remote CI48005162047 SUCCESS for exact implementation SHA; [run](https://github.com/mallorypierz/market_workstation/actions/runs/48005162047). Report/evidence follow-up is separately pushed/checked.

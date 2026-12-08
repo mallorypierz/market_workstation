@@ -1,0 +1,42 @@
+{
+  "authentication": "none; no authorization/cookies supplied",
+  "implementation_sha": "f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a",
+  "results": [
+    {
+      "url": "https://github.com/mallorypierz/market_workstation",
+      "status": 200,
+      "bytes": 398867,
+      "sha256": "017c6b40a3206f0241c0e2bd77c01030f5ac2271cc91189b1377cc771f674e32"
+    },
+    {
+      "url": "https://github.com/mallorypierz/market_workstation/commit/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a",
+      "status": 200,
+      "bytes": 467883,
+      "sha256": "0aaa149a5c70066747c6232e9fcc7e3e12b1483588dfe81c8c6ae10bc2edac9c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a/report.md",
+      "status": 200,
+      "bytes": 17919,
+      "sha256": "ffac01cc319ac806d9b8938e11b2acc953d113940e7317d2dd21f99ef17b67a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a/docs/activities-4-5.md",
+      "status": 200,
+      "bytes": 12439,
+      "sha256": "46c29dd6bcf1b30cda3479d9657d0081b1a548ea811c8bd988b1993d8bc469c3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a/docs/user-walkthrough-publication.md",
+      "status": 200,
+      "bytes": 6427,
+      "sha256": "b8e451afe6c12cad48a781deab0cc80fc06b0eeecd7c9b846fd7dcfd872d86f9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mallorypierz/market_workstation/f9ae2e4a4d61551b886b5ab7901ba6b96d6ce40a/docs/evidence/user-walkthrough/user-walkthrough.webm",
+      "status": 200,
+      "bytes": 9752593,
+      "sha256": "d9861975f9b762eab8af8ec4ca16fc6d5186e164f4adba7d5a6b50cf89c35911"
+    }
+  ]
+}
