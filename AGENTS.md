@@ -108,3 +108,8 @@ Student invoked Prompt20 step8 and continued December5,2026: preserve verified p
 ## Part4.3 publication authorization
 
 On December7,2026 the student explicitly requested “Execute Prompt20 step9.” This authorizes committing/pushing reviewed Part4.3 implementation/evidence and necessary report follow-ups to the existing repository, exact-SHA checkout/CI/access verification and publication of honestly labeled evidence. No Canvas submission or software installation. Missing current live-provider verification and actual audible video remain explicit; publication is not proof those criteria passed.
+
+
+## Activities 4/5 SDK integration authorization
+
+December7,2026: student requested edits needed for the supplied Activities4/5, then approved SDK installation/manifest changes and reported running the exact command. Verified openai-agents0.24.0/openai3.52.0/websockets16.1.1 and imports; pip check passed. This authorizes the read-only SDK chart assistant, tool trace/comparisons, labeled practice watchlist and Scanner→Decision coordination, tests/browser/live verification and documentation. Preserve existing long-only accounting and published reports. No new execution tools, short positions, installation beyond this scope, commit/push or publication requested. See docs/activities-4-5.md and prompts/21-activities-4-5.md.

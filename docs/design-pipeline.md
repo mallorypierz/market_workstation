@@ -166,3 +166,8 @@ Submission evidence boundary: constructed correctness receipts → isolated dete
 Part4.3 step6: [voice lifecycle/context contract](part-4.3-voice.md). Read-only snapshot+linked outcomes freeze at session start; later fills require End/restart. Explicit context identity/as-of, bounded captions, canceled ICE work and generation checks prevent late startup results from restoring local media after End. Browser cancellation cannot guarantee upstream session finalization.
 
 December5 submission preparation: [Part4.3 draft](../report.md) and [export/video evidence](part-4.3-submission.md) document the completed observations→frozen evidence→review→Python gate→simulated outcome path. Text/voice receive read-only server evidence with explicit as-of boundaries; frozen chart PNG is sent to both model roles. Controlled integration and historical live observations remain separate from pending current live-provider verification. The Part4.2 published design is preserved in its archive.
+
+
+## Activities4/5 read-only SDK layer
+
+ActivityAgents.vue binds the selected browser PNG to a server-owned snapshot. activity_agents.ChartTools exposes rule lookup and chart assessment to an SDK Agent; assess_chart delegates to existing decision_review.run in staged SQLite, then publishes only if its Stop fence remains valid. Scanner calls read_watchlist; Python validates exact threshold, ranking, ticker, capture ID and cutoff before a separate Decision Agent sees its bound tools. No order tools or paper-account mutations exist in this layer. See activities-4-5.md.

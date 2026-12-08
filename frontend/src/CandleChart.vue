@@ -5,6 +5,7 @@ import { createChart, CandlestickSeries, HistogramSeries, LineSeries, createSeri
 import { chartRows, utcLabel } from './chartAdapter.js'
 import PaperAccount from './PaperAccount.vue'
 import AskChart from './AskChart.vue'
+import ActivityAgents from './ActivityAgents.vue'
 import PaperAutomation from './PaperAutomation.vue'
 const paperComponent = ref(null)
 function freezeRequest() {
@@ -372,6 +373,7 @@ onBeforeUnmount(() => {
     </div>
     <ul aria-label="Confirmed SMA crossovers"><li v-for="row in signals" :key="row.timestamp">{{ row.timestamp }} · SMA {{ row.signal }} · Short {{ displaySma(row.short) }} / Long {{ displaySma(row.long) }}</li></ul>
     <AskChart :freeze-request="freezeRequest" :available="source === 'yahoo' && !!selectedStatus?.complete" />
+    <ActivityAgents :freeze-request="freezeRequest" :selection-key="`${mode}:${symbol}:${timeframe}:${selectedTime}:${shortWindow}:${longWindow}`" />
     <PaperAutomation :view="paperView" :mode="mode" :short="shortWindow" :long="longWindow" />
     <SmaStrategy :mode="mode" />
     <PaperAccount ref="paperComponent" :view="paperView" :mode="mode" />

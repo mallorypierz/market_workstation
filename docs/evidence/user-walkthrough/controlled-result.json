@@ -1,0 +1,24 @@
+{
+  "run": "20261208T064213-79140",
+  "status": "passed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "phases": {
+    "roundtrip": {
+      "sqlite_matches": true,
+      "live_account_unchanged": true,
+      "fills": 2,
+      "cash_cents": 101000,
+      "valuation": {
+        "equity": 1010,
+        "realized": 10,
+        "unrealized": 0,
+        "mark_time": "2026-11-09T14:42:10Z",
+        "mark_source": "yahoo observed fill (rounded cents)",
+        "valuation_status": "closed"
+      },
+      "control_id": "80a3be97-91bd-45c2-902b-16227e02926f"
+    }
+  },
+  "owned_processes_stopped": true
+}

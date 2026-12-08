@@ -28,6 +28,8 @@ jobs:
         run: python3 -m unittest discover -s backend -p 'test_*.py' -v
       - name: Build Vue application
         run: npm --prefix frontend run build
+      - name: Verify read-only agent activity UI
+        run: python3 docs/activity_ui_check.py
       - name: Run offline SmokeTest twice with fresh accounts
         env:
           CI: 'true'
@@ -38,5 +40,7 @@ jobs:
         if: always()
         with:
           name: smoke-evidence
-          path: test-results/smoke/
+          path: |
+            test-results/smoke/
+            test-results/activity-ui/
           retention-days: 14

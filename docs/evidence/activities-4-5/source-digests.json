@@ -1,0 +1,11 @@
+{
+  "backend/activity_agents.py": "75485eec8e819c3cf448f3309295085c37ff060439b0e4712f1fa95840812f4e",
+  "backend/main.py": "6377c75fdc7f528338bd97227e3887459d1efd5522ab1148a965db31f0a17802",
+  "backend/requirements.txt": "10a8cfcfe0006995f921c5b789482a203af504b5ceda384c2099449849fa4112",
+  "frontend/src/ActivityAgents.vue": "e7a0ee68cde954d5320b86e3a2f77a1a7eec4076094ba87f411372273f702b1d",
+  "frontend/src/CandleChart.vue": "f0eaad2852fa3ec04e0c8477de03044881fd458c519f209e1f2d86c8f8a6150f",
+  "backend/activity_fixture.py": "e8cf4a8bc201e2e694c1566eed449a8ab9bab0709cdbffc4e802113d3dc451bf",
+  "backend/test_activity_agents.py": "1e7264c05d7e40602740b925589fd1ad9065d84dff6656c7592fb174a5b2c5fb",
+  "frontend/tests/activity-check.mjs": "be87c8a003bc225aa9ef12fcfd77a0a43d2f50d6c3257a2668082b3eaf9b55a2",
+  "docs/activity_ui_check.py": "b08f22c70d35915a214428d2764de6a4be29d61b4e5095be2223f06c202d9621"
+}

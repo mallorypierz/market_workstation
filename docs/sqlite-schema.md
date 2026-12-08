@@ -95,3 +95,8 @@ Part4.3 text chat adds no SQLite tables/migration. It uses `voice.database()` qu
 Part4.3 vision step5 adds no tables/migration. `decision_images.png` includes optional `captured_at` text metadata; the saved decision result's image object includes browser-reported `captured_at` and actual wall-clock `received_at`. Existing images have neither timestamp and remain byte-identical. The PNG SHA-256 covers metadata/header as well as chart pixels. Snapshot/decision joins remain unchanged; see [vision contract](part-4.3-vision.md).
 
 December5 Part4.3 preparation: candidate checks isolate all database/settings/backtest paths and compare browser/API records with SQLite. Snapshots/images/role results and automation jobs persist; voice writes no ledger or session table, while bounded chat conversation history is process-memory only. A recorded proposal is not a fill; decision-time account, linked outcome and later account must remain distinct. Published Part4.2 schema evidence was archived before report replacement. See [preparation evidence](part-4.3-submission.md).
+
+
+## Activity captures and practice watchlists
+
+agent_captures(id,snapshot_id,png,digest,created_at) stores immutable browser PNGs with SHA256 and a foreign key to existing immutable decision_snapshots. agent_demo_sets(id,payload) retains the explicitly constructed five-ticker, three-cutoff evidence definitions. Assessment decisions/images reuse decisions and decision_images; probability is stored only when returned/validated. These operations do not initialize or update paper accounts. Chat history, completed tool traces and monitor logs are bounded RAM state and disappear on restart; snapshots/PNGs/decision records persist. See activities-4-5.md.

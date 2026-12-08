@@ -1,3 +1,25 @@
+# Current handoff — December8 publication in progress
+
+Student authorized all new changes committed/pushed and requested a silent user-view walkthrough. Actual controlled automation recording passed SQLite checks; actual normal-provider SDK/image and recorded text/follow-up returned replies. New video encoding and exact-SHA/remote/access checks in progress: see docs/user-walkthrough-publication.md. User-owned backend8000 and frontend5173 remain running; never retrieve the key. No audible session was started for the new video. Archives unchanged.
+
+## Previous handoff retained
+
+# Current handoff — Activities4/5 implemented; student review ready
+
+December7,2026 Eastern. Student requested Activities4/5 integration and approved/reported installing SDK packages. Verified openai-agents0.24.0/openai3.52.0/websockets16.1.1, imports/pip check; manifest updated. New backend/activity_agents.py and frontend/src/ActivityAgents.vue provide read-only tools, comparisons, five-ticker/three-cutoff illustrative watchlist, Scanner→Decision, validation/call budgets/Stop fences. Reuses existing captures/decision review. No new execution tools or normal-account constructed-data execution.
+
+Final149Python/16JS/Vue build PASS; full original Smoke20261208T043141-76308PASS; final focused browser20261208T043745-76725PASS8chat/7scan cases with PNG/SQLite/ledger checks. Real OpenAI rule/image/comparison observed, final corrected live scanner6calls/WAIT/accept/unchanged ledger. See docs/activities-4-5.md and docs/evidence/activities-4-5/live-final-scan.json. Original model timestamp wording and role-label failures preserved/documented; current role labels corrected. No actual live audio claim.
+
+Changes uncommitted; root published report and archives unchanged. CI config extended locally only. Student private-key backend8000 and frontend5173 running, browser refreshed and practice chart preparation started for student use. Do not read/expose key or stop student's backend. If a restart is later needed, student uses python3 /private/tmp/market_workstation_start_backend.py and enters key privately. New activity history/logs are RAM-only; snapshots/images/decisions persist. Next: student reviews interface and may request publication/report updates separately. Earlier Part4.3 audio/video criteria remain incomplete.
+
+## Previous handoff retained
+
+# Current handoff — Activities 4/5 integration, setup approval pending
+
+December7,2026 Eastern. User requested necessary edits from supplied activities. Read docs/activities-4-5-plan.md and prompts/21-activities-4-5.md. Existing saved-decision chat has no SDK tools/comparisons; analyst/reviewer does not satisfy watchlist scanner/coordinator. SDK packages absent. Dry-run checks resolve openai-agents0.24.0/openai3.52.0 only with websockets downgrade17.4→16.1.1; exact proposal/target/transitives documented. No packages installed, manifest/app changes, commits or pushes. Student approval required by AGENTS.md before setup. Resume controlled Smoke20261208T041457-75808 both scenarios PASS after sandbox PermissionError in preceding run. Preserve published reports/archive and live student key-bearing backend; never retrieve key. Next: obtain setup approval, verify dependencies, implement and test read-only chart assistant and watchlist with existing immutable captures/decision validation. No short-position execution or new broker capability. Changed docs only: plan, prompt21, verification, this handoff.
+
+## Previous handoff retained
+
 # Current handoff — verified replacement published, final report revision (December7,2026)
 
 Final submitted implementation/evidence c4ff89e4a1d34ac332e0a70ad0736d65f14eec2b. Public commit https://github.com/mallorypierz/market_workstation/commit/c4ff89e4a1d34ac332e0a70ad0736d65f14eec2b ; exact-SHA CI https://github.com/mallorypierz/market_workstation/actions/runs/47977645647 completedSUCCESS. Clean detached checkout140Python8.991s/16JS/build/startup/full Smoke20261208T031751-73695PASS, clean Git before/after dependency link removed, reused environment and isolated storage, children/temporary checkout cleaned. Original2cc6f19passed; report revision23e62b1CI47976293844FAILED replay-test ordering (Save triggers asynchronous reload, Play read old completed state). Corrected test waits saved3/ready0/6 and introduces200ms controlled PUT latency. Full local20261208T031332-73422PASS, replacement verification independent. No product/accounting behavior or expected values changed. Failure screenshot/context/log/artifact results retained.
@@ -278,3 +300,7 @@ Next: student reviews report/video and AI-USE disclosure, uploads only report.md
 
 
 Student replaced selected video with unedited112.08second MOV. Report must identify overlength; shorten before submission. Earlier46.44second replay video retained only as historical evidence. No app changes or tests needed for this media/link replacement.
+
+## December8 authorized publication and silent walkthrough
+
+The student authorized commit/push of all new Activities4/5 work and a user-view silent recording. [Publication log](../docs/user-walkthrough-publication.md) tracks new exact-SHA/CI/access results. Historical pending fields describe their dated checks. Current audible two-way speech remains pending; an idle voice panel or captions are not audible evidence. Resume SmokeTest20261208T063323-78542 passed both scenarios. Archives are preserved.

@@ -1,0 +1,714 @@
+{
+  "recorded_at": "2026-12-08T06:39:37.287Z",
+  "responses": [
+    {
+      "path": "/api/agents/conversations/fc78911f-2404-4006-bd14-b0dcf8583235/messages",
+      "status": 200,
+      "body": {
+        "answer": "WAIT means stay flat: you own no shares and don’t buy. HOLD means keeping shares you already own.",
+        "turn": 1,
+        "tools": [
+          {
+            "tool": "read_decision_rules",
+            "result": {
+              "version": "sma-cross-v1",
+              "policy": "Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+              "questions": [
+                {
+                  "name": "action",
+                  "type": "choice",
+                  "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+                  "choices": [
+                    {
+                      "value": "buy",
+                      "description": "Add order_size shares."
+                    },
+                    {
+                      "value": "sell",
+                      "description": "Reduce holdings by order_size shares."
+                    },
+                    {
+                      "value": "hold",
+                      "description": "Keep an open position."
+                    },
+                    {
+                      "value": "wait",
+                      "description": "Stay flat."
+                    },
+                    {
+                      "value": "close",
+                      "description": "Exit the entire position."
+                    }
+                  ]
+                },
+                {
+                  "name": "crossover",
+                  "type": "choice",
+                  "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+                  "choices": [
+                    {
+                      "value": "up"
+                    },
+                    {
+                      "value": "down"
+                    },
+                    {
+                      "value": "none"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ]
+                },
+                {
+                  "name": "evidence",
+                  "type": "choice",
+                  "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+                  "choices": [
+                    {
+                      "value": "sufficient"
+                    },
+                    {
+                      "value": "insufficient"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ]
+                }
+              ],
+              "scope": "Read-only proposals. LONG corresponds to buy; SHORT is not supported. Sell/close only reduce an existing long position. WAIT stays flat; HOLD keeps existing shares. No execution tools."
+            }
+          }
+        ],
+        "assessment": null,
+        "model_calls": 2,
+        "model": "gpt-6.2-sol",
+        "provider": "openai",
+        "previous_assessments": []
+      }
+    },
+    {
+      "path": "/api/agents/conversations/fc78911f-2404-4006-bd14-b0dcf8583235/messages",
+      "status": 200,
+      "body": {
+        "answer": "AAPL 1-minute assessment at the 14:43 UTC cutoff on November 16, 2026: WAIT (stay flat). The model proposed not buying, and the reviewer accepted. The Python check detected an upward SMA crossover and confirmed the account held no shares, so staying flat was allowed.\n\nThis practice chart uses illustrative prices and cannot place orders. No order was created or executed. Capture ID: 84bd1f40dca04f166a481f1e8e03470b2d72246097795a2a69eb71e5586f712e.",
+        "turn": 2,
+        "tools": [
+          {
+            "tool": "read_decision_rules",
+            "result": {
+              "version": "sma-cross-v1",
+              "policy": "Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+              "questions": [
+                {
+                  "name": "action",
+                  "type": "choice",
+                  "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+                  "choices": [
+                    {
+                      "value": "buy",
+                      "description": "Add order_size shares."
+                    },
+                    {
+                      "value": "sell",
+                      "description": "Reduce holdings by order_size shares."
+                    },
+                    {
+                      "value": "hold",
+                      "description": "Keep an open position."
+                    },
+                    {
+                      "value": "wait",
+                      "description": "Stay flat."
+                    },
+                    {
+                      "value": "close",
+                      "description": "Exit the entire position."
+                    }
+                  ]
+                },
+                {
+                  "name": "crossover",
+                  "type": "choice",
+                  "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+                  "choices": [
+                    {
+                      "value": "up"
+                    },
+                    {
+                      "value": "down"
+                    },
+                    {
+                      "value": "none"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ]
+                },
+                {
+                  "name": "evidence",
+                  "type": "choice",
+                  "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+                  "choices": [
+                    {
+                      "value": "sufficient"
+                    },
+                    {
+                      "value": "insufficient"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ]
+                }
+              ],
+              "scope": "Read-only proposals. LONG corresponds to buy; SHORT is not supported. Sell/close only reduce an existing long position. WAIT stays flat; HOLD keeps existing shares. No execution tools."
+            }
+          },
+          {
+            "tool": "assess_chart",
+            "result": {
+              "capture_id": "84bd1f40dca04f166a481f1e8e03470b2d72246097795a2a69eb71e5586f712e",
+              "snapshot_id": "ebcbf894-621e-4c10-bb8a-52600f89086f",
+              "symbol": "AAPL",
+              "interval": "1m",
+              "candle_timestamp": "2026-11-16T14:42:00Z",
+              "decision_time": "2026-11-16T14:43:00Z",
+              "market_data": "CONSTRUCTED activity watchlist practice · illustrative prices, not live or historical market evidence",
+              "sha256": "34821b5c1ee292336667c4ae1a42e762417e671e1c4f76e1d3735588cb0a2755",
+              "data_mode": "practice",
+              "png_sha256": "91834f05cda5987778b2be6092512cd2c597ab653b44dae2d1b04f799768b0de",
+              "choice": "wait",
+              "probability": null,
+              "decision_id": "d90d6f4b-8224-460d-b823-9d124e6bfe28",
+              "status": "valid",
+              "review": {
+                "role": "reviewer",
+                "model": "gpt-6-luna",
+                "provider": "openai",
+                "snapshot_id": "ebcbf894-621e-4c10-bb8a-52600f89086f",
+                "snapshot_sha256": "34821b5c1ee292336667c4ae1a42e762417e671e1c4f76e1d3735588cb0a2755",
+                "status": "valid_output",
+                "call_count": 1,
+                "timeout_seconds": 30,
+                "output": [
+                  {
+                    "name": "review_verdict",
+                    "type": "choice",
+                    "choice": "accept"
+                  }
+                ],
+                "questions": [
+                  {
+                    "name": "review_verdict",
+                    "type": "choice",
+                    "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+                    "choices": [
+                      {
+                        "value": "accept"
+                      },
+                      {
+                        "value": "reject_insufficient_cash"
+                      },
+                      {
+                        "value": "reject_insufficient_position"
+                      },
+                      {
+                        "value": "reject_unsupported_signal"
+                      },
+                      {
+                        "value": "reject_unreadable_evidence"
+                      },
+                      {
+                        "value": "reject_invalid_proposal"
+                      }
+                    ]
+                  }
+                ],
+                "image_sha256": "91834f05cda5987778b2be6092512cd2c597ab653b44dae2d1b04f799768b0de",
+                "started_at": "2026-12-08T06:38:50.559598Z",
+                "returned_model": "gpt-6-luna",
+                "completed_at": "2026-12-08T06:38:51.000614Z",
+                "verdict": "accept"
+              },
+              "python_check": {
+                "strategy_version": "sma-cross-v1",
+                "action": "wait",
+                "cash_cents": 100000,
+                "unit_price_cents": 1900,
+                "configured_order_size": 1,
+                "buy_cost_cents": 1900,
+                "shares": 0,
+                "python_crossover": "up",
+                "account_rules_pass": true,
+                "strategy_rules_pass": true,
+                "chart_evidence_pass": true,
+                "passed": true,
+                "reviewer_accepted": true,
+                "snapshot_complete": true,
+                "snapshot_order_eligible": false,
+                "order_eligible": false,
+                "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted"
+              },
+              "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+              "explanation_source": "Python factual explanation, not model reasoning",
+              "order_created": false,
+              "model_call": "live_provider",
+              "provider": "openai",
+              "model": "gpt-6-luna"
+            }
+          }
+        ],
+        "assessment": {
+          "capture_id": "84bd1f40dca04f166a481f1e8e03470b2d72246097795a2a69eb71e5586f712e",
+          "snapshot_id": "ebcbf894-621e-4c10-bb8a-52600f89086f",
+          "symbol": "AAPL",
+          "interval": "1m",
+          "candle_timestamp": "2026-11-16T14:42:00Z",
+          "decision_time": "2026-11-16T14:43:00Z",
+          "market_data": "CONSTRUCTED activity watchlist practice · illustrative prices, not live or historical market evidence",
+          "sha256": "34821b5c1ee292336667c4ae1a42e762417e671e1c4f76e1d3735588cb0a2755",
+          "data_mode": "practice",
+          "png_sha256": "91834f05cda5987778b2be6092512cd2c597ab653b44dae2d1b04f799768b0de",
+          "choice": "wait",
+          "probability": null,
+          "decision_id": "d90d6f4b-8224-460d-b823-9d124e6bfe28",
+          "status": "valid",
+          "review": {
+            "role": "reviewer",
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "snapshot_id": "ebcbf894-621e-4c10-bb8a-52600f89086f",
+            "snapshot_sha256": "34821b5c1ee292336667c4ae1a42e762417e671e1c4f76e1d3735588cb0a2755",
+            "status": "valid_output",
+            "call_count": 1,
+            "timeout_seconds": 30,
+            "output": [
+              {
+                "name": "review_verdict",
+                "type": "choice",
+                "choice": "accept"
+              }
+            ],
+            "questions": [
+              {
+                "name": "review_verdict",
+                "type": "choice",
+                "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+                "choices": [
+                  {
+                    "value": "accept"
+                  },
+                  {
+                    "value": "reject_insufficient_cash"
+                  },
+                  {
+                    "value": "reject_insufficient_position"
+                  },
+                  {
+                    "value": "reject_unsupported_signal"
+                  },
+                  {
+                    "value": "reject_unreadable_evidence"
+                  },
+                  {
+                    "value": "reject_invalid_proposal"
+                  }
+                ]
+              }
+            ],
+            "image_sha256": "91834f05cda5987778b2be6092512cd2c597ab653b44dae2d1b04f799768b0de",
+            "started_at": "2026-12-08T06:38:50.559598Z",
+            "returned_model": "gpt-6-luna",
+            "completed_at": "2026-12-08T06:38:51.000614Z",
+            "verdict": "accept"
+          },
+          "python_check": {
+            "strategy_version": "sma-cross-v1",
+            "action": "wait",
+            "cash_cents": 100000,
+            "unit_price_cents": 1900,
+            "configured_order_size": 1,
+            "buy_cost_cents": 1900,
+            "shares": 0,
+            "python_crossover": "up",
+            "account_rules_pass": true,
+            "strategy_rules_pass": true,
+            "chart_evidence_pass": true,
+            "passed": true,
+            "reviewer_accepted": true,
+            "snapshot_complete": true,
+            "snapshot_order_eligible": false,
+            "order_eligible": false,
+            "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted"
+          },
+          "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+          "explanation_source": "Python factual explanation, not model reasoning",
+          "order_created": false,
+          "model_call": "live_provider",
+          "provider": "openai",
+          "model": "gpt-6-luna"
+        },
+        "model_calls": 5,
+        "model": "gpt-6.2-sol",
+        "provider": "openai",
+        "previous_assessments": []
+      }
+    },
+    {
+      "path": "/api/chat/conversations/d2bfcc4d-98de-4ac3-8d30-a315765cd604/messages",
+      "status": 200,
+      "body": {
+        "id": "d2bfcc4d-98de-4ac3-8d30-a315765cd604",
+        "context": {
+          "decision_id": "f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00",
+          "snapshot_id": "7fe1e5f4-fe9c-4403-858a-1ae5440c6a16",
+          "record_as_of": "2026-12-08T06:38:53.902981+00:00",
+          "facts_at_decision": {
+            "symbol": "AAPL",
+            "interval": "1m",
+            "candle_timestamp": "2026-11-16T14:42:00Z",
+            "decision_time": "2026-11-16T14:43:00Z",
+            "market_data": "CONSTRUCTED activity watchlist practice · illustrative prices, not live or historical market evidence",
+            "kind": "activity_demo",
+            "candle": {
+              "close": 19,
+              "high": 19.1,
+              "low": 12.9,
+              "open": 13,
+              "timestamp": "2026-11-16T14:42:00Z",
+              "volume": null
+            },
+            "indicators": {
+              "at_candle": {
+                "long": 13,
+                "short": 16,
+                "signal": "up",
+                "timestamp": "2026-11-16T14:42:00Z"
+              },
+              "long_window": 3,
+              "short_window": 2
+            },
+            "account": {
+              "cash": 1000,
+              "cash_cents": 100000,
+              "id": "activity-read-only",
+              "shares": 0
+            },
+            "order_size": 1,
+            "complete": true,
+            "reasons": []
+          },
+          "model_call": "live_provider",
+          "provider": "openai",
+          "model": "gpt-6-luna",
+          "analyst_proposal": {
+            "action": "wait",
+            "quantity": null
+          },
+          "named_answers": {
+            "action": "wait",
+            "crossover": "up",
+            "evidence": "sufficient"
+          },
+          "roles": {
+            "analyst": {
+              "model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "provider": "openai",
+              "status": "valid_output",
+              "output": [
+                {
+                  "choice": "wait",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choice": "up",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choice": "sufficient",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "verdict": null,
+              "validation": {
+                "action_reason": null,
+                "evidence_sufficient": true,
+                "recapture_required": false,
+                "valid": true,
+                "visual_matches_python": true
+              },
+              "snapshot_sha256": "c2117bf70e91dd51e12dd2079f2a6aa77e7e769580892bcd1135e95d1224b9d0"
+            },
+            "reviewer": {
+              "model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "provider": "openai",
+              "status": "valid_output",
+              "output": [
+                {
+                  "choice": "accept",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "verdict": "accept",
+              "validation": null,
+              "snapshot_sha256": "c2117bf70e91dd51e12dd2079f2a6aa77e7e769580892bcd1135e95d1224b9d0"
+            }
+          },
+          "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+          "status": "valid",
+          "final_check": {
+            "account_rules_pass": true,
+            "action": "wait",
+            "buy_cost_cents": 1900,
+            "cash_cents": 100000,
+            "chart_evidence_pass": true,
+            "configured_order_size": 1,
+            "order_eligible": false,
+            "passed": true,
+            "python_crossover": "up",
+            "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+            "reviewer_accepted": true,
+            "shares": 0,
+            "snapshot_complete": true,
+            "snapshot_order_eligible": false,
+            "strategy_rules_pass": true,
+            "strategy_version": "sma-cross-v1",
+            "unit_price_cents": 1900
+          },
+          "recorded_outcome": {
+            "paper_orders": [],
+            "paper_fills": [],
+            "paper_pnl": [],
+            "automation_jobs": []
+          },
+          "outcome_note": "No fill linked to this decision is recorded. A proposal or pending order is not an execution.",
+          "snapshot_sha256": "c2117bf70e91dd51e12dd2079f2a6aa77e7e769580892bcd1135e95d1224b9d0",
+          "saved_indicators_at_decision": [],
+          "knowledge": {
+            "receipt_cutoff": null
+          },
+          "account_at_chat_start": null,
+          "freshness_at_chat_start": {
+            "receipt_id": 259,
+            "receipt_time": "2026-12-08T06:19:17.220971Z",
+            "source_time_ms": 1796710755000,
+            "source_age_seconds": 1178.9,
+            "note": "Recorded source age, not proof of a live connection. Constructed/replay provenance still applies."
+          },
+          "scope": "One saved decision, its linked activity and recorded account at chat start; no forecasts, web, tools or new trades.",
+          "context_id": "1ae51ad8-c49f-497a-8ba3-8c90c26fa6d9",
+          "sha256": "608493de40254bd0d821e1de82a3b0668f556af44c955c4e59af827c52a9f733"
+        },
+        "history": [
+          {
+            "role": "user",
+            "content": "In two sentences, what was proposed and did it actually fill?"
+          },
+          {
+            "role": "assistant",
+            "content": "The analyst proposed waiting on AAPL, and the reviewer accepted that proposal (decision f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00, snapshot 7fe1e5f4-fe9c-4403-858a-1ae5440c6a16). No simulated order was submitted because the action was to wait, so there was no fill."
+          }
+        ],
+        "turn": 1,
+        "created_at": "2026-12-08T06:38:53.903532+00:00",
+        "model": "gpt-6.2-sol",
+        "status": "answered",
+        "provider": "OpenAI",
+        "returned_model": "gpt-6.2-sol"
+      }
+    },
+    {
+      "path": "/api/chat/conversations/d2bfcc4d-98de-4ac3-8d30-a315765cd604/messages",
+      "status": 200,
+      "body": {
+        "id": "d2bfcc4d-98de-4ac3-8d30-a315765cd604",
+        "context": {
+          "decision_id": "f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00",
+          "snapshot_id": "7fe1e5f4-fe9c-4403-858a-1ae5440c6a16",
+          "record_as_of": "2026-12-08T06:38:53.902981+00:00",
+          "facts_at_decision": {
+            "symbol": "AAPL",
+            "interval": "1m",
+            "candle_timestamp": "2026-11-16T14:42:00Z",
+            "decision_time": "2026-11-16T14:43:00Z",
+            "market_data": "CONSTRUCTED activity watchlist practice · illustrative prices, not live or historical market evidence",
+            "kind": "activity_demo",
+            "candle": {
+              "close": 19,
+              "high": 19.1,
+              "low": 12.9,
+              "open": 13,
+              "timestamp": "2026-11-16T14:42:00Z",
+              "volume": null
+            },
+            "indicators": {
+              "at_candle": {
+                "long": 13,
+                "short": 16,
+                "signal": "up",
+                "timestamp": "2026-11-16T14:42:00Z"
+              },
+              "long_window": 3,
+              "short_window": 2
+            },
+            "account": {
+              "cash": 1000,
+              "cash_cents": 100000,
+              "id": "activity-read-only",
+              "shares": 0
+            },
+            "order_size": 1,
+            "complete": true,
+            "reasons": []
+          },
+          "model_call": "live_provider",
+          "provider": "openai",
+          "model": "gpt-6-luna",
+          "analyst_proposal": {
+            "action": "wait",
+            "quantity": null
+          },
+          "named_answers": {
+            "action": "wait",
+            "crossover": "up",
+            "evidence": "sufficient"
+          },
+          "roles": {
+            "analyst": {
+              "model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "provider": "openai",
+              "status": "valid_output",
+              "output": [
+                {
+                  "choice": "wait",
+                  "name": "action",
+                  "type": "choice"
+                },
+                {
+                  "choice": "up",
+                  "name": "crossover",
+                  "type": "choice"
+                },
+                {
+                  "choice": "sufficient",
+                  "name": "evidence",
+                  "type": "choice"
+                }
+              ],
+              "verdict": null,
+              "validation": {
+                "action_reason": null,
+                "evidence_sufficient": true,
+                "recapture_required": false,
+                "valid": true,
+                "visual_matches_python": true
+              },
+              "snapshot_sha256": "c2117bf70e91dd51e12dd2079f2a6aa77e7e769580892bcd1135e95d1224b9d0"
+            },
+            "reviewer": {
+              "model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "provider": "openai",
+              "status": "valid_output",
+              "output": [
+                {
+                  "choice": "accept",
+                  "name": "review_verdict",
+                  "type": "choice"
+                }
+              ],
+              "verdict": "accept",
+              "validation": null,
+              "snapshot_sha256": "c2117bf70e91dd51e12dd2079f2a6aa77e7e769580892bcd1135e95d1224b9d0"
+            }
+          },
+          "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+          "status": "valid",
+          "final_check": {
+            "account_rules_pass": true,
+            "action": "wait",
+            "buy_cost_cents": 1900,
+            "cash_cents": 100000,
+            "chart_evidence_pass": true,
+            "configured_order_size": 1,
+            "order_eligible": false,
+            "passed": true,
+            "python_crossover": "up",
+            "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+            "reviewer_accepted": true,
+            "shares": 0,
+            "snapshot_complete": true,
+            "snapshot_order_eligible": false,
+            "strategy_rules_pass": true,
+            "strategy_version": "sma-cross-v1",
+            "unit_price_cents": 1900
+          },
+          "recorded_outcome": {
+            "paper_orders": [],
+            "paper_fills": [],
+            "paper_pnl": [],
+            "automation_jobs": []
+          },
+          "outcome_note": "No fill linked to this decision is recorded. A proposal or pending order is not an execution.",
+          "snapshot_sha256": "c2117bf70e91dd51e12dd2079f2a6aa77e7e769580892bcd1135e95d1224b9d0",
+          "saved_indicators_at_decision": [],
+          "knowledge": {
+            "receipt_cutoff": null
+          },
+          "account_at_chat_start": null,
+          "freshness_at_chat_start": {
+            "receipt_id": 259,
+            "receipt_time": "2026-12-08T06:19:17.220971Z",
+            "source_time_ms": 1796710755000,
+            "source_age_seconds": 1178.9,
+            "note": "Recorded source age, not proof of a live connection. Constructed/replay provenance still applies."
+          },
+          "scope": "One saved decision, its linked activity and recorded account at chat start; no forecasts, web, tools or new trades.",
+          "context_id": "1ae51ad8-c49f-497a-8ba3-8c90c26fa6d9",
+          "sha256": "608493de40254bd0d821e1de82a3b0668f556af44c955c4e59af827c52a9f733"
+        },
+        "history": [
+          {
+            "role": "user",
+            "content": "In two sentences, what was proposed and did it actually fill?"
+          },
+          {
+            "role": "assistant",
+            "content": "The analyst proposed waiting on AAPL, and the reviewer accepted that proposal (decision f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00, snapshot 7fe1e5f4-fe9c-4403-858a-1ae5440c6a16). No simulated order was submitted because the action was to wait, so there was no fill."
+          },
+          {
+            "role": "user",
+            "content": "In two sentences, did this change my paper account? Explain missing account data honestly."
+          },
+          {
+            "role": "assistant",
+            "content": "No—the accepted AAPL decision was to wait, so no paper order was submitted and no fill was recorded (decision f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00). The decision snapshot showed $1,000 in simulated cash and 0 AAPL shares, but account data was unavailable at chat start, so I can’t verify your balance or holdings at that point."
+          }
+        ],
+        "turn": 2,
+        "created_at": "2026-12-08T06:38:53.903532+00:00",
+        "model": "gpt-6.2-sol",
+        "status": "answered",
+        "provider": "OpenAI",
+        "returned_model": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "chat": "Ask about a recorded decision\n\nRead-only text chat about one saved decision, its indicators, linked activity and simulated account. No trading tools, forecasts or access to new prices. Questions, prior replies and the displayed evidence go to OpenAI when you send.\n\nChat decision (symbol / timeframe)\nAAPL / 1m · valid · d90d6f4b-8224-460d-b823-9d124e6bfe28\nAAPL / 1m · valid · f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00\nAAPL / 1m · valid · fd2b6e01-4d91-40d1-bbc5-4df322a9cad4\nAAPL / 1m · valid · f7ecb435-6089-4202-8506-56bc0d573762\nAAPL / 1m · valid · 0d5509f8-fa2b-42e6-824c-d1a667d41dd3\nAAPL / 1m · valid · 8187b653-2653-4fed-acf2-a0a18c27bf95\nRefresh chat context / new conversationClear conversation\n\nReady for a question or follow-up\n\nAAPL / 1m · CONSTRUCTED activity watchlist practice · illustrative prices, not live or historical market evidence\n\nDecision f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00 · Snapshot 7fe1e5f4-fe9c-4403-858a-1ae5440c6a16\nContext 1ae51ad8-c49f-497a-8ba3-8c90c26fa6d9 · SHA-256 608493de40254bd0d821e1de82a3b0668f556af44c955c4e59af827c52a9f733\n\nFrozen decision-time facts: 2026-11-16T14:43:00Z · SMA 2/3 · Values 16/13 · Signal up\n\nProposal wait · Reviewer accept · No fill linked to this decision is recorded. A proposal or pending order is not an execution.\n\nLater recorded outcomes and account as of 2026-12-08T06:38:53.902981+00:00. This context stays frozen during follow-ups; refresh to see newer records.\n\nPython account facts: Cash unavailable · Equity unavailable · Realized P&L unavailable · Unrealized unavailable\n\nRecorded positions: none recorded · Pending orders: unavailable\n\nRecorded source age at context creation: 1178.9 seconds. This does not establish live freshness.\n\nServer evidence supplied to chat\n\nConversation d2bfcc4d-98de-4ac3-8d30-a315765cd604 · 2/8 questions · gpt-6.2-sol · OpenAI. Cleared on selection change; expires after 30 minutes or backend restart. No transcript saved to disk.\n\nYou: In two sentences, what was proposed and did it actually fill?\n\nAI explanation (check against Python facts): The analyst proposed waiting on AAPL, and the reviewer accepted that proposal (decision f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00, snapshot 7fe1e5f4-fe9c-4403-858a-1ae5440c6a16). No simulated order was submitted because the action was to wait, so there was no fill.\n\nYou: In two sentences, did this change my paper account? Explain missing account data honestly.\n\nAI explanation (check against Python facts): No—the accepted AAPL decision was to wait, so no paper order was submitted and no fill was recorded (decision f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00). The decision snapshot showed $1,000 in simulated cash and 0 AAPL shares, but account data was unavailable at chat start, so I can’t verify your balance or holdings at that point.\n\nQuestion or follow-up\nSend question\n\nAI prose may be wrong; it cannot update the server facts or account. Unsupported information is unavailable in this conversation.",
+  "voice": "Discuss a recorded decision by voice\n\nAI-generated voice · read-only conversation. Your microphone audio and this decision summary go to OpenAI when you start. Voice cannot place paper orders.\n\nSelected decision\n2026-12-08T06:38:48.872038Z · valid · d90d6f4b-8224-460d-b823-9d124e6bfe28\n2026-12-08T05:07:33.259688Z · valid · f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00\n2026-12-08T04:38:58.897680Z · valid · fd2b6e01-4d91-40d1-bbc5-4df322a9cad4\n2026-12-08T04:35:36.022121Z · valid · f7ecb435-6089-4202-8506-56bc0d573762\n2026-12-08T04:34:02.969124Z · valid · 0d5509f8-fa2b-42e6-824c-d1a667d41dd3\n2026-12-08T04:33:18.173322Z · valid · 8187b653-2653-4fed-acf2-a0a18c27bf95\nRefresh saved decisions\n\nAAPL · 1m · 2026-11-16T14:43:00Z\nCONSTRUCTED activity watchlist practice · illustrative prices, not live or historical market evidence · Model call: live_provider\n\nContext f784ce82-2ed7-4c5f-8f02-97dd7a6d5d00 · Snapshot 7fe1e5f4-fe9c-4403-858a-1ae5440c6a16\nAs of 2026-12-08T06:38:59.177351+00:00 · Digest 7dee71d71b5b77f2adb33301358d37abf66a9ca9481f708e9286fb8e7ed2ba9a\n\nAnalyst: wait · Reviewer: accept · No fill linked to this decision is recorded. A proposal or pending order is not an execution.\n\nRead-only evidence supplied to voice\nStart voiceEnd voice\n\nIdle · Microphone off\n\nAsk “What did the agents decide for this symbol?” Then ask “What happened to the paper account?” Stay in the same session for follow-ups. The summary is frozen at startup. End and restart to refresh later outcomes; reconnect starts a new conversation. Captions retain only the latest 300 entries until restart or navigation.",
+  "agent": "Chart assistant & watchlist agents\n\nRead-only · all trading remains simulated. Ask about rules, assess an image, or compare two chart times. No order tools. Questions, bounded conversation history, chart facts and captured PNGs go to OpenAI; chart analysis also uses analyst/reviewer calls.\n\nHistory is held in backend RAM for 30 minutes, at most eight turns. New chat, browser reload or backend restart starts fresh. Changing charts retains the conversation for comparisons but clears the current result. LONG corresponds to buy; SHORT positions are unsupported. Sell/close only reduce existing long positions.\n\nPrepare offline practice charts\n\nCONSTRUCTED practice watchlist — all prices illustrative; no trading account. Works when markets are closed; fresh AI assessments still require API access. AMD is deliberately stale; SPY deliberately lacks a capture.\n\nAssistant chart \nSelected main chart\nPractice watchlist chart\nPractice cutoff \n2026-11-16T14:43:00Z\n2026-11-16T14:44:00Z\n2026-11-16T14:45:00Z\nPractice ticker \nAAPL\nMSFT\nNVDA\nAMD\nSPY\nAAPL · 2026-11-16T14:43:00Z · ready\n\nSnapshot ebcbf894-621e-4c10-bb8a-52600f89086f · CONSTRUCTED activity watchlist practice · illustrative prices, not live or historical market evidence\n\nNew chart chat\nQuestion for chart assistant\n Request a new chart assessment (uses API)\nSend to chart assistant\n\nConversation fc78911f-2404-4006-bd14-b0dcf8583235 · completed turns 2/8\n\nYou: In two short sentences, what does WAIT mean here?\n\nAgent: WAIT means stay flat: you own no shares and don’t buy. HOLD means keeping shares you already own.\n\nProvider openai · model gpt-6.2-sol · calls 2\n\nTools and actual returned results\n\nYou: Assess this chart. Give a short explanation, including whether this practice chart can place an order.\n\nAgent: AAPL 1-minute assessment at the 14:43 UTC cutoff on November 16, 2026: WAIT (stay flat). The model proposed not buying, and the reviewer accepted. The Python check detected an upward SMA crossover and confirmed the account held no shares, so staying flat was allowed.\n\nThis practice chart uses illustrative prices and cannot place orders. No order was created or executed. Capture ID: 84bd1f40dca04f166a481f1e8e03470b2d72246097795a2a69eb71e5586f712e.\n\nProvider openai · model gpt-6.2-sol · calls 5\n\nTools and actual returned results\nSame tool result beside its captured chart\n\nAAPL · 2026-11-16T14:43:00Z · choice wait · probability Not returned · valid\n\nCapture 84bd1f40dca04f166a481f1e8e03470b2d72246097795a2a69eb71e5586f712e · decision d90d6f4b-8224-460d-b823-9d124e6bfe28\n\nPython facts: Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.\n\nNo order created. Frozen account, strategy and evidence checks passed; reviewer accepted\n\nScanner → Decision Agent\n\nScanner reads two completed closes and immutable capture IDs. Python checks its shortlist, then each Decision Agent reads the shared rules and assesses only its bound image. Threshold uses a strict dollar increase; rank by largest increase, then ticker. One cycle at a time.\n\nMinimum rise $ \nCandidate limit \nCycle delay seconds \nMaximum cycles \nTotal model-call limit \n\nRun once starts at the first practice cutoff. Start advances through up to three saved cutoffs. Limits count SDK model requests plus Decision API analyst/reviewer calls. Stop blocks new calls and publication of late results; already-sent requests may finish. Navigation requests Stop; a lost connection can delay it, so server limits also apply.\n\nRun scan onceStart watchlistStop watchlist",
+  "audio": false,
+  "voice_session_started": false,
+  "start": 22.016,
+  "duration": 38
+}

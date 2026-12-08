@@ -1,0 +1,19 @@
+{
+  "starts": [
+    25.522,
+    22.016
+  ],
+  "sources": [
+    "test-results/walkthrough-encode/0-final.webm",
+    "test-results/walkthrough-encode/1.webm"
+  ],
+  "segment_durations": [
+    20,
+    38
+  ],
+  "elapsed_ms": 58029.5,
+  "audio_tracks": 0,
+  "method": "browser canvas re-recording of original actual application video segments, normal speed; no invented frames",
+  "sha256": "d9861975f9b762eab8af8ec4ca16fc6d5186e164f4adba7d5a6b50cf89c35911",
+  "bytes": 9752593
+}

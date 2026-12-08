@@ -451,3 +451,71 @@ def chat_delete(identity:str):
 def chat_message(identity:str,request:ChatMessage):
     try:return chat.message(identity,request.message,request.turn,getattr(app.state,'chat_provider',None))
     except chat.ChatError as e:raise HTTPException(e.status,str(e)) from None
+
+# Activities 4/5: SDK tools are assessment-only; none can invoke execution.
+from backend import activity_agents as activity
+
+class ActivityCapture(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    snapshot_id: str = Field(min_length=1,max_length=128)
+    image: str = Field(min_length=1,max_length=8_000_000)
+
+class ActivityMessage(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    message: str = Field(min_length=1,max_length=2000)
+    turn: StrictInt = Field(ge=0,le=7)
+    capture_id: str | None = Field(default=None,max_length=128)
+    assess_requested: bool = False
+
+class ActivityMonitor(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    watchlist_id: str = Field(min_length=1,max_length=128)
+    settings: activity.MonitorSettings = Field(default_factory=activity.MonitorSettings)
+
+def activity_error(error):
+    return HTTPException(422 if isinstance(error,(ValueError,activity.ActivityError)) else 503,
+                         str(error) if isinstance(error,(ValueError,activity.ActivityError)) else 'Activity evidence unavailable')
+
+@app.post('/api/agents/captures',status_code=201)
+def activity_capture(request:ActivityCapture):
+    try:return activity.register_capture(request.model_dump())
+    except (ValueError,activity.ActivityError,sqlite3.Error) as e:raise activity_error(e) from None
+
+@app.get('/api/agents/captures/{identity}/image')
+def activity_image(identity:str):
+    try:
+        _,raw,_=activity.capture(identity)
+        return Response(raw,media_type='image/png',headers={'Cache-Control':'no-store'})
+    except (ValueError,activity.ActivityError,sqlite3.Error) as e:raise activity_error(e) from None
+
+@app.post('/api/agents/conversations',status_code=201)
+def activity_conversation():
+    try:return activity.new_conversation()
+    except activity.ActivityError as e:raise activity_error(e) from None
+
+@app.post('/api/agents/conversations/{identity}/messages')
+async def activity_message(identity:str, request:ActivityMessage):
+    try:return await activity.chat(identity,request.message,request.turn,request.capture_id,
+        getattr(app.state,'activity_model',None),getattr(app.state,'decision_provider',None),request.assess_requested)
+    except (ValueError,activity.ActivityError,sqlite3.Error) as e:raise activity_error(e) from None
+
+@app.post('/api/agents/practice-watchlists',status_code=201)
+def activity_watchlist():
+    try:return activity.create_demo()
+    except (ValueError,activity.ActivityError,sqlite3.Error) as e:raise activity_error(e) from None
+
+@app.post('/api/agents/monitors',status_code=201)
+async def activity_monitor(request:ActivityMonitor):
+    try:return activity.start_monitor(request.watchlist_id,request.settings,
+        getattr(app.state,'activity_model',None),getattr(app.state,'decision_provider',None))
+    except (ValueError,activity.ActivityError,sqlite3.Error) as e:raise activity_error(e) from None
+
+@app.get('/api/agents/monitors/{identity}')
+def activity_monitor_status(identity:str):
+    try:return activity.job_view(identity)
+    except activity.ActivityError as e:raise activity_error(e) from None
+
+@app.post('/api/agents/monitors/{identity}/stop')
+def activity_monitor_stop(identity:str):
+    try:return activity.stop_monitor(identity)
+    except activity.ActivityError as e:raise activity_error(e) from None

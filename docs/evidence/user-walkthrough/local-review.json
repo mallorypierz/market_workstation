@@ -1,0 +1,8 @@
+{
+  "initial_encoding_rejected": "Browser source seek restarted at zero; lacked intended captions/segments. Corrected by pre-trimming with bundled FFmpeg.",
+  "final_review": "passed: actual decoded frames at 5,12,24,40,49,56 seconds inspected by Codex; controls and skip also inspected in the trimmed source at8 seconds",
+  "duration_seconds": 57.99,
+  "audio_streams": 0,
+  "voice": "Idle; microphone off; no audible demonstration",
+  "secrets_visible": false
+}

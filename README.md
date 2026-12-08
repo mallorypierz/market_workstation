@@ -413,3 +413,14 @@ For reproducible offline startup use the setup commands above with `MARKET_FEED_
 Part4.3 implementation published as [2cc6f19d5ef43af20263d3b056f34516136f95a6](https://github.com/mallorypierz/market_workstation/commit/2cc6f19d5ef43af20263d3b056f34516136f95a6). [Publication verification](docs/part-4.3-publication.md) records exact clean-checkout and anonymous access results. Current live-provider and audio-inclusive video criteria remain incomplete; the publicly accessible55.96s video is a silent controlled draft.
 
 Publication correction: final submitted implementation is [c4ff89e4a1d34ac332e0a70ad0736d65f14eec2b](https://github.com/mallorypierz/market_workstation/commit/c4ff89e4a1d34ac332e0a70ad0736d65f14eec2b). A replay-test save/Play race found in report-revision CI was fixed; exact replacement checkout and [CI47977645647](https://github.com/mallorypierz/market_workstation/actions/runs/47977645647) passed. No product/accounting expectation changed.
+
+
+## Activities 4/5 chart assistant and watchlist
+
+The **Chart assistant & watchlist agents** panel adds SDK tool-based rule lookup, frozen-image assessment, same-conversation comparisons, and a Scanner→Decision workflow. Click **Prepare offline practice charts** to obtain a clearly labeled five-ticker illustrative dataset even when markets are closed. AI responses still require the backend API key. Rule lookup does not require a chart; check **Request a new chart assessment** only when asking for a new assessment. This panel never submits orders. See [usage, architecture, evidence and limitations](docs/activities-4-5.md).
+
+The student approved/installed `openai-agents==0.24.0`, `openai==3.52.0` and `websockets==16.1.1` using the existing Python3.12 user environment. Restart the backend after updating dependencies or Python source; the existing environment-variable key setup remains supported. Do not paste credentials into source or chat.
+
+## December8 authorized publication and silent walkthrough
+
+The student authorized commit/push of all new Activities4/5 work and a user-view silent recording. [Publication log](docs/user-walkthrough-publication.md) tracks new exact-SHA/CI/access results. Historical pending fields describe their dated checks. Current audible two-way speech remains pending; an idle voice panel or captions are not audible evidence. Resume SmokeTest20261208T063323-78542 passed both scenarios. Archives are preserved.

@@ -1,0 +1,899 @@
+[
+  {
+    "activity_read_only": true,
+    "answers": {
+      "action": "wait",
+      "crossover": "up",
+      "evidence": "sufficient"
+    },
+    "chart_range": {
+      "from": "2026-11-16T14:38:00Z",
+      "to": "2026-11-16T14:42:00Z"
+    },
+    "cutoff": "2026-11-16T14:43:00Z",
+    "decision_id": "8187b653-2653-4fed-acf2-a0a18c27bf95",
+    "execution_assessment": {
+      "age_seconds": 1864221.675128,
+      "checked_at": "2026-12-08T04:33:21.675128Z",
+      "eligible": false,
+      "fresh": false,
+      "max_age_seconds": 120,
+      "note": "Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.",
+      "reasons": [
+        "Decision context is stale",
+        "Snapshot provenance/completeness is execution-ineligible",
+        "Hold/wait records no order"
+      ]
+    },
+    "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+    "explanation_source": "backend recorded facts",
+    "final_check": {
+      "account_rules_pass": true,
+      "action": "wait",
+      "buy_cost_cents": 1900,
+      "cash_cents": 100000,
+      "chart_evidence_pass": true,
+      "configured_order_size": 1,
+      "order_eligible": false,
+      "passed": true,
+      "python_crossover": "up",
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "reviewer_accepted": true,
+      "shares": 0,
+      "snapshot_complete": true,
+      "snapshot_order_eligible": false,
+      "strategy_rules_pass": true,
+      "strategy_version": "sma-cross-v1",
+      "unit_price_cents": 1900
+    },
+    "image": {
+      "captured_at": "2026-12-08T04:33:14.204Z",
+      "height": 1230,
+      "received_at": "2026-12-08T04:33:19.590120+00:00",
+      "sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+      "url": "/api/decisions/8187b653-2653-4fed-acf2-a0a18c27bf95/image",
+      "width": 2000
+    },
+    "market_data": "CONSTRUCTED activity watchlist practice \u00b7 illustrative prices, not live or historical market evidence",
+    "model": "gpt-6-luna",
+    "model_call": "live_provider",
+    "order_created": false,
+    "order_eligible": false,
+    "proposal": {
+      "action": "wait",
+      "quantity": null
+    },
+    "provider": "openai",
+    "python_crossover": "up",
+    "questions": [
+      {
+        "choices": [
+          {
+            "description": "Add order_size shares.",
+            "value": "buy"
+          },
+          {
+            "description": "Reduce holdings by order_size shares.",
+            "value": "sell"
+          },
+          {
+            "description": "Keep an open position.",
+            "value": "hold"
+          },
+          {
+            "description": "Stay flat.",
+            "value": "wait"
+          },
+          {
+            "description": "Exit the entire position.",
+            "value": "close"
+          }
+        ],
+        "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+        "name": "action",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "value": "up"
+          },
+          {
+            "value": "down"
+          },
+          {
+            "value": "none"
+          },
+          {
+            "value": "unreadable"
+          }
+        ],
+        "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+        "name": "crossover",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "value": "sufficient"
+          },
+          {
+            "value": "insufficient"
+          },
+          {
+            "value": "unreadable"
+          }
+        ],
+        "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+        "name": "evidence",
+        "type": "choice"
+      }
+    ],
+    "review_required": true,
+    "roles": {
+      "analyst": {
+        "call_count": 1,
+        "completed_at": "2026-12-08T04:33:21.273061Z",
+        "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "choice": "wait",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choice": "up",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choice": "sufficient",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "provider": "controlled-test",
+        "questions": [
+          {
+            "choices": [
+              {
+                "description": "Add order_size shares.",
+                "value": "buy"
+              },
+              {
+                "description": "Reduce holdings by order_size shares.",
+                "value": "sell"
+              },
+              {
+                "description": "Keep an open position.",
+                "value": "hold"
+              },
+              {
+                "description": "Stay flat.",
+                "value": "wait"
+              },
+              {
+                "description": "Exit the entire position.",
+                "value": "close"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choices": [
+              {
+                "value": "up"
+              },
+              {
+                "value": "down"
+              },
+              {
+                "value": "none"
+              },
+              {
+                "value": "unreadable"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choices": [
+              {
+                "value": "sufficient"
+              },
+              {
+                "value": "insufficient"
+              },
+              {
+                "value": "unreadable"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "returned_model": "gpt-6-luna",
+        "role": "analyst",
+        "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+        "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+        "started_at": "2026-12-08T04:33:19.590537Z",
+        "status": "valid_output",
+        "timeout_seconds": 30,
+        "validation": {
+          "action_reason": null,
+          "evidence_sufficient": true,
+          "recapture_required": false,
+          "valid": true,
+          "visual_matches_python": true
+        },
+        "validation_status": "valid"
+      },
+      "reviewer": {
+        "call_count": 1,
+        "completed_at": "2026-12-08T04:33:21.674964Z",
+        "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "choice": "accept",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "provider": "controlled-test",
+        "questions": [
+          {
+            "choices": [
+              {
+                "value": "accept"
+              },
+              {
+                "value": "reject_insufficient_cash"
+              },
+              {
+                "value": "reject_insufficient_position"
+              },
+              {
+                "value": "reject_unsupported_signal"
+              },
+              {
+                "value": "reject_unreadable_evidence"
+              },
+              {
+                "value": "reject_invalid_proposal"
+              }
+            ],
+            "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "returned_model": "gpt-6-luna",
+        "role": "reviewer",
+        "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+        "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+        "started_at": "2026-12-08T04:33:21.274707Z",
+        "status": "valid_output",
+        "timeout_seconds": 30,
+        "verdict": "accept"
+      }
+    },
+    "selected_probability": null,
+    "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+    "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+    "status": "valid",
+    "validation": {
+      "action_reason": null,
+      "evidence_sufficient": true,
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "recapture_required": false,
+      "reviewer_accepted": true,
+      "valid": true,
+      "visual_matches_python": true
+    }
+  },
+  {
+    "activity_read_only": true,
+    "answers": {
+      "action": "wait",
+      "crossover": "none",
+      "evidence": "sufficient"
+    },
+    "chart_range": {
+      "from": "2026-11-16T14:38:00Z",
+      "to": "2026-11-16T14:43:00Z"
+    },
+    "cutoff": "2026-11-16T14:44:00Z",
+    "decision_id": "0d5509f8-fa2b-42e6-824c-d1a667d41dd3",
+    "execution_assessment": {
+      "age_seconds": 1864206.215297,
+      "checked_at": "2026-12-08T04:34:06.215297Z",
+      "eligible": false,
+      "fresh": false,
+      "max_age_seconds": 120,
+      "note": "Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.",
+      "reasons": [
+        "Decision context is stale",
+        "Snapshot provenance/completeness is execution-ineligible",
+        "Hold/wait records no order"
+      ]
+    },
+    "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $7.00 cost $7.00; held 0. Python crossover none; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+    "explanation_source": "backend recorded facts",
+    "final_check": {
+      "account_rules_pass": true,
+      "action": "wait",
+      "buy_cost_cents": 700,
+      "cash_cents": 100000,
+      "chart_evidence_pass": true,
+      "configured_order_size": 1,
+      "order_eligible": false,
+      "passed": true,
+      "python_crossover": "none",
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "reviewer_accepted": true,
+      "shares": 0,
+      "snapshot_complete": true,
+      "snapshot_order_eligible": false,
+      "strategy_rules_pass": true,
+      "strategy_version": "sma-cross-v1",
+      "unit_price_cents": 700
+    },
+    "image": {
+      "captured_at": "2026-12-08T04:33:59.613Z",
+      "height": 1230,
+      "received_at": "2026-12-08T04:34:04.361579+00:00",
+      "sha256": "b190e62d55c0e9564439a984740e0a3a00b84e4117795faa7eec9b2461d26580",
+      "url": "/api/decisions/0d5509f8-fa2b-42e6-824c-d1a667d41dd3/image",
+      "width": 2000
+    },
+    "market_data": "CONSTRUCTED activity watchlist practice \u00b7 illustrative prices, not live or historical market evidence",
+    "model": "gpt-6-luna",
+    "model_call": "live_provider",
+    "order_created": false,
+    "order_eligible": false,
+    "proposal": {
+      "action": "wait",
+      "quantity": null
+    },
+    "provider": "openai",
+    "python_crossover": "none",
+    "questions": [
+      {
+        "choices": [
+          {
+            "description": "Add order_size shares.",
+            "value": "buy"
+          },
+          {
+            "description": "Reduce holdings by order_size shares.",
+            "value": "sell"
+          },
+          {
+            "description": "Keep an open position.",
+            "value": "hold"
+          },
+          {
+            "description": "Stay flat.",
+            "value": "wait"
+          },
+          {
+            "description": "Exit the entire position.",
+            "value": "close"
+          }
+        ],
+        "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+        "name": "action",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "value": "up"
+          },
+          {
+            "value": "down"
+          },
+          {
+            "value": "none"
+          },
+          {
+            "value": "unreadable"
+          }
+        ],
+        "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+        "name": "crossover",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "value": "sufficient"
+          },
+          {
+            "value": "insufficient"
+          },
+          {
+            "value": "unreadable"
+          }
+        ],
+        "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+        "name": "evidence",
+        "type": "choice"
+      }
+    ],
+    "review_required": true,
+    "roles": {
+      "analyst": {
+        "call_count": 1,
+        "completed_at": "2026-12-08T04:34:05.665414Z",
+        "image_sha256": "b190e62d55c0e9564439a984740e0a3a00b84e4117795faa7eec9b2461d26580",
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "choice": "wait",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choice": "none",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choice": "sufficient",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "provider": "controlled-test",
+        "questions": [
+          {
+            "choices": [
+              {
+                "description": "Add order_size shares.",
+                "value": "buy"
+              },
+              {
+                "description": "Reduce holdings by order_size shares.",
+                "value": "sell"
+              },
+              {
+                "description": "Keep an open position.",
+                "value": "hold"
+              },
+              {
+                "description": "Stay flat.",
+                "value": "wait"
+              },
+              {
+                "description": "Exit the entire position.",
+                "value": "close"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choices": [
+              {
+                "value": "up"
+              },
+              {
+                "value": "down"
+              },
+              {
+                "value": "none"
+              },
+              {
+                "value": "unreadable"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choices": [
+              {
+                "value": "sufficient"
+              },
+              {
+                "value": "insufficient"
+              },
+              {
+                "value": "unreadable"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "returned_model": "gpt-6-luna",
+        "role": "analyst",
+        "snapshot_id": "5fb8bea5-b5e4-4d71-b380-d197d0c1580d",
+        "snapshot_sha256": "0d74ac7a7e71809ea0c8ec8882f1fc5d9a07553687df259476739e4f958af60f",
+        "started_at": "2026-12-08T04:34:04.361967Z",
+        "status": "valid_output",
+        "timeout_seconds": 30,
+        "validation": {
+          "action_reason": null,
+          "evidence_sufficient": true,
+          "recapture_required": false,
+          "valid": true,
+          "visual_matches_python": true
+        },
+        "validation_status": "valid"
+      },
+      "reviewer": {
+        "call_count": 1,
+        "completed_at": "2026-12-08T04:34:06.215156Z",
+        "image_sha256": "b190e62d55c0e9564439a984740e0a3a00b84e4117795faa7eec9b2461d26580",
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "choice": "accept",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "provider": "controlled-test",
+        "questions": [
+          {
+            "choices": [
+              {
+                "value": "accept"
+              },
+              {
+                "value": "reject_insufficient_cash"
+              },
+              {
+                "value": "reject_insufficient_position"
+              },
+              {
+                "value": "reject_unsupported_signal"
+              },
+              {
+                "value": "reject_unreadable_evidence"
+              },
+              {
+                "value": "reject_invalid_proposal"
+              }
+            ],
+            "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "returned_model": "gpt-6-luna",
+        "role": "reviewer",
+        "snapshot_id": "5fb8bea5-b5e4-4d71-b380-d197d0c1580d",
+        "snapshot_sha256": "0d74ac7a7e71809ea0c8ec8882f1fc5d9a07553687df259476739e4f958af60f",
+        "started_at": "2026-12-08T04:34:05.666707Z",
+        "status": "valid_output",
+        "timeout_seconds": 30,
+        "verdict": "accept"
+      }
+    },
+    "selected_probability": null,
+    "snapshot_id": "5fb8bea5-b5e4-4d71-b380-d197d0c1580d",
+    "snapshot_sha256": "0d74ac7a7e71809ea0c8ec8882f1fc5d9a07553687df259476739e4f958af60f",
+    "status": "valid",
+    "validation": {
+      "action_reason": null,
+      "evidence_sufficient": true,
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "recapture_required": false,
+      "reviewer_accepted": true,
+      "valid": true,
+      "visual_matches_python": true
+    }
+  },
+  {
+    "activity_read_only": true,
+    "answers": {
+      "action": "wait",
+      "crossover": "up",
+      "evidence": "sufficient"
+    },
+    "chart_range": {
+      "from": "2026-11-16T14:38:00Z",
+      "to": "2026-11-16T14:42:00Z"
+    },
+    "cutoff": "2026-11-16T14:43:00Z",
+    "decision_id": "f7ecb435-6089-4202-8506-56bc0d573762",
+    "execution_assessment": {
+      "age_seconds": 1864359.233413,
+      "checked_at": "2026-12-08T04:35:39.233413Z",
+      "eligible": false,
+      "fresh": false,
+      "max_age_seconds": 120,
+      "note": "Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.",
+      "reasons": [
+        "Decision context is stale",
+        "Snapshot provenance/completeness is execution-ineligible",
+        "Hold/wait records no order"
+      ]
+    },
+    "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+    "explanation_source": "backend recorded facts",
+    "final_check": {
+      "account_rules_pass": true,
+      "action": "wait",
+      "buy_cost_cents": 1900,
+      "cash_cents": 100000,
+      "chart_evidence_pass": true,
+      "configured_order_size": 1,
+      "order_eligible": false,
+      "passed": true,
+      "python_crossover": "up",
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "reviewer_accepted": true,
+      "shares": 0,
+      "snapshot_complete": true,
+      "snapshot_order_eligible": false,
+      "strategy_rules_pass": true,
+      "strategy_version": "sma-cross-v1",
+      "unit_price_cents": 1900
+    },
+    "image": {
+      "captured_at": "2026-12-08T04:33:14.204Z",
+      "height": 1230,
+      "received_at": "2026-12-08T04:35:37.409626+00:00",
+      "sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+      "url": "/api/decisions/f7ecb435-6089-4202-8506-56bc0d573762/image",
+      "width": 2000
+    },
+    "market_data": "CONSTRUCTED activity watchlist practice \u00b7 illustrative prices, not live or historical market evidence",
+    "model": "gpt-6-luna",
+    "model_call": "live_provider",
+    "order_created": false,
+    "order_eligible": false,
+    "proposal": {
+      "action": "wait",
+      "quantity": null
+    },
+    "provider": "openai",
+    "python_crossover": "up",
+    "questions": [
+      {
+        "choices": [
+          {
+            "description": "Add order_size shares.",
+            "value": "buy"
+          },
+          {
+            "description": "Reduce holdings by order_size shares.",
+            "value": "sell"
+          },
+          {
+            "description": "Keep an open position.",
+            "value": "hold"
+          },
+          {
+            "description": "Stay flat.",
+            "value": "wait"
+          },
+          {
+            "description": "Exit the entire position.",
+            "value": "close"
+          }
+        ],
+        "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+        "name": "action",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "value": "up"
+          },
+          {
+            "value": "down"
+          },
+          {
+            "value": "none"
+          },
+          {
+            "value": "unreadable"
+          }
+        ],
+        "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+        "name": "crossover",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "value": "sufficient"
+          },
+          {
+            "value": "insufficient"
+          },
+          {
+            "value": "unreadable"
+          }
+        ],
+        "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+        "name": "evidence",
+        "type": "choice"
+      }
+    ],
+    "review_required": true,
+    "roles": {
+      "analyst": {
+        "call_count": 1,
+        "completed_at": "2026-12-08T04:35:38.548047Z",
+        "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "choice": "wait",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choice": "up",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choice": "sufficient",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "provider": "controlled-test",
+        "questions": [
+          {
+            "choices": [
+              {
+                "description": "Add order_size shares.",
+                "value": "buy"
+              },
+              {
+                "description": "Reduce holdings by order_size shares.",
+                "value": "sell"
+              },
+              {
+                "description": "Keep an open position.",
+                "value": "hold"
+              },
+              {
+                "description": "Stay flat.",
+                "value": "wait"
+              },
+              {
+                "description": "Exit the entire position.",
+                "value": "close"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+            "name": "action",
+            "type": "choice"
+          },
+          {
+            "choices": [
+              {
+                "value": "up"
+              },
+              {
+                "value": "down"
+              },
+              {
+                "value": "none"
+              },
+              {
+                "value": "unreadable"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+            "name": "crossover",
+            "type": "choice"
+          },
+          {
+            "choices": [
+              {
+                "value": "sufficient"
+              },
+              {
+                "value": "insufficient"
+              },
+              {
+                "value": "unreadable"
+              }
+            ],
+            "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+            "name": "evidence",
+            "type": "choice"
+          }
+        ],
+        "returned_model": "gpt-6-luna",
+        "role": "analyst",
+        "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+        "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+        "started_at": "2026-12-08T04:35:37.409977Z",
+        "status": "valid_output",
+        "timeout_seconds": 30,
+        "validation": {
+          "action_reason": null,
+          "evidence_sufficient": true,
+          "recapture_required": false,
+          "valid": true,
+          "visual_matches_python": true
+        },
+        "validation_status": "valid"
+      },
+      "reviewer": {
+        "call_count": 1,
+        "completed_at": "2026-12-08T04:35:39.233285Z",
+        "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+        "model": "gpt-6-luna",
+        "output": [
+          {
+            "choice": "accept",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "provider": "controlled-test",
+        "questions": [
+          {
+            "choices": [
+              {
+                "value": "accept"
+              },
+              {
+                "value": "reject_insufficient_cash"
+              },
+              {
+                "value": "reject_insufficient_position"
+              },
+              {
+                "value": "reject_unsupported_signal"
+              },
+              {
+                "value": "reject_unreadable_evidence"
+              },
+              {
+                "value": "reject_invalid_proposal"
+              }
+            ],
+            "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+            "name": "review_verdict",
+            "type": "choice"
+          }
+        ],
+        "returned_model": "gpt-6-luna",
+        "role": "reviewer",
+        "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+        "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+        "started_at": "2026-12-08T04:35:38.548814Z",
+        "status": "valid_output",
+        "timeout_seconds": 30,
+        "verdict": "accept"
+      }
+    },
+    "selected_probability": null,
+    "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+    "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+    "status": "valid",
+    "validation": {
+      "action_reason": null,
+      "evidence_sufficient": true,
+      "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+      "recapture_required": false,
+      "reviewer_accepted": true,
+      "valid": true,
+      "visual_matches_python": true
+    }
+  }
+]

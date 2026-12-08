@@ -1,0 +1,11 @@
+{
+  "run": "20261208T043745-76725",
+  "status": "passed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "ledger_unchanged": true,
+  "sqlite_matches": true,
+  "chat_replies": 8,
+  "scan_cases": 7,
+  "owned_processes_stopped": true
+}

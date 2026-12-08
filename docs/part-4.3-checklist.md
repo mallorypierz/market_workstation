@@ -95,3 +95,12 @@ Verified archive precedes replacement:176published Part4.2 files copied from3937
 Explicit publication authorization received. Implementation/evidence2cc6f19d5ef43af20263d3b056f34516136f95a6 pushed; exact detached checkout tests/build/startup/full SmokeTest PASS and Git clean before/after. Public repository/commit-pinned docs/video HTTP200 without credentials; video hash and playback duration55.96s verified. **Final demonstration remains incomplete: public video is silent, not audible live evidence.** Current live-provider checks and student confirmation of same-session audible answers/End remain pending. [Publication outcomes](part-4.3-publication.md) supersede earlier SHA/access-pending fields. Remote CI must match this exact SHA; report revision is separate. No Canvas action.
 
 Final replacement implementation c4ff89e4a1d34ac332e0a70ad0736d65f14eec2b: exact clean checkout and CI47977645647PASS. Report revision23e62b1 CI failed replay-test race; readiness waits fixed without product/accounting changes and failed evidence retained. Final report pins replacement version. Current live-provider/audible video criteria remain incomplete, not waived.
+
+
+## Activities4/5 addendum — December7,2026
+
+Additional SDK chart assistant and coordinated watchlist are implemented and controlled-browser verified; live rule/image/comparison and corrected live scanner evidence are recorded in [activities-4-5.md](activities-4-5.md). These use explicitly constructed practice market data and do not execute trades. They do not establish live Yahoo freshness, audible voice, or a replacement video. Published report/submitted SHA remains unchanged; these additions are uncommitted and not yet part of the published submission.
+
+## December8 authorized publication and silent walkthrough
+
+The student authorized commit/push of all new Activities4/5 work and a user-view silent recording. [Publication log](user-walkthrough-publication.md) tracks new exact-SHA/CI/access results. Historical pending fields describe their dated checks. Current audible two-way speech remains pending; an idle voice panel or captions are not audible evidence. Resume SmokeTest20261208T063323-78542 passed both scenarios. Archives are preserved.

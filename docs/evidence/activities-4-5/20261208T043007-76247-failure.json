@@ -1,0 +1,8 @@
+{
+  "run": "20261208T043007-76247",
+  "status": "failed",
+  "provider": "controlled offline",
+  "market_data": "constructed",
+  "error": "AssertionError: Browser assertions failed; see browser.log",
+  "owned_processes_stopped": true
+}

@@ -1,0 +1,907 @@
+{
+  "provider": "live OpenAI",
+  "market_data": "constructed practice watchlist",
+  "job": {
+    "id": "dbe09e04-dd7b-40a4-8e48-7d047b5ae351",
+    "status": "completed",
+    "busy": false,
+    "settings": {
+      "threshold": 0.0,
+      "candidate_limit": 3,
+      "interval": 5,
+      "cycles": 1,
+      "call_limit": 12
+    },
+    "model_calls": 6,
+    "cycles": [
+      {
+        "cutoff": "2026-11-16T14:43:00Z",
+        "rows": [
+          {
+            "bars": [
+              {
+                "close": 13,
+                "high": 13.1,
+                "low": 6.9,
+                "open": 7,
+                "timestamp": "2026-11-16T14:41:00Z",
+                "volume": null
+              },
+              {
+                "close": 19,
+                "high": 19.1,
+                "low": 12.9,
+                "open": 13,
+                "timestamp": "2026-11-16T14:42:00Z",
+                "volume": null
+              }
+            ],
+            "change": "6",
+            "cutoff": "2026-11-16T14:43:00Z",
+            "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+            "status": "ready",
+            "ticker": "AAPL",
+            "capture_id": "b02c3940c6b96fbe9b426de07f7eaf5646f7c4e6c9f4351f61092e81bb4f2742"
+          },
+          {
+            "bars": [
+              {
+                "close": 22,
+                "high": 23.1,
+                "low": 21.9,
+                "open": 23,
+                "timestamp": "2026-11-16T14:41:00Z",
+                "volume": null
+              },
+              {
+                "close": 21,
+                "high": 22.1,
+                "low": 20.9,
+                "open": 22,
+                "timestamp": "2026-11-16T14:42:00Z",
+                "volume": null
+              }
+            ],
+            "change": "-1",
+            "cutoff": "2026-11-16T14:43:00Z",
+            "snapshot_id": "285dc913-6e3d-4569-b7ab-d673dd5c3948",
+            "status": "ready",
+            "ticker": "MSFT",
+            "capture_id": "a210aecea3d7e5599e127a0c40f2580551118e7e31d2132d2a16c64c43e79e63"
+          },
+          {
+            "bars": [
+              {
+                "close": 20,
+                "high": 20.1,
+                "low": 19.9,
+                "open": 20,
+                "timestamp": "2026-11-16T14:41:00Z",
+                "volume": null
+              },
+              {
+                "close": 20,
+                "high": 20.1,
+                "low": 19.9,
+                "open": 20,
+                "timestamp": "2026-11-16T14:42:00Z",
+                "volume": null
+              }
+            ],
+            "change": "0",
+            "cutoff": "2026-11-16T14:43:00Z",
+            "snapshot_id": "b49d1083-9cda-44ce-a705-bcf81491c781",
+            "status": "ready",
+            "ticker": "NVDA",
+            "capture_id": "83f4fa5e1664daa64e47b26aad00fe09a84c1116010311999c4d88a4f250e9ee"
+          },
+          {
+            "bars": [
+              {
+                "close": 12,
+                "high": 12.1,
+                "low": 7.9,
+                "open": 8,
+                "timestamp": "2026-11-16T14:41:00Z",
+                "volume": null
+              },
+              {
+                "close": 16,
+                "high": 16.1,
+                "low": 11.9,
+                "open": 12,
+                "timestamp": "2026-11-16T14:42:00Z",
+                "volume": null
+              }
+            ],
+            "change": "4",
+            "cutoff": "2026-11-16T14:43:00Z",
+            "snapshot_id": "0e2d7ddf-f2b9-4349-b7a8-b0d9800e470e",
+            "status": "stale",
+            "ticker": "AMD",
+            "capture_id": "afeec3b76f964ec259b1f895664df8ea2f42813c3011a1b4c8fc69693afd7b13"
+          },
+          {
+            "bars": [
+              {
+                "close": 32,
+                "high": 32.1,
+                "low": 27.9,
+                "open": 28,
+                "timestamp": "2026-11-16T14:41:00Z",
+                "volume": null
+              },
+              {
+                "close": 36,
+                "high": 36.1,
+                "low": 31.9,
+                "open": 32,
+                "timestamp": "2026-11-16T14:42:00Z",
+                "volume": null
+              }
+            ],
+            "change": "4",
+            "cutoff": "2026-11-16T14:43:00Z",
+            "snapshot_id": "aec2a2f2-b11d-4fe9-bce6-5369e231a5af",
+            "status": "missing_capture",
+            "ticker": "SPY",
+            "capture_id": null
+          }
+        ],
+        "events": [
+          {
+            "tool": "read_watchlist",
+            "result": {
+              "rows": [
+                {
+                  "bars": [
+                    {
+                      "close": 13,
+                      "high": 13.1,
+                      "low": 6.9,
+                      "open": 7,
+                      "timestamp": "2026-11-16T14:41:00Z",
+                      "volume": null
+                    },
+                    {
+                      "close": 19,
+                      "high": 19.1,
+                      "low": 12.9,
+                      "open": 13,
+                      "timestamp": "2026-11-16T14:42:00Z",
+                      "volume": null
+                    }
+                  ],
+                  "change": "6",
+                  "cutoff": "2026-11-16T14:43:00Z",
+                  "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+                  "status": "ready",
+                  "ticker": "AAPL",
+                  "capture_id": "b02c3940c6b96fbe9b426de07f7eaf5646f7c4e6c9f4351f61092e81bb4f2742"
+                },
+                {
+                  "bars": [
+                    {
+                      "close": 22,
+                      "high": 23.1,
+                      "low": 21.9,
+                      "open": 23,
+                      "timestamp": "2026-11-16T14:41:00Z",
+                      "volume": null
+                    },
+                    {
+                      "close": 21,
+                      "high": 22.1,
+                      "low": 20.9,
+                      "open": 22,
+                      "timestamp": "2026-11-16T14:42:00Z",
+                      "volume": null
+                    }
+                  ],
+                  "change": "-1",
+                  "cutoff": "2026-11-16T14:43:00Z",
+                  "snapshot_id": "285dc913-6e3d-4569-b7ab-d673dd5c3948",
+                  "status": "ready",
+                  "ticker": "MSFT",
+                  "capture_id": "a210aecea3d7e5599e127a0c40f2580551118e7e31d2132d2a16c64c43e79e63"
+                },
+                {
+                  "bars": [
+                    {
+                      "close": 20,
+                      "high": 20.1,
+                      "low": 19.9,
+                      "open": 20,
+                      "timestamp": "2026-11-16T14:41:00Z",
+                      "volume": null
+                    },
+                    {
+                      "close": 20,
+                      "high": 20.1,
+                      "low": 19.9,
+                      "open": 20,
+                      "timestamp": "2026-11-16T14:42:00Z",
+                      "volume": null
+                    }
+                  ],
+                  "change": "0",
+                  "cutoff": "2026-11-16T14:43:00Z",
+                  "snapshot_id": "b49d1083-9cda-44ce-a705-bcf81491c781",
+                  "status": "ready",
+                  "ticker": "NVDA",
+                  "capture_id": "83f4fa5e1664daa64e47b26aad00fe09a84c1116010311999c4d88a4f250e9ee"
+                },
+                {
+                  "bars": [
+                    {
+                      "close": 12,
+                      "high": 12.1,
+                      "low": 7.9,
+                      "open": 8,
+                      "timestamp": "2026-11-16T14:41:00Z",
+                      "volume": null
+                    },
+                    {
+                      "close": 16,
+                      "high": 16.1,
+                      "low": 11.9,
+                      "open": 12,
+                      "timestamp": "2026-11-16T14:42:00Z",
+                      "volume": null
+                    }
+                  ],
+                  "change": "4",
+                  "cutoff": "2026-11-16T14:43:00Z",
+                  "snapshot_id": "0e2d7ddf-f2b9-4349-b7a8-b0d9800e470e",
+                  "status": "stale",
+                  "ticker": "AMD",
+                  "capture_id": "afeec3b76f964ec259b1f895664df8ea2f42813c3011a1b4c8fc69693afd7b13"
+                },
+                {
+                  "bars": [
+                    {
+                      "close": 32,
+                      "high": 32.1,
+                      "low": 27.9,
+                      "open": 28,
+                      "timestamp": "2026-11-16T14:41:00Z",
+                      "volume": null
+                    },
+                    {
+                      "close": 36,
+                      "high": 36.1,
+                      "low": 31.9,
+                      "open": 32,
+                      "timestamp": "2026-11-16T14:42:00Z",
+                      "volume": null
+                    }
+                  ],
+                  "change": "4",
+                  "cutoff": "2026-11-16T14:43:00Z",
+                  "snapshot_id": "aec2a2f2-b11d-4fe9-bce6-5369e231a5af",
+                  "status": "missing_capture",
+                  "ticker": "SPY",
+                  "capture_id": null
+                }
+              ],
+              "threshold": 0.0,
+              "candidate_limit": 3
+            }
+          },
+          {
+            "stage": "scanner",
+            "candidates": [
+              {
+                "ticker": "AAPL",
+                "capture_id": "b02c3940c6b96fbe9b426de07f7eaf5646f7c4e6c9f4351f61092e81bb4f2742",
+                "observation": "The close rose $6, from $13 to $19, across the two completed bars."
+              }
+            ]
+          },
+          {
+            "tool": "read_decision_rules",
+            "result": {
+              "version": "sma-cross-v1",
+              "policy": "Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+              "questions": [
+                {
+                  "name": "action",
+                  "type": "choice",
+                  "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+                  "choices": [
+                    {
+                      "value": "buy",
+                      "description": "Add order_size shares."
+                    },
+                    {
+                      "value": "sell",
+                      "description": "Reduce holdings by order_size shares."
+                    },
+                    {
+                      "value": "hold",
+                      "description": "Keep an open position."
+                    },
+                    {
+                      "value": "wait",
+                      "description": "Stay flat."
+                    },
+                    {
+                      "value": "close",
+                      "description": "Exit the entire position."
+                    }
+                  ]
+                },
+                {
+                  "name": "crossover",
+                  "type": "choice",
+                  "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+                  "choices": [
+                    {
+                      "value": "up"
+                    },
+                    {
+                      "value": "down"
+                    },
+                    {
+                      "value": "none"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ]
+                },
+                {
+                  "name": "evidence",
+                  "type": "choice",
+                  "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+                  "choices": [
+                    {
+                      "value": "sufficient"
+                    },
+                    {
+                      "value": "insufficient"
+                    },
+                    {
+                      "value": "unreadable"
+                    }
+                  ]
+                }
+              ],
+              "scope": "Read-only proposals. LONG corresponds to buy; SHORT is not supported. Sell/close only reduce an existing long position. WAIT stays flat; HOLD keeps existing shares. No execution tools."
+            }
+          },
+          {
+            "tool": "assess_chart",
+            "result": {
+              "capture_id": "b02c3940c6b96fbe9b426de07f7eaf5646f7c4e6c9f4351f61092e81bb4f2742",
+              "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+              "symbol": "AAPL",
+              "interval": "1m",
+              "candle_timestamp": "2026-11-16T14:42:00Z",
+              "decision_time": "2026-11-16T14:43:00Z",
+              "market_data": "CONSTRUCTED activity watchlist practice \u00b7 illustrative prices, not live or historical market evidence",
+              "sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+              "data_mode": "practice",
+              "png_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+              "choice": "wait",
+              "probability": null,
+              "decision_id": "fd2b6e01-4d91-40d1-bbc5-4df322a9cad4",
+              "status": "valid",
+              "review": {
+                "role": "reviewer",
+                "model": "gpt-6-luna",
+                "provider": "openai",
+                "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+                "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+                "status": "valid_output",
+                "call_count": 1,
+                "timeout_seconds": 30,
+                "output": [
+                  {
+                    "name": "review_verdict",
+                    "type": "choice",
+                    "choice": "accept"
+                  }
+                ],
+                "questions": [
+                  {
+                    "name": "review_verdict",
+                    "type": "choice",
+                    "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+                    "choices": [
+                      {
+                        "value": "accept"
+                      },
+                      {
+                        "value": "reject_insufficient_cash"
+                      },
+                      {
+                        "value": "reject_insufficient_position"
+                      },
+                      {
+                        "value": "reject_unsupported_signal"
+                      },
+                      {
+                        "value": "reject_unreadable_evidence"
+                      },
+                      {
+                        "value": "reject_invalid_proposal"
+                      }
+                    ]
+                  }
+                ],
+                "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+                "started_at": "2026-12-08T04:39:01.442606Z",
+                "returned_model": "gpt-6-luna",
+                "completed_at": "2026-12-08T04:39:01.918032Z",
+                "verdict": "accept"
+              },
+              "python_check": {
+                "strategy_version": "sma-cross-v1",
+                "action": "wait",
+                "cash_cents": 100000,
+                "unit_price_cents": 1900,
+                "configured_order_size": 1,
+                "buy_cost_cents": 1900,
+                "shares": 0,
+                "python_crossover": "up",
+                "account_rules_pass": true,
+                "strategy_rules_pass": true,
+                "chart_evidence_pass": true,
+                "passed": true,
+                "reviewer_accepted": true,
+                "snapshot_complete": true,
+                "snapshot_order_eligible": false,
+                "order_eligible": false,
+                "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted"
+              },
+              "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+              "explanation_source": "Python factual explanation, not model reasoning",
+              "order_created": false,
+              "model_call": "live_provider",
+              "provider": "openai",
+              "model": "gpt-6-luna"
+            }
+          }
+        ],
+        "assessments": [
+          {
+            "capture_id": "b02c3940c6b96fbe9b426de07f7eaf5646f7c4e6c9f4351f61092e81bb4f2742",
+            "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+            "symbol": "AAPL",
+            "interval": "1m",
+            "candle_timestamp": "2026-11-16T14:42:00Z",
+            "decision_time": "2026-11-16T14:43:00Z",
+            "market_data": "CONSTRUCTED activity watchlist practice \u00b7 illustrative prices, not live or historical market evidence",
+            "sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+            "data_mode": "practice",
+            "png_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+            "choice": "wait",
+            "probability": null,
+            "decision_id": "fd2b6e01-4d91-40d1-bbc5-4df322a9cad4",
+            "status": "valid",
+            "review": {
+              "role": "reviewer",
+              "model": "gpt-6-luna",
+              "provider": "openai",
+              "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+              "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+              "status": "valid_output",
+              "call_count": 1,
+              "timeout_seconds": 30,
+              "output": [
+                {
+                  "name": "review_verdict",
+                  "type": "choice",
+                  "choice": "accept"
+                }
+              ],
+              "questions": [
+                {
+                  "name": "review_verdict",
+                  "type": "choice",
+                  "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+                  "choices": [
+                    {
+                      "value": "accept"
+                    },
+                    {
+                      "value": "reject_insufficient_cash"
+                    },
+                    {
+                      "value": "reject_insufficient_position"
+                    },
+                    {
+                      "value": "reject_unsupported_signal"
+                    },
+                    {
+                      "value": "reject_unreadable_evidence"
+                    },
+                    {
+                      "value": "reject_invalid_proposal"
+                    }
+                  ]
+                }
+              ],
+              "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+              "started_at": "2026-12-08T04:39:01.442606Z",
+              "returned_model": "gpt-6-luna",
+              "completed_at": "2026-12-08T04:39:01.918032Z",
+              "verdict": "accept"
+            },
+            "python_check": {
+              "strategy_version": "sma-cross-v1",
+              "action": "wait",
+              "cash_cents": 100000,
+              "unit_price_cents": 1900,
+              "configured_order_size": 1,
+              "buy_cost_cents": 1900,
+              "shares": 0,
+              "python_crossover": "up",
+              "account_rules_pass": true,
+              "strategy_rules_pass": true,
+              "chart_evidence_pass": true,
+              "passed": true,
+              "reviewer_accepted": true,
+              "snapshot_complete": true,
+              "snapshot_order_eligible": false,
+              "order_eligible": false,
+              "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted"
+            },
+            "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+            "explanation_source": "Python factual explanation, not model reasoning",
+            "order_created": false,
+            "model_call": "live_provider",
+            "provider": "openai",
+            "model": "gpt-6-luna"
+          }
+        ],
+        "status": "completed"
+      }
+    ],
+    "error": null,
+    "model": "gpt-6.2-sol",
+    "provider": "openai"
+  },
+  "decisions": [
+    {
+      "activity_read_only": true,
+      "answers": {
+        "action": "wait",
+        "crossover": "up",
+        "evidence": "sufficient"
+      },
+      "chart_range": {
+        "from": "2026-11-16T14:38:00Z",
+        "to": "2026-11-16T14:42:00Z"
+      },
+      "cutoff": "2026-11-16T14:43:00Z",
+      "decision_id": "fd2b6e01-4d91-40d1-bbc5-4df322a9cad4",
+      "execution_assessment": {
+        "age_seconds": 1864561.918242,
+        "checked_at": "2026-12-08T04:39:01.918242Z",
+        "eligible": false,
+        "fresh": false,
+        "max_age_seconds": 120,
+        "note": "Proposal only. Automation must independently recheck current ledger, age, evidence and Stop generation.",
+        "reasons": [
+          "Decision context is stale",
+          "Snapshot provenance/completeness is execution-ineligible",
+          "Hold/wait records no order",
+          "Activity assessment is read-only; no execution tools"
+        ]
+      },
+      "explanation": "Analyst proposed wait; reviewer verdict accept. Recorded cash $1000.00; 1 share(s) at $19.00 cost $19.00; held 0. Python crossover up; account rules pass, strategy pass, chart evidence pass. These are backend observations, not model reasoning. No order submitted.",
+      "explanation_source": "backend recorded facts",
+      "final_check": {
+        "account_rules_pass": true,
+        "action": "wait",
+        "buy_cost_cents": 1900,
+        "cash_cents": 100000,
+        "chart_evidence_pass": true,
+        "configured_order_size": 1,
+        "order_eligible": false,
+        "passed": true,
+        "python_crossover": "up",
+        "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+        "reviewer_accepted": true,
+        "shares": 0,
+        "snapshot_complete": true,
+        "snapshot_order_eligible": false,
+        "strategy_rules_pass": true,
+        "strategy_version": "sma-cross-v1",
+        "unit_price_cents": 1900
+      },
+      "image": {
+        "captured_at": "2026-12-08T04:33:14.204Z",
+        "height": 1230,
+        "received_at": "2026-12-08T04:39:00.393615+00:00",
+        "sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+        "url": "/api/decisions/fd2b6e01-4d91-40d1-bbc5-4df322a9cad4/image",
+        "width": 2000
+      },
+      "market_data": "CONSTRUCTED activity watchlist practice \u00b7 illustrative prices, not live or historical market evidence",
+      "model": "gpt-6-luna",
+      "model_call": "live_provider",
+      "order_created": false,
+      "order_eligible": false,
+      "proposal": {
+        "action": "wait",
+        "quantity": null
+      },
+      "provider": "openai",
+      "python_crossover": "up",
+      "questions": [
+        {
+          "choices": [
+            {
+              "description": "Add order_size shares.",
+              "value": "buy"
+            },
+            {
+              "description": "Reduce holdings by order_size shares.",
+              "value": "sell"
+            },
+            {
+              "description": "Keep an open position.",
+              "value": "hold"
+            },
+            {
+              "description": "Stay flat.",
+              "value": "wait"
+            },
+            {
+              "description": "Exit the entire position.",
+              "value": "close"
+            }
+          ],
+          "instructions": "Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+          "name": "action",
+          "type": "choice"
+        },
+        {
+          "choices": [
+            {
+              "value": "up"
+            },
+            {
+              "value": "down"
+            },
+            {
+              "value": "none"
+            },
+            {
+              "value": "unreadable"
+            }
+          ],
+          "instructions": "At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+          "name": "crossover",
+          "type": "choice"
+        },
+        {
+          "choices": [
+            {
+              "value": "sufficient"
+            },
+            {
+              "value": "insufficient"
+            },
+            {
+              "value": "unreadable"
+            }
+          ],
+          "instructions": "Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+          "name": "evidence",
+          "type": "choice"
+        }
+      ],
+      "review_required": true,
+      "roles": {
+        "analyst": {
+          "call_count": 1,
+          "completed_at": "2026-12-08T04:39:01.441731Z",
+          "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+          "model": "gpt-6-luna",
+          "output": [
+            {
+              "choice": "wait",
+              "name": "action",
+              "type": "choice"
+            },
+            {
+              "choice": "up",
+              "name": "crossover",
+              "type": "choice"
+            },
+            {
+              "choice": "sufficient",
+              "name": "evidence",
+              "type": "choice"
+            }
+          ],
+          "provider": "openai",
+          "questions": [
+            {
+              "choices": [
+                {
+                  "description": "Add order_size shares.",
+                  "value": "buy"
+                },
+                {
+                  "description": "Reduce holdings by order_size shares.",
+                  "value": "sell"
+                },
+                {
+                  "description": "Keep an open position.",
+                  "value": "hold"
+                },
+                {
+                  "description": "Stay flat.",
+                  "value": "wait"
+                },
+                {
+                  "description": "Exit the entire position.",
+                  "value": "close"
+                }
+              ],
+              "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Which action fits this paper position and the strategy rules? Use frozen account facts and configured order_size. A bullish SMA crossover supports buy if affordable; a bearish crossover supports reducing/exiting. Hold requires shares; wait requires no shares. Propose only, never execute.",
+              "name": "action",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "up"
+                },
+                {
+                  "value": "down"
+                },
+                {
+                  "value": "none"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. At the selected candle cutoff, is an upward crossover, downward crossover, or no crossover visible in the PNG? Judge the image, not the supplied Python signal. If the lines/cutoff cannot be read, answer unreadable. Equal averages retain the last known side; only a change of side confirms a crossover.",
+              "name": "crossover",
+              "type": "choice"
+            },
+            {
+              "choices": [
+                {
+                  "value": "sufficient"
+                },
+                {
+                  "value": "insufficient"
+                },
+                {
+                  "value": "unreadable"
+                }
+              ],
+              "instructions": "You are the analyst. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed. Is the visible chart sufficient to assess the signal at the cutoff? Require identifiable cutoff, both SMA lines and enough preceding context to establish a change of side. The first comparable pair alone is not a crossover.",
+              "name": "evidence",
+              "type": "choice"
+            }
+          ],
+          "returned_model": "gpt-6-luna",
+          "role": "analyst",
+          "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+          "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+          "started_at": "2026-12-08T04:39:00.394014Z",
+          "status": "valid_output",
+          "timeout_seconds": 30,
+          "validation": {
+            "action_reason": null,
+            "evidence_sufficient": true,
+            "recapture_required": false,
+            "valid": true,
+            "visual_matches_python": true
+          },
+          "validation_status": "valid"
+        },
+        "reviewer": {
+          "call_count": 1,
+          "completed_at": "2026-12-08T04:39:01.918032Z",
+          "image_sha256": "02a5042b5db9dd3fbf3ad2e5c95f5c2aaf208c79f7c262c517495c0044826428",
+          "model": "gpt-6-luna",
+          "output": [
+            {
+              "choice": "accept",
+              "name": "review_verdict",
+              "type": "choice"
+            }
+          ],
+          "provider": "openai",
+          "questions": [
+            {
+              "choices": [
+                {
+                  "value": "accept"
+                },
+                {
+                  "value": "reject_insufficient_cash"
+                },
+                {
+                  "value": "reject_insufficient_position"
+                },
+                {
+                  "value": "reject_unsupported_signal"
+                },
+                {
+                  "value": "reject_unreadable_evidence"
+                },
+                {
+                  "value": "reject_invalid_proposal"
+                }
+              ],
+              "instructions": "You are the reviewer, not the analyst. Independently check the analyst actual proposal and named answers against the frozen snapshot, supplied observed values, and attached frozen image if present. Do not replace the proposal or invent a new action. Choose accept only if all account, signal and evidence rules pass. Strategy version sma-cross-v1: buy requires an upward crossover and affordable configured order_size; sell or close requires a downward crossover and sufficient shares. Hold requires an open position and no downward crossover. Wait requires a flat position and is permitted without buying. Use only the frozen snapshot. No order is executed.",
+              "name": "review_verdict",
+              "type": "choice"
+            }
+          ],
+          "returned_model": "gpt-6-luna",
+          "role": "reviewer",
+          "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+          "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+          "started_at": "2026-12-08T04:39:01.442606Z",
+          "status": "valid_output",
+          "timeout_seconds": 30,
+          "verdict": "accept"
+        }
+      },
+      "selected_probability": null,
+      "snapshot_id": "c7bbc794-b766-4628-8158-3d940bc8e17d",
+      "snapshot_sha256": "c4f6ad5ae750ae0b2e5e03c7ecd63836f92ab6bb2c7e7cd84a570d486255e299",
+      "status": "valid",
+      "validation": {
+        "action_reason": null,
+        "evidence_sufficient": true,
+        "reason": "Frozen account, strategy and evidence checks passed; reviewer accepted",
+        "recapture_required": false,
+        "reviewer_accepted": true,
+        "valid": true,
+        "visual_matches_python": true
+      }
+    }
+  ],
+  "ledger_before": {
+    "paper_accounts": [
+      {
+        "id": "live",
+        "mode": "live",
+        "cash_cents": 100000,
+        "starting_cash_cents": 100000,
+        "created_at": "2026-11-16T23:34:17.723801Z",
+        "cursor": 244,
+        "replay_step": 0,
+        "spec_json": null
+      }
+    ],
+    "paper_positions": [],
+    "paper_orders": [],
+    "paper_fills": [],
+    "paper_requests": [],
+    "paper_pnl": []
+  },
+  "ledger_after": {
+    "paper_accounts": [
+      {
+        "id": "live",
+        "mode": "live",
+        "cash_cents": 100000,
+        "starting_cash_cents": 100000,
+        "created_at": "2026-11-16T23:34:17.723801Z",
+        "cursor": 244,
+        "replay_step": 0,
+        "spec_json": null
+      }
+    ],
+    "paper_positions": [],
+    "paper_orders": [],
+    "paper_fills": [],
+    "paper_requests": [],
+    "paper_pnl": []
+  },
+  "ledger_unchanged": true
+}
